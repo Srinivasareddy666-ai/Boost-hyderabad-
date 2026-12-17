@@ -1,0 +1,6994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOST HYDERABAD</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101010;
+ color:white;
+}
+header{
+ background:#17130b;
+ border-bottom:2px solid #d6ad45;
+ padding:22px 12px;
+ text-align:center;
+}
+.logo{
+ color:#f5d477;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.sub{color:#ddd;font-size:12px}
+.ceo{
+ color:#f5d477;
+ font-size:15px;
+ margin-top:18px;
+ font-weight:bold;
+}
+main{padding:18px;max-width:700px;margin:auto}
+h2{color:#f5d477;text-align:center}
+.services{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.service{
+ background:#211d15;
+ border:1px solid #b58b34;
+ border-radius:14px;
+ padding:24px 8px;
+ text-align:center;
+ cursor:pointer;
+}
+.service span{font-size:35px}
+.service h3{color:#f5d477}
+button{
+ background:#d6ad45;
+ color:#15110a;
+ padding:12px 20px;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.panel{
+ display:none;
+ background:#211d15;
+ border:1px solid #d6ad45;
+ padding:18px;
+ margin-top:20px;
+ border-radius:12px;
+}
+input{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border-radius:7px;
+ border:1px solid #aaa;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#c9aa63;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">BOOST HYDERABAD</div>
+ <div class="sub">FOOD | RIDE | MEDICAL | BAZAAR</div>
+ <div class="ceo">FOUNDER & CEO<br>
+ SATYA SRINIVASA DURGAREDDY</div>
+</header>
+
+<main>
+ <h2>WELCOME TO BOOST</h2>
+ <p style="text-align:center">
+ Your City. Your Services. Your Trust.
+ </p>
+
+ <div class="services">
+  <div class="service" onclick="openService('food')">
+   <span>🍔</span><h3>BOOST FOOD</h3>
+   <p>Order Food</p>
+  </div>
+  <div class="service" onclick="openService('ride')">
+   <span>🏍️</span><h3>BOOST RIDE</h3>
+   <p>Book a Ride</p>
+  </div>
+  <div class="service" onclick="openService('medical')">
+   <span>💊</span><h3>BOOST MEDICAL</h3>
+   <p>Medicine Delivery</p>
+  </div>
+  <div class="service" onclick="openService('bazaar')">
+   <span>🛒</span><h3>BOOST BAZAAR</h3>
+   <p>Shop Online</p>
+  </div>
+ </div>
+
+ <section class="panel" id="servicePanel">
+  <h2 id="serviceTitle"></h2>
+  <p id="serviceDescription"></p>
+  <input id="customerName" placeholder="Customer Name">
+  <input id="customerPhone" placeholder="Mobile Number"
+  type="tel">
+  <input id="customerAddress" placeholder="Delivery / Pickup Address">
+  <button onclick="submitRequest()">Continue</button>
+  <button onclick="closeService()">Back</button>
+  <p id="message"></p>
+ </section>
+</main>
+
+<footer>
+ BOOST HYDERABAD © 2026<br>
+ Founder & CEO: SATYA SRINIVASA DURGAREDDY
+</footer>
+
+<script>
+let selectedService="";
+
+function openService(service){
+ selectedService=service;
+ const data={
+  food:["BOOST FOOD","Choose your restaurant and food."],
+  ride:["BOOST RIDE","Book your bike ride."],
+  medical:["BOOST MEDICAL","Request medicine delivery from a licensed medical shop."],
+  bazaar:["BOOST BAZAAR","Shop your daily essentials."]
+ };
+ document.getElementById("serviceTitle").innerText=data[service][0];
+ document.getElementById("serviceDescription").innerText=data[service][1];
+ document.getElementById("servicePanel").style.display="block";
+ document.getElementById("message").innerText="";
+ document.getElementById("servicePanel").scrollIntoView({behavior:"smooth"});
+}
+
+function closeService(){
+ document.getElementById("servicePanel").style.display="none";
+}
+
+function submitRequest(){
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ if(!name||!phone||!address){
+  alert("Please fill all details");
+  return;
+ }
+ if(!/^[6-9]\d{9}$/.test(phone)){
+  alert("Enter a valid Indian mobile number");
+  return;
+ }
+ document.getElementById("message").innerText=
+ "Details entered successfully. Backend connection is required to place a real order.";
+}
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOST HYDERABAD</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 15px;
+  text-align: center;
+  background: linear-gradient(135deg,#171717,#000);
+  border-bottom: 2px solid #d6a832;
+}
+
+.logo {
+  color: #f5ce63;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #c99a27;
+}
+
+header p {
+  color: #d9b75b;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.location {
+  margin: 18px;
+  padding: 15px;
+  border: 1px solid #b58b2b;
+  border-radius: 12px;
+  color: #f5ce63;
+}
+
+h2 {
+  margin: 20px 18px;
+  color: #f5ce63;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 15px;
+}
+
+.service {
+  background: linear-gradient(145deg,#252525,#101010);
+  border: 1px solid #b58b2b;
+  border-radius: 16px;
+  padding: 25px 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.service:active {
+  transform: scale(.96);
+}
+
+.service .icon {
+  font-size: 38px;
+}
+
+.service h3 {
+  color: #f5ce63;
+  margin-top: 12px;
+}
+
+.service p {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 8px;
+}
+
+button {
+  background: linear-gradient(90deg,#9c7117,#f5ce63);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.page {
+  display: none;
+  padding: 20px;
+}
+
+.page.active {
+  display: block;
+}
+
+.item {
+  padding: 16px;
+  margin: 12px 0;
+  border: 1px solid #b58b2b;
+  border-radius: 10px;
+  background: #171717;
+}
+
+.back {
+  color: #f5ce63;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #b99a4e;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BOOST</div>
+  <h2>HYDERABAD</h2>
+  <p>FOOD • RIDE • MEDICAL • BAZAAR</p>
+</header>
+
+<div id="home">
+
+<div class="location">
+  📍 Delivery Location: Hyderabad
+</div>
+
+<h2>Our Services</h2>
+
+<div class="services">
+
+<div class="service" onclick="openPage('food')">
+  <div class="icon">🍔</div>
+  <h3>BOOST FOOD</h3>
+  <p>Restaurants & Food Delivery</p>
+  <button>Explore</button>
+</div>
+
+<div class="service" onclick="openPage('ride')">
+  <div class="icon">🏍️</div>
+  <h3>BOOST RIDE</h3>
+  <p>Bike • Auto • Cab</p>
+  <button>Book Now</button>
+</div>
+
+<div class="service" onclick="openPage('medical')">
+  <div class="icon">💊</div>
+  <h3>BOOST MEDICAL</h3>
+  <p>Medicine Delivery</p>
+  <button>Order Now</button>
+</div>
+
+<div class="service" onclick="openPage('bazaar')">
+  <div class="icon">🛒</div>
+  <h3>BOOST BAZAAR</h3>
+  <p>All Shopping Items</p>
+  <button>Shop Now</button>
+</div>
+
+</div>
+</div>
+
+<div id="food" class="page">
+  <div class="back" onclick="goHome()">← Back Home</div>
+  <h2>🍔 BOOST FOOD</h2>
+  <div class="item">🍗 Hyderabad Biryani</div>
+  <div class="item">🥘 Restaurants</div>
+  <div class="item">🍕 Pizza & Fast Food</div>
+  <p>Restaurant menus and real-time ordering will be connected in the next stages.</p>
+</div>
+
+<div id="ride" class="page">
+  <div class="back" onclick="goHome()">← Back Home</div>
+  <h2>🏍️ BOOST RIDE</h2>
+  <div class="item">🏍️ Bike Booking</div>
+  <div class="item">🛺 Auto Booking</div>
+  <div class="item">🚕 Cab Booking</div>
+  <p>Live rider booking and GPS tracking will be added in later stages.</p>
+</div>
+
+<div id="medical" class="page">
+  <div class="back" onclick="goHome()">← Back Home</div>
+  <h2>💊 BOOST MEDICAL</h2>
+  <div class="item">Apollo Pharmacy</div>
+  <div class="item">MedPlus</div>
+  <div class="item">Upload Prescription</div>
+  <p>Orders will be connected to licensed medical shops.</p>
+</div>
+
+<div id="bazaar" class="page">
+  <div class="back" onclick="goHome()">← Back Home</div>
+  <h2>🛒 BOOST BAZAAR</h2>
+  <div class="item">🥦 Vegetables & Fruits</div>
+  <div class="item">🍚 Grocery Items</div>
+  <div class="item">🏠 Home Products</div>
+  <div class="item">🛍️ Supermarket Shopping</div>
+</div>
+
+<footer>
+  © 2026 BOOST HYDERABAD<br>
+  Your Trust • Our Responsibility
+</footer>
+
+<script>
+function openPage(id) {
+  document.getElementById("home").style.display = "none";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+function goHome() {
+  document.getElementById("home").style.display = "block";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+}
+</script>
+
+<!-- BOOST CUSTOMER ACCOUNT -->
+
+<style>
+.account-btn {
+  display:block;
+  margin:15px auto;
+  width:85%;
+  padding:15px;
+  border-radius:12px;
+  background:linear-gradient(90deg,#a77919,#f5ce63);
+  color:#111;
+  font-weight:bold;
+  border:0;
+}
+.account-box {
+  display:none;
+  margin:20px;
+  padding:20px;
+  border:1px solid #c49b38;
+  border-radius:15px;
+  background:#171717;
+}
+.account-box input {
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  background:#090909;
+  border:1px solid #bd9438;
+  border-radius:8px;
+  color:white;
+}
+</style>
+
+<button class="account-btn"
+onclick="showAccount()">
+👤 CUSTOMER LOGIN / REGISTER
+</button>
+
+<div id="accountBox" class="account-box">
+
+<h2>Customer Account</h2>
+
+<div id="registerForm">
+<h3 style="color:#f5ce63">Create Account</h3>
+
+<input id="customerName" placeholder="Full Name">
+<input id="customerPhone" placeholder="Mobile Number"
+type="tel" maxlength="10">
+<input id="customerEmail" placeholder="Email Address"
+type="email">
+
+<button class="account-btn"
+onclick="registerCustomer()">
+REGISTER
+</button>
+</div>
+
+<div id="profile" style="display:none">
+<h3 style="color:#f5ce63">My Profile</h3>
+<p id="profileName"></p>
+<p id="profilePhone"></p>
+<p id="profileEmail"></p>
+
+<div class="item">📦 My Orders</div>
+<div class="item">📍 My Address</div>
+
+<button class="account-btn"
+onclick="logoutCustomer()">
+LOGOUT
+</button>
+</div>
+
+</div>
+
+<script>
+function showAccount() {
+  document.getElementById("home").style.display="none";
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  document.getElementById("accountBox").style.display="block";
+  loadCustomer();
+}
+
+function registerCustomer() {
+  let name=document.getElementById("customerName").value.trim();
+  let phone=document.getElementById("customerPhone").value.trim();
+  let email=document.getElementById("customerEmail").value.trim();
+
+  if(!name || !/^[0-9]{10}$/.test(phone)) {
+    alert("Enter valid name and 10 digit mobile number");
+    return;
+  }
+
+  let customer={name,phone,email};
+
+  localStorage.setItem("boostCustomer",JSON.stringify(customer));
+
+  loadCustomer();
+  alert("Demo registration successful!");
+}
+
+function loadCustomer() {
+  let data=localStorage.getItem("boostCustomer");
+
+  if(data) {
+    let c=JSON.parse(data);
+
+    document.getElementById("registerForm").style.display="none";
+    document.getElementById("profile").style.display="block";
+
+    document.getElementById("profileName").innerText="Name: "+c.name;
+    document.getElementById("profilePhone").innerText="Mobile: "+c.phone;
+    document.getElementById("profileEmail").innerText="Email: "+c.email;
+  } else {
+    document.getElementById("registerForm").style.display="block";
+    document.getElementById("profile").style.display="none";
+  }
+}
+
+function logoutCustomer() {
+  localStorage.removeItem("boostCustomer");
+  loadCustomer();
+  alert("Logged out");
+}
+</script>
+
+<!-- BOOST RIDER REGISTRATION -->
+
+<style>
+.rider-box {
+  display:none;
+  padding:20px;
+  margin:18px;
+  background:#171717;
+  border:1px solid #c49b38;
+  border-radius:15px;
+}
+.rider-box input,
+.rider-box select {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  background:#080808;
+  color:white;
+  border:1px solid #c49b38;
+  border-radius:8px;
+}
+.rider-status {
+  color:#f5ce63;
+  margin-top:15px;
+}
+</style>
+
+<button class="account-btn"
+onclick="showRider()">
+🏍️ RIDER PARTNER REGISTER
+</button>
+
+<div class="rider-box" id="riderBox">
+
+<h2>Rider Registration</h2>
+
+<input id="rName" placeholder="Full Name">
+
+<input id="rPhone" placeholder="Mobile Number"
+type="tel" maxlength="10">
+
+<input id="rAadhaar" placeholder="Aadhaar last 4 digits"
+maxlength="4">
+
+<input id="rLicence" placeholder="Driving Licence Number">
+
+<select id="rVehicle">
+<option value="">Select Vehicle</option>
+<option>Bike</option>
+<option>Auto</option>
+<option>Cab</option>
+</select>
+
+<input id="rNumber" placeholder="Vehicle Registration Number">
+
+<input id="rRC" placeholder="RC Number">
+
+<input id="rInsurance" placeholder="Insurance Policy Number">
+
+<button class="account-btn"
+onclick="registerRider()">
+SUBMIT APPLICATION
+</button>
+
+<div id="rStatus" class="rider-status"></div>
+
+</div>
+
+<script>
+function showRider() {
+ document.getElementById("home").style.display="none";
+
+ document.querySelectorAll(".page").forEach(p=>{
+   p.classList.remove("active");
+ });
+
+ document.getElementById("accountBox").style.display="none";
+ document.getElementById("riderBox").style.display="block";
+}
+
+function registerRider() {
+
+ let rider = {
+  name:document.getElementById("rName").value.trim(),
+  phone:document.getElementById("rPhone").value.trim(),
+  aadhaar:document.getElementById("rAadhaar").value.trim(),
+  licence:document.getElementById("rLicence").value.trim(),
+  vehicle:document.getElementById("rVehicle").value,
+  number:document.getElementById("rNumber").value.trim(),
+  rc:document.getElementById("rRC").value.trim(),
+  insurance:document.getElementById("rInsurance").value.trim()
+ };
+
+ if(!rider.name || !/^[0-9]{10}$/.test(rider.phone)
+ || !rider.vehicle || !rider.number) {
+   alert("Please enter required details correctly");
+   return;
+ }
+
+ localStorage.setItem("boostRider",JSON.stringify(rider));
+
+ document.getElementById("rStatus").innerText =
+ "Application Submitted – Demo Status: Pending Admin Review";
+
+ alert("Rider application submitted!");
+}
+</script>
+
+<!-- BOOST ADMIN DASHBOARD -->
+
+<style>
+.admin-box {
+  display:none;
+  padding:18px;
+  margin:15px;
+  background:#111;
+  border:1px solid #c49b38;
+  border-radius:15px;
+}
+
+.admin-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.admin-card {
+  background:#202020;
+  padding:18px 10px;
+  border:1px solid #b58b2b;
+  border-radius:12px;
+  text-align:center;
+}
+
+.admin-card h3 {
+  color:#f5ce63;
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.admin-card p {
+  color:#ddd;
+  font-size:12px;
+}
+
+.admin-menu {
+  background:#202020;
+  padding:15px;
+  margin:10px 0;
+  border:1px solid #9c771f;
+  border-radius:10px;
+  color:#f5ce63;
+  cursor:pointer;
+}
+</style>
+
+<button class="account-btn"
+onclick="showAdmin()">
+👑 ADMIN DASHBOARD
+</button>
+
+<div id="adminBox" class="admin-box">
+
+<h2>👑 BOOST ADMIN</h2>
+<p style="color:#c9a64a;margin:12px 0">
+Company Management System
+</p>
+
+<div class="admin-grid">
+
+<div class="admin-card">
+<h3 id="totalCustomers">0</h3>
+<p>Total Customers</p>
+</div>
+
+<div class="admin-card">
+<h3 id="totalRiders">0</h3>
+<p>Total Riders</p>
+</div>
+
+<div class="admin-card">
+<h3>0</h3>
+<p>Food Orders</p>
+</div>
+
+<div class="admin-card">
+<h3>0</h3>
+<p>Ride Bookings</p>
+</div>
+
+<div class="admin-card">
+<h3>0</h3>
+<p>Medical Orders</p>
+</div>
+
+<div class="admin-card">
+<h3>0</h3>
+<p>Bazaar Orders</p>
+</div>
+
+</div>
+
+<h2>Company Management</h2>
+
+<div class="admin-menu"
+onclick="adminMessage('Customer Management')">
+👤 Customer Management
+</div>
+
+<div class="admin-menu"
+onclick="adminMessage('Rider Management')">
+🏍️ Rider Management
+</div>
+
+<div class="admin-menu"
+onclick="adminMessage('Restaurant Partners')">
+🍔 Restaurant Partners
+</div>
+
+<div class="admin-menu"
+onclick="adminMessage('Medical Shop Partners')">
+💊 Medical Shop Partners
+</div>
+
+<div class="admin-menu"
+onclick="adminMessage('Supermarket Partners')">
+🛒 Supermarket Partners
+</div>
+
+<div class="admin-menu"
+onclick="adminMessage('Booking Management')">
+📦 Booking Management
+</div>
+
+<div class="admin-menu"
+onclick="adminMessage('Company Revenue')">
+💰 Company Revenue
+</div>
+
+<div class="admin-menu"
+onclick="adminMessage('Commission Reports')">
+📊 Commission Reports
+</div>
+
+<button class="account-btn"
+onclick="refreshAdmin()">
+🔄 REFRESH DASHBOARD
+</button>
+
+<button class="account-btn"
+onclick="closeAdmin()">
+CLOSE ADMIN
+</button>
+
+</div>
+
+<script>
+function showAdmin() {
+
+ document.getElementById("home").style.display="none";
+
+ document.querySelectorAll(".page").forEach(p=>{
+   p.classList.remove("active");
+ });
+
+ document.getElementById("accountBox").style.display="none";
+ document.getElementById("riderBox").style.display="none";
+ document.getElementById("adminBox").style.display="block";
+
+ refreshAdmin();
+}
+
+function refreshAdmin() {
+
+ let customer=localStorage.getItem("boostCustomer");
+ let rider=localStorage.getItem("boostRider");
+
+ document.getElementById("totalCustomers").innerText=
+ customer ? "1" : "0";
+
+ document.getElementById("totalRiders").innerText=
+ rider ? "1" : "0";
+}
+
+function adminMessage(section) {
+ alert(section+" – Next development stage");
+}
+
+function closeAdmin() {
+ document.getElementById("adminBox").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+</script>
+
+<!-- BOOST FOOD MODULE -->
+
+<style>
+.food-box {
+ display:none;
+ padding:18px;
+ margin:15px;
+ border:1px solid #c49b38;
+ border-radius:15px;
+ background:#111;
+}
+.food-card {
+ display:flex;
+ gap:12px;
+ align-items:center;
+ padding:14px;
+ margin:12px 0;
+ border:1px solid #8c6b25;
+ border-radius:12px;
+ background:#202020;
+}
+.food-card .food-icon {
+ font-size:38px;
+}
+.food-card h3 {
+ color:#f5ce63;
+ font-size:16px;
+}
+.food-card p {
+ color:#ddd;
+ margin-top:7px;
+}
+.food-card button {
+ margin-top:8px;
+}
+.food-cart {
+ padding:15px;
+ margin-top:20px;
+ border:1px solid #c49b38;
+ border-radius:12px;
+}
+.food-input {
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ background:#080808;
+ color:white;
+ border:1px solid #c49b38;
+ border-radius:8px;
+}
+</style>
+
+<button class="account-btn"
+onclick="showFoodShop()">
+🍔 OPEN BOOST FOOD
+</button>
+
+<div class="food-box" id="foodBox">
+
+<h2>🍔 BOOST FOOD</h2>
+<p style="color:#d6b75c">Hyderabad Food Delivery</p>
+
+<div id="foodList"></div>
+
+<div class="food-cart">
+<h2>🛒 My Cart</h2>
+<div id="cartItems">Cart is empty</div>
+<h3 id="cartTotal" style="color:#f5ce63">
+Total: ₹0
+</h3>
+
+<input class="food-input"
+id="foodCustomer"
+placeholder="Customer Name">
+
+<input class="food-input"
+id="foodPhone"
+placeholder="Mobile Number"
+type="tel" maxlength="10">
+
+<input class="food-input"
+id="foodAddress"
+placeholder="Delivery Address">
+
+<button class="account-btn"
+onclick="placeFoodOrder()">
+PLACE FOOD ORDER
+</button>
+
+<button class="account-btn"
+onclick="closeFoodShop()">
+BACK HOME
+</button>
+
+</div>
+</div>
+
+<script>
+const boostFoodItems = [
+ {id:1,name:"Hyderabad Chicken Biryani",price:220,icon:"🍗"},
+ {id:2,name:"Veg Biryani",price:160,icon:"🍚"},
+ {id:3,name:"South Indian Meals",price:120,icon:"🍱"},
+ {id:4,name:"Idli & Dosa",price:80,icon:"🥞"},
+ {id:5,name:"Chicken 65",price:180,icon:"🍗"},
+ {id:6,name:"Pizza",price:199,icon:"🍕"},
+ {id:7,name:"Burger",price:120,icon:"🍔"},
+ {id:8,name:"Veg Fried Rice",price:130,icon:"🥘"}
+];
+
+let boostCart = {};
+
+function showFoodShop() {
+ document.getElementById("home").style.display="none";
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById("accountBox").style.display="none";
+ document.getElementById("riderBox").style.display="none";
+ document.getElementById("adminBox").style.display="none";
+ document.getElementById("foodBox").style.display="block";
+ renderFoodItems();
+ renderFoodCart();
+}
+
+function renderFoodItems() {
+ let html="";
+ boostFoodItems.forEach(item=>{
+  html+=`
+  <div class="food-card">
+   <div class="food-icon">${item.icon}</div>
+   <div style="flex:1">
+    <h3>${item.name}</h3>
+    <p>₹${item.price}</p>
+    <button onclick="addFood(${item.id})">
+     ADD +
+    </button>
+   </div>
+  </div>`;
+ });
+ document.getElementById("foodList").innerHTML=html;
+}
+
+function addFood(id) {
+ boostCart[id]=(boostCart[id]||0)+1;
+ renderFoodCart();
+}
+
+function changeFood(id,amount) {
+ boostCart[id]+=amount;
+ if(boostCart[id]<=0) delete boostCart[id];
+ renderFoodCart();
+}
+
+function renderFoodCart() {
+ let html="";
+ let total=0;
+
+ Object.keys(boostCart).forEach(id=>{
+  let item=boostFoodItems.find(x=>x.id==id);
+  let qty=boostCart[id];
+  let amount=item.price*qty;
+  total+=amount;
+
+  html+=`
+  <div class="item">
+   ${item.name}<br>
+   ₹${item.price} × ${qty} = ₹${amount}
+   <br>
+   <button onclick="changeFood(${id},-1)">−</button>
+   <button onclick="changeFood(${id},1)">+</button>
+  </div>`;
+ });
+
+ document.getElementById("cartItems").innerHTML=
+ html||"Cart is empty";
+
+ document.getElementById("cartTotal").innerText=
+ "Total: ₹"+total;
+}
+
+function placeFoodOrder() {
+ let name=document.getElementById("foodCustomer").value.trim();
+ let phone=document.getElementById("foodPhone").value.trim();
+ let address=document.getElementById("foodAddress").value.trim();
+
+ if(Object.keys(boostCart).length===0) {
+  alert("Please add food items to cart");
+  return;
+ }
+
+ if(!name||!address||!/^[0-9]{10}$/.test(phone)) {
+  alert("Enter valid customer details");
+  return;
+ }
+
+ let total=0;
+ let items=[];
+
+ Object.keys(boostCart).forEach(id=>{
+  let item=boostFoodItems.find(x=>x.id==id);
+  let qty=boostCart[id];
+  total+=item.price*qty;
+  items.push({name:item.name,price:item.price,quantity:qty});
+ });
+
+ let order={
+  orderId:"BF"+Date.now(),
+  customer:name,
+  phone:phone,
+  address:address,
+  items:items,
+  total:total,
+  status:"Demo Order - Pending",
+  date:new Date().toLocaleString()
+ };
+
+ let orders=JSON.parse(localStorage.getItem("boostFoodOrders")||"[]");
+ orders.push(order);
+ localStorage.setItem("boostFoodOrders",JSON.stringify(orders));
+
+ alert("Demo order created!\nOrder ID: "+order.orderId+
+ "\nTotal: ₹"+total);
+
+ boostCart={};
+ renderFoodCart();
+}
+
+function closeFoodShop() {
+ document.getElementById("foodBox").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+</script>
+
+<!-- BOOST RIDE MODULE -->
+
+<style>
+.ride-box {
+ display:none;
+ padding:18px;
+ margin:15px;
+ background:#111;
+ border:1px solid #c49b38;
+ border-radius:15px;
+}
+.ride-option {
+ padding:18px;
+ margin:12px 0;
+ background:#202020;
+ border:1px solid #c49b38;
+ border-radius:12px;
+ cursor:pointer;
+}
+.ride-option.selected {
+ background:#493814;
+ border:2px solid #f5ce63;
+}
+.ride-input {
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ color:white;
+ background:#080808;
+ border:1px solid #c49b38;
+ border-radius:8px;
+}
+</style>
+
+<button class="account-btn" onclick="showRide()">
+🏍️ OPEN BOOST RIDE
+</button>
+
+<div class="ride-box" id="rideBox">
+
+<h2>🏍️ BOOST RIDE</h2>
+<p style="color:#f5ce63">Choose Your Ride</p>
+
+<div class="ride-option" onclick="selectRide('Bike',15,this)">
+🏍️ BIKE
+<p>Starting estimate ₹15/km</p>
+</div>
+
+<div class="ride-option" onclick="selectRide('Auto',22,this)">
+🛺 AUTO
+<p>Starting estimate ₹22/km</p>
+</div>
+
+<div class="ride-option" onclick="selectRide('Cab',30,this)">
+🚕 CAB
+<p>Starting estimate ₹30/km</p>
+</div>
+
+<input class="ride-input"
+id="pickup" placeholder="Enter Pickup Location">
+
+<input class="ride-input"
+id="drop" placeholder="Enter Drop Location">
+
+<input class="ride-input"
+id="rideDistance" type="number"
+min="1" max="200" placeholder="Estimated Distance in KM"
+oninput="calculateRide()">
+
+<h3 id="rideFare" style="color:#f5ce63">
+Estimated Fare: ₹0
+</h3>
+
+<button class="account-btn" onclick="bookRide()">
+CONFIRM RIDE BOOKING
+</button>
+
+<h3 style="color:#f5ce63">My Ride Status</h3>
+<div id="rideResult"></div>
+
+<button class="account-btn" onclick="closeRide()">
+BACK HOME
+</button>
+
+</div>
+
+<script>
+let selectedRide="";
+let rideRate=0;
+
+function showRide() {
+ document.getElementById("home").style.display="none";
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ ["accountBox","riderBox","adminBox","foodBox"].forEach(id=>{
+  document.getElementById(id).style.display="none";
+ });
+
+ document.getElementById("rideBox").style.display="block";
+}
+
+function selectRide(type,rate,element) {
+ selectedRide=type;
+ rideRate=rate;
+
+ document.querySelectorAll(".ride-option").forEach(x=>{
+  x.classList.remove("selected");
+ });
+
+ element.classList.add("selected");
+ calculateRide();
+}
+
+function calculateRide() {
+ let km=Number(document.getElementById("rideDistance").value);
+ let fare=km*rideRate;
+
+ document.getElementById("rideFare").innerText=
+ "Estimated Fare: ₹"+(fare>0?fare:0);
+}
+
+function bookRide() {
+ let pickup=document.getElementById("pickup").value.trim();
+ let drop=document.getElementById("drop").value.trim();
+ let km=Number(document.getElementById("rideDistance").value);
+
+ if(!selectedRide||!pickup||!drop||km<=0||km>200) {
+  alert("Select ride and enter valid pickup, drop and distance");
+  return;
+ }
+
+ let order={
+  id:"BR"+Date.now(),
+  vehicle:selectedRide,
+  pickup:pickup,
+  drop:drop,
+  distance:km,
+  fare:km*rideRate,
+  status:"Waiting for Rider Assignment",
+  date:new Date().toLocaleString()
+ };
+
+ let bookings=JSON.parse(
+  localStorage.getItem("boostRideBookings")||"[]"
+ );
+
+ bookings.push(order);
+
+ localStorage.setItem(
+  "boostRideBookings",JSON.stringify(bookings)
+ );
+
+ document.getElementById("rideResult").innerHTML=
+ "<div class='item'>"+
+ "Booking ID: "+order.id+"<br>"+
+ "Vehicle: "+order.vehicle+"<br>"+
+ "Pickup: "+order.pickup+"<br>"+
+ "Drop: "+order.drop+"<br>"+
+ "Fare: ₹"+order.fare+"<br>"+
+ "Status: "+order.status+
+ "</div>";
+
+ alert("Demo Ride Booking Created!");
+}
+
+function closeRide() {
+ document.getElementById("rideBox").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+</script>
+
+<!-- BOOST MEDICAL MODULE -->
+
+<style>
+.medical-box {
+ display:none;
+ padding:18px;
+ margin:15px;
+ background:#111;
+ border:1px solid #c49b38;
+ border-radius:15px;
+}
+.medical-input {
+ width:100%;
+ padding:13px;
+ margin:9px 0;
+ background:#080808;
+ color:white;
+ border:1px solid #c49b38;
+ border-radius:8px;
+}
+.medical-card {
+ padding:16px;
+ margin:12px 0;
+ background:#202020;
+ border:1px solid #b58b2b;
+ border-radius:12px;
+}
+</style>
+
+<button class="account-btn" onclick="showMedical()">
+💊 OPEN BOOST MEDICAL
+</button>
+
+<div class="medical-box" id="medicalBox">
+
+<h2>💊 BOOST MEDICAL</h2>
+<p style="color:#f5ce63">
+Licensed Pharmacy Delivery
+</p>
+
+<h3 style="color:#f5ce63;margin-top:18px">
+Select Medical Shop
+</h3>
+
+<div class="medical-card"
+onclick="selectMedical('Apollo Pharmacy')">
+🏥 Apollo Pharmacy
+<button>SELECT</button>
+</div>
+
+<div class="medical-card"
+onclick="selectMedical('MedPlus')">
+🏥 MedPlus
+<button>SELECT</button>
+</div>
+
+<p id="selectedMedical" style="color:#f5ce63">
+No Shop Selected
+</p>
+
+<h3 style="color:#f5ce63;margin-top:20px">
+Medicine Details
+</h3>
+
+<input class="medical-input"
+id="medicineName"
+placeholder="Enter Medicine Name">
+
+<input class="medical-input"
+id="medicineQty"
+type="number" min="1"
+placeholder="Quantity">
+
+<p style="color:#ddd;margin-top:12px">
+Upload Prescription (if required)
+</p>
+
+<input class="medical-input"
+id="medicalPrescription"
+type="file"
+accept="image/*,.pdf">
+
+<p style="font-size:11px;color:#aaa">
+Demo only. Prescription is not uploaded or stored.
+</p>
+
+<h3 style="color:#f5ce63;margin-top:20px">
+Customer Details
+</h3>
+
+<input class="medical-input"
+id="medicalCustomer"
+placeholder="Customer Name">
+
+<input class="medical-input"
+id="medicalPhone"
+type="tel" maxlength="10"
+placeholder="Mobile Number">
+
+<input class="medical-input"
+id="medicalAddress"
+placeholder="Delivery Address">
+
+<button class="account-btn"
+onclick="placeMedicalOrder()">
+SUBMIT MEDICAL REQUEST
+</button>
+
+<div id="medicalResult"></div>
+
+<button class="account-btn"
+onclick="closeMedical()">
+BACK HOME
+</button>
+
+</div>
+
+<script>
+let selectedMedicalShop="";
+
+function showMedical() {
+ document.getElementById("home").style.display="none";
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ ["accountBox","riderBox","adminBox","foodBox","rideBox"].forEach(id=>{
+  document.getElementById(id).style.display="none";
+ });
+
+ document.getElementById("medicalBox").style.display="block";
+}
+
+function selectMedical(shop) {
+ selectedMedicalShop=shop;
+
+ document.getElementById("selectedMedical").innerText=
+ "Selected Shop: "+shop;
+}
+
+function placeMedicalOrder() {
+
+ let medicine=document.getElementById("medicineName").value.trim();
+ let qty=Number(document.getElementById("medicineQty").value);
+ let name=document.getElementById("medicalCustomer").value.trim();
+ let phone=document.getElementById("medicalPhone").value.trim();
+ let address=document.getElementById("medicalAddress").value.trim();
+
+ if(!selectedMedicalShop||!medicine||qty<1||
+ !name||!address||!/^[0-9]{10}$/.test(phone)) {
+  alert("Please complete all required details");
+  return;
+ }
+
+ let order={
+  id:"BM"+Date.now(),
+  shop:selectedMedicalShop,
+  medicine:medicine,
+  quantity:qty,
+  customer:name,
+  phone:phone,
+  address:address,
+  status:"Waiting for Pharmacy Verification",
+  date:new Date().toLocaleString()
+ };
+
+ let orders=JSON.parse(
+  localStorage.getItem("boostMedicalOrders")||"[]"
+ );
+
+ orders.push(order);
+
+ localStorage.setItem(
+  "boostMedicalOrders",JSON.stringify(orders)
+ );
+
+ document.getElementById("medicalResult").innerHTML=
+ "<div class='medical-card'>"+
+ "<h3 style='color:#f5ce63'>Request Submitted</h3>"+
+ "Order ID: "+order.id+"<br>"+
+ "Customer: "+order.customer+"<br>"+
+ "Medical Shop: "+order.shop+"<br>"+
+ "Medicine: "+order.medicine+"<br>"+
+ "Quantity: "+order.quantity+"<br>"+
+ "Status: "+order.status+
+ "</div>";
+
+ alert("Demo Medical Request Created!");
+}
+
+function closeMedical() {
+ document.getElementById("medicalBox").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+</script>
+
+<!-- BOOST BAZAAR MODULE -->
+
+<style>
+.bazaar-box {
+ display:none;
+ padding:18px;
+ margin:15px;
+ background:#111;
+ border:1px solid #c49b38;
+ border-radius:15px;
+}
+.bazaar-input {
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ background:#080808;
+ color:white;
+ border:1px solid #c49b38;
+ border-radius:8px;
+}
+.bazaar-card {
+ padding:15px;
+ margin:12px 0;
+ background:#202020;
+ border:1px solid #b58b2b;
+ border-radius:12px;
+ display:flex;
+ gap:12px;
+ align-items:center;
+}
+</style>
+
+<button class="account-btn" onclick="showBazaar()">
+🛒 OPEN BOOST BAZAAR
+</button>
+
+<div class="bazaar-box" id="bazaarBox">
+
+<h2>🛒 BOOST BAZAAR</h2>
+<p style="color:#f5ce63">Supermarket Shopping</p>
+
+<input class="bazaar-input"
+id="bazaarSearch"
+placeholder="Search Products..."
+oninput="renderBazaar()">
+
+<div id="bazaarProducts"></div>
+
+<h2>My Shopping Cart</h2>
+<div id="bazaarCart">Cart is Empty</div>
+
+<h3 id="bazaarTotal" style="color:#f5ce63">
+Total: ₹0
+</h3>
+
+<h2>Delivery Details</h2>
+
+<input class="bazaar-input"
+id="bazaarName"
+placeholder="Customer Name">
+
+<input class="bazaar-input"
+id="bazaarPhone"
+placeholder="Mobile Number"
+maxlength="10">
+
+<input class="bazaar-input"
+id="bazaarAddress"
+placeholder="Delivery Address">
+
+<button class="account-btn"
+onclick="placeBazaarOrder()">
+PLACE BAZAAR ORDER
+</button>
+
+<div id="bazaarResult"></div>
+
+<button class="account-btn"
+onclick="closeBazaar()">
+BACK HOME
+</button>
+
+</div>
+
+<script>
+const bazaarItems = [
+ {id:1,name:"Rice 5 KG",price:350,icon:"🍚"},
+ {id:2,name:"Toor Dal 1 KG",price:160,icon:"🫘"},
+ {id:3,name:"Milk 1 Litre",price:65,icon:"🥛"},
+ {id:4,name:"Tomato 1 KG",price:40,icon:"🍅"},
+ {id:5,name:"Potato 1 KG",price:35,icon:"🥔"},
+ {id:6,name:"Onion 1 KG",price:45,icon:"🧅"},
+ {id:7,name:"Apples 1 KG",price:150,icon:"🍎"},
+ {id:8,name:"Cooking Oil 1 Litre",price:140,icon:"🫗"},
+ {id:9,name:"Bath Soap",price:45,icon:"🧼"},
+ {id:10,name:"Detergent Powder",price:110,icon:"🧺"}
+];
+
+let bazaarCart={};
+
+function showBazaar() {
+ document.getElementById("home").style.display="none";
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ ["accountBox","riderBox","adminBox","foodBox",
+ "rideBox","medicalBox"].forEach(id=>{
+  document.getElementById(id).style.display="none";
+ });
+
+ document.getElementById("bazaarBox").style.display="block";
+ renderBazaar();
+ renderBazaarCart();
+}
+
+function renderBazaar() {
+ let search=document.getElementById("bazaarSearch").value.toLowerCase();
+
+ let products=bazaarItems.filter(x=>
+  x.name.toLowerCase().includes(search)
+ );
+
+ document.getElementById("bazaarProducts").innerHTML=
+ products.map(x=>`
+ <div class="bazaar-card">
+  <div style="font-size:32px">${x.icon}</div>
+  <div style="flex:1">
+   <b style="color:#f5ce63">${x.name}</b>
+   <p>₹${x.price}</p>
+   <button onclick="addBazaar(${x.id})">ADD +</button>
+  </div>
+ </div>
+ `).join("") || "No products found";
+}
+
+function addBazaar(id) {
+ bazaarCart[id]=(bazaarCart[id]||0)+1;
+ renderBazaarCart();
+}
+
+function changeBazaar(id,n) {
+ bazaarCart[id]+=n;
+ if(bazaarCart[id]<=0) delete bazaarCart[id];
+ renderBazaarCart();
+}
+
+function renderBazaarCart() {
+ let html="";
+ let total=0;
+
+ Object.keys(bazaarCart).forEach(id=>{
+  let x=bazaarItems.find(p=>p.id==id);
+  let qty=bazaarCart[id];
+  total+=x.price*qty;
+
+  html+=`
+  <div class="item">
+  ${x.name} × ${qty}
+  = ₹${x.price*qty}<br>
+  <button onclick="changeBazaar(${id},-1)">−</button>
+  <button onclick="changeBazaar(${id},1)">+</button>
+  </div>`;
+ });
+
+ document.getElementById("bazaarCart").innerHTML=
+ html||"Cart is Empty";
+
+ document.getElementById("bazaarTotal").innerText=
+ "Total: ₹"+total;
+}
+
+function placeBazaarOrder() {
+ let name=document.getElementById("bazaarName").value.trim();
+ let phone=document.getElementById("bazaarPhone").value.trim();
+ let address=document.getElementById("bazaarAddress").value.trim();
+
+ if(!Object.keys(bazaarCart).length||
+ !name||!address||!/^[0-9]{10}$/.test(phone)) {
+  alert("Complete cart and customer details");
+  return;
+ }
+
+ let total=0;
+ let items=[];
+
+ Object.keys(bazaarCart).forEach(id=>{
+  let x=bazaarItems.find(p=>p.id==id);
+  let qty=bazaarCart[id];
+  total+=x.price*qty;
+  items.push({name:x.name,price:x.price,quantity:qty});
+ });
+
+ let order={
+  id:"BB"+Date.now(),
+  customer:name,
+  phone:phone,
+  address:address,
+  items:items,
+  total:total,
+  status:"Demo Order - Pending",
+  date:new Date().toLocaleString()
+ };
+
+ let orders=JSON.parse(
+  localStorage.getItem("boostBazaarOrders")||"[]"
+ );
+
+ orders.push(order);
+ localStorage.setItem("boostBazaarOrders",JSON.stringify(orders));
+
+ document.getElementById("bazaarResult").innerHTML=
+ "<div class='item'>Order ID: "+order.id+
+ "<br>Total: ₹"+total+
+ "<br>Status: "+order.status+"</div>";
+
+ bazaarCart={};
+ renderBazaarCart();
+
+ alert("Demo Bazaar Order Created!");
+}
+
+function closeBazaar() {
+ document.getElementById("bazaarBox").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+</script>
+
+<!-- BOOST RIDER ASSIGNMENT MODULE -->
+
+<style>
+.track-box {
+ display:none;
+ margin:15px;
+ padding:18px;
+ background:#111;
+ border:1px solid #c49b38;
+ border-radius:15px;
+}
+.track-card {
+ background:#202020;
+ border:1px solid #a78332;
+ border-radius:12px;
+ padding:15px;
+ margin:12px 0;
+}
+.track-card h3 {
+ color:#f5ce63;
+ margin-bottom:10px;
+}
+.track-card p {
+ margin:6px 0;
+ font-size:13px;
+}
+.track-card select {
+ width:100%;
+ padding:12px;
+ background:#080808;
+ color:white;
+ border:1px solid #c49b38;
+ border-radius:8px;
+ margin:8px 0;
+}
+.track-status {
+ color:#f5ce63;
+ font-weight:bold;
+}
+</style>
+
+<button class="account-btn" onclick="showTracking()">
+📍 RIDER ASSIGNMENT & TRACKING
+</button>
+
+<div class="track-box" id="trackingBox">
+
+<h2>📍 BOOST TRACKING</h2>
+<p style="color:#f5ce63">
+Company Booking Management
+</p>
+
+<div id="trackingOrders"></div>
+
+<button class="account-btn" onclick="refreshTracking()">
+REFRESH BOOKINGS
+</button>
+
+<button class="account-btn" onclick="closeTracking()">
+BACK HOME
+</button>
+
+</div>
+
+<script>
+function showTracking() {
+
+ document.getElementById("home").style.display="none";
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ [
+ "accountBox","riderBox","adminBox",
+ "foodBox","rideBox","medicalBox","bazaarBox"
+ ].forEach(id=>{
+  document.getElementById(id).style.display="none";
+ });
+
+ document.getElementById("trackingBox").style.display="block";
+
+ refreshTracking();
+}
+
+function getAllBoostOrders() {
+
+ let categories=[
+  {key:"boostFoodOrders",type:"FOOD"},
+  {key:"boostRideBookings",type:"RIDE"},
+  {key:"boostMedicalOrders",type:"MEDICAL"},
+  {key:"boostBazaarOrders",type:"BAZAAR"}
+ ];
+
+ let result=[];
+
+ categories.forEach(category=>{
+  let data=JSON.parse(
+   localStorage.getItem(category.key)||"[]"
+  );
+
+  data.forEach((order,index)=>{
+   result.push({
+    ...order,
+    type:category.type,
+    storageKey:category.key,
+    index:index
+   });
+  });
+ });
+
+ return result;
+}
+
+function updateBoostOrder(key,index,field,value) {
+
+ let data=JSON.parse(
+  localStorage.getItem(key)||"[]"
+ );
+
+ if(!data[index]) return;
+
+ data[index][field]=value;
+
+ localStorage.setItem(key,JSON.stringify(data));
+
+ refreshTracking();
+}
+
+function refreshTracking() {
+
+ let orders=getAllBoostOrders();
+ let html="";
+
+ if(orders.length===0) {
+  document.getElementById("trackingOrders").innerHTML=
+   "<div class='track-card'>No bookings available.</div>";
+  return;
+ }
+
+ orders.reverse().forEach(order=>{
+
+  let id=order.orderId||order.id;
+  let customer=order.customer||"Customer";
+  let status=order.status||"Pending";
+  let rider=order.assignedRider||"Not Assigned";
+
+  html+=`
+  <div class="track-card">
+
+   <h3>${order.type} BOOKING</h3>
+
+   <p>Booking ID: ${id}</p>
+   <p>Customer: ${customer}</p>
+   <p>Rider: ${rider}</p>
+   <p class="track-status">Status: ${status}</p>
+
+   <select
+   onchange="updateBoostOrder(
+    '${order.storageKey}',
+    ${order.index},
+    'assignedRider',
+    this.value
+   )">
+
+    <option value="">Select Rider</option>
+    <option value="Rider 1">Rider 1</option>
+    <option value="Rider 2">Rider 2</option>
+    <option value="Rider 3">Rider 3</option>
+
+   </select>
+
+   <select
+   onchange="updateBoostOrder(
+    '${order.storageKey}',
+    ${order.index},
+    'status',
+    this.value
+   )">
+
+    <option value="">Update Status</option>
+    <option value="Rider Assigned">Rider Assigned</option>
+    <option value="Accepted">Accepted</option>
+    <option value="Pickup Completed">Pickup Completed</option>
+    <option value="On The Way">On The Way</option>
+    <option value="Delivered">Delivered</option>
+    <option value="Cancelled">Cancelled</option>
+
+   </select>
+
+  </div>`;
+ });
+
+ document.getElementById("trackingOrders").innerHTML=html;
+}
+
+function closeTracking() {
+ document.getElementById("trackingBox").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+</script>
+
+<style>
+.payment-box {
+  background:#111;
+  color:#f5c542;
+  border:1px solid #b8860b;
+  border-radius:16px;
+  padding:18px;
+  margin:15px 0;
+}
+.payment-box input,
+.payment-box select {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #c9a227;
+  box-sizing:border-box;
+}
+.payment-box button {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#9b7410,#ffd700);
+  color:#111;
+  font-weight:bold;
+  border:0;
+  border-radius:10px;
+  margin-top:10px;
+}
+</style>
+
+<section class="payment-box">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Secure Payment</h3>
+
+  <label>Order Type</label>
+  <select id="boostPayService">
+    <option>Food</option>
+    <option>Ride</option>
+    <option>Medical</option>
+    <option>Bazaar</option>
+  </select>
+
+  <label>Order Amount (₹)</label>
+  <input id="boostPayAmount" type="number"
+         min="1" placeholder="Enter amount">
+
+  <label>Payment Method</label>
+  <select id="boostPayMethod">
+    <option>UPI</option>
+    <option>Credit / Debit Card</option>
+    <option>Net Banking</option>
+    <option>Cash on Delivery</option>
+  </select>
+
+  <button onclick="boostPaymentDemo()">
+    CONTINUE TO PAYMENT
+  </button>
+
+  <p id="boostPayMessage"></p>
+</section>
+
+<script>
+function boostPaymentDemo() {
+  const service = document.getElementById("boostPayService").value;
+  const amount = Number(document.getElementById("boostPayAmount").value);
+  const method = document.getElementById("boostPayMethod").value;
+  const message = document.getElementById("boostPayMessage");
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    message.textContent = "Please enter a valid amount.";
+    return;
+  }
+
+  if (method === "Cash on Delivery") {
+    message.textContent =
+      "Demo: Cash on Delivery selected for " + service +
+      ". Amount: ₹" + amount;
+  } else {
+    message.textContent =
+      "Demo only: " + method +
+      " payment selected. Real payment gateway is not connected yet.";
+  }
+}
+</script>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// Firebase Console లో Web App Config తీసుకుని ఇక్కడ పెట్టాలి.
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+let boostDB = null;
+
+try {
+  if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+    firebase.initializeApp(firebaseConfig);
+    boostDB = firebase.firestore();
+    console.log("BOOST Cloud Database Connected");
+  }
+} catch (error) {
+  console.error("Firebase connection error:", error);
+}
+
+async function boostSaveTest() {
+  if (!boostDB) {
+    alert("ముందుగా Firebase Config పెట్టాలి.");
+    return;
+  }
+
+  try {
+    await boostDB.collection("connection_tests").add({
+      project: "BOOST HYDERABAD",
+      status: "Connected",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert("Cloud Database Connection Successful!");
+  } catch (error) {
+    alert("Connection failed. Firebase settings check చేయండి.");
+    console.error(error);
+  }
+}
+</script>
+
+<button onclick="boostSaveTest()">
+  TEST CLOUD CONNECTION
+</button>
+
+<style>
+.boost-login {
+  background:#101010;
+  color:#f5c542;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-login input {
+  width:100%;
+  box-sizing:border-box;
+  padding:14px;
+  margin:9px 0;
+  border:1px solid #c9a227;
+  border-radius:9px;
+}
+.boost-login button {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+  margin-top:12px;
+}
+</style>
+
+<section class="boost-login">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Customer Registration</h3>
+
+  <input id="customerName"
+    placeholder="Enter Your Name">
+
+  <input id="customerMobile"
+    type="tel" maxlength="10"
+    placeholder="10 Digit Mobile Number">
+
+  <button onclick="boostCustomerRegister()">
+    REGISTER
+  </button>
+
+  <p id="customerMessage"></p>
+</section>
+
+<script>
+async function boostCustomerRegister() {
+  const name = document.getElementById("customerName").value.trim();
+  const mobile = document.getElementById("customerMobile").value.trim();
+  const msg = document.getElementById("customerMessage");
+
+  if (name.length < 2) {
+    msg.textContent = "Enter your name.";
+    return;
+  }
+
+  if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+    msg.textContent = "Enter a valid mobile number.";
+    return;
+  }
+
+  if (!boostDB) {
+    msg.textContent =
+      "Demo only: Firebase connection is not configured.";
+    return;
+  }
+
+  msg.textContent =
+    "Registration needs secure Firebase Authentication. OTP verification is not connected yet.";
+}
+</script>
+
+<style>
+.boost-rider {
+  background:#101010;
+  color:#ffd700;
+  padding:20px;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  margin:15px 0;
+}
+.boost-rider input,
+.boost-rider select {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #c9a227;
+}
+.boost-rider button {
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  font-weight:bold;
+}
+.rider-stat {
+  background:#222;
+  padding:14px;
+  border-radius:10px;
+  margin:10px 0;
+}
+</style>
+
+<section class="boost-rider">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Rider Dashboard</h3>
+
+  <input id="riderName"
+    placeholder="Rider Name">
+
+  <input id="riderId"
+    placeholder="Rider ID">
+
+  <button onclick="boostRiderLogin()">
+    OPEN DASHBOARD
+  </button>
+
+  <div id="riderDashboard" hidden>
+    <div class="rider-stat">
+      <h3 id="riderWelcome">Welcome Rider</h3>
+      <p id="riderIdentity"></p>
+    </div>
+
+    <div class="rider-stat">
+      <h3>Work Status</h3>
+      <select id="riderWorkStatus">
+        <option>Available</option>
+        <option>Busy</option>
+        <option>Offline</option>
+      </select>
+      <button onclick="boostUpdateRiderStatus()">
+        UPDATE STATUS
+      </button>
+      <p id="riderStatusMessage"></p>
+    </div>
+
+    <div class="rider-stat">
+      <h3>Today's Orders</h3>
+      <p id="riderOrderCount">0</p>
+      <p>Demo Dashboard</p>
+    </div>
+  </div>
+</section>
+
+<script>
+function boostRiderLogin() {
+  const name = document.getElementById("riderName").value.trim();
+  const id = document.getElementById("riderId").value.trim();
+
+  if (!name || !id) {
+    alert("Enter Rider Name and Rider ID");
+    return;
+  }
+
+  document.getElementById("riderWelcome").textContent =
+    "Welcome " + name;
+
+  document.getElementById("riderIdentity").textContent =
+    "Rider ID: " + id;
+
+  document.getElementById("riderDashboard").hidden = false;
+}
+
+function boostUpdateRiderStatus() {
+  const status =
+    document.getElementById("riderWorkStatus").value;
+
+  document.getElementById("riderStatusMessage").textContent =
+    "Demo status updated: " + status;
+}
+</script>
+
+<style>
+.boost-restaurant {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-restaurant input,
+.boost-restaurant textarea,
+.boost-restaurant select {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-restaurant button {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+</style>
+
+<section class="boost-restaurant">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Restaurant Partner Registration</h3>
+
+  <input id="restaurantName"
+    placeholder="Restaurant Name">
+
+  <input id="restaurantOwner"
+    placeholder="Owner Name">
+
+  <input id="restaurantMobile"
+    type="tel" maxlength="10"
+    placeholder="Mobile Number">
+
+  <textarea id="restaurantAddress"
+    placeholder="Restaurant Address"></textarea>
+
+  <select id="restaurantCategory">
+    <option value="">Select Food Category</option>
+    <option>South Indian</option>
+    <option>North Indian</option>
+    <option>Biryani</option>
+    <option>Fast Food</option>
+    <option>Bakery</option>
+    <option>Other</option>
+  </select>
+
+  <input id="restaurantFssai"
+    placeholder="FSSAI Licence Number">
+
+  <button onclick="boostRestaurantRegister()">
+    SUBMIT PARTNER APPLICATION
+  </button>
+
+  <p id="restaurantMessage"></p>
+</section>
+
+<script>
+async function boostRestaurantRegister() {
+  const name = document.getElementById("restaurantName").value.trim();
+  const owner = document.getElementById("restaurantOwner").value.trim();
+  const mobile = document.getElementById("restaurantMobile").value.trim();
+  const address = document.getElementById("restaurantAddress").value.trim();
+  const category = document.getElementById("restaurantCategory").value;
+  const fssai = document.getElementById("restaurantFssai").value.trim();
+
+  const msg = document.getElementById("restaurantMessage");
+
+  if (!name || !owner || !address || !category ||
+      !/^[6-9][0-9]{9}$/.test(mobile) || !fssai) {
+    msg.textContent = "Please complete all fields correctly.";
+    return;
+  }
+
+  if (!boostDB) {
+    msg.textContent =
+      "Demo only. Connect secure Firebase backend to submit.";
+    return;
+  }
+
+  msg.textContent =
+    "Application form ready. Secure partner submission is not connected yet.";
+}
+</script>
+
+<style>
+.boost-medpartner {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-medpartner input,
+.boost-medpartner select,
+.boost-medpartner textarea {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-medpartner button {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+</style>
+
+<section class="boost-medpartner">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Medical Shop Partner</h3>
+
+  <input id="medShopName"
+    placeholder="Medical Shop Name">
+
+  <input id="medOwner"
+    placeholder="Owner / Pharmacist Name">
+
+  <input id="medMobile"
+    type="tel" maxlength="10"
+    placeholder="Mobile Number">
+
+  <textarea id="medAddress"
+    placeholder="Medical Shop Address"></textarea>
+
+  <select id="medPartnerType">
+    <option value="">Select Shop Type</option>
+    <option>Apollo Pharmacy</option>
+    <option>MedPlus</option>
+    <option>Local Medical Shop</option>
+    <option>Other Licensed Pharmacy</option>
+  </select>
+
+  <input id="medLicense"
+    placeholder="Drug Licence Number">
+
+  <button onclick="boostMedicalPartner()">
+    SUBMIT APPLICATION
+  </button>
+
+  <p id="medPartnerMessage"></p>
+</section>
+
+<script>
+function boostMedicalPartner() {
+  const name = document.getElementById("medShopName").value.trim();
+  const owner = document.getElementById("medOwner").value.trim();
+  const mobile = document.getElementById("medMobile").value.trim();
+  const address = document.getElementById("medAddress").value.trim();
+  const type = document.getElementById("medPartnerType").value;
+  const license = document.getElementById("medLicense").value.trim();
+
+  const msg = document.getElementById("medPartnerMessage");
+
+  if (!name || !owner || !address || !type || !license ||
+      !/^[6-9][0-9]{9}$/.test(mobile)) {
+    msg.textContent = "Please fill all fields correctly.";
+    return;
+  }
+
+  msg.textContent =
+    "Demo application prepared. Official licence verification and secure submission are pending.";
+}
+</script>
+
+<style>
+.boost-bazaar-partner {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-bazaar-partner input,
+.boost-bazaar-partner select,
+.boost-bazaar-partner textarea {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-bazaar-partner button {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+</style>
+
+<section class="boost-bazaar-partner">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Supermarket Partner Registration</h3>
+
+  <input id="bazaarShop"
+    placeholder="Supermarket Name">
+
+  <input id="bazaarOwner"
+    placeholder="Owner Name">
+
+  <input id="bazaarMobile"
+    type="tel" maxlength="10"
+    placeholder="Mobile Number">
+
+  <textarea id="bazaarAddress"
+    placeholder="Shop Address"></textarea>
+
+  <select id="bazaarType">
+    <option value="">Select Store Type</option>
+    <option>Supermarket</option>
+    <option>Grocery Store</option>
+    <option>Department Store</option>
+    <option>Wholesale Store</option>
+    <option>Other</option>
+  </select>
+
+  <input id="bazaarGst"
+    placeholder="GST Number (if applicable)">
+
+  <button onclick="boostBazaarPartner()">
+    SUBMIT APPLICATION
+  </button>
+
+  <p id="bazaarMessage"></p>
+</section>
+
+<script>
+function boostBazaarPartner() {
+  const shop = document.getElementById("bazaarShop").value.trim();
+  const owner = document.getElementById("bazaarOwner").value.trim();
+  const mobile = document.getElementById("bazaarMobile").value.trim();
+  const address = document.getElementById("bazaarAddress").value.trim();
+  const type = document.getElementById("bazaarType").value;
+  const gst = document.getElementById("bazaarGst").value.trim();
+
+  const msg = document.getElementById("bazaarMessage");
+
+  if (!shop || !owner || !address || !type ||
+      !/^[6-9][0-9]{9}$/.test(mobile)) {
+    msg.textContent = "Please fill all required fields correctly.";
+    return;
+  }
+
+  msg.textContent =
+    "Demo application prepared. Partner verification and secure submission are pending.";
+}
+</script>
+
+<style>
+.boost-admin {
+  background:#090909;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:18px;
+  margin:15px 0;
+}
+.boost-admin h2 {
+  text-align:center;
+}
+.boost-admin .admin-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.boost-admin .admin-card {
+  background:#1b1b1b;
+  padding:16px;
+  border:1px solid #755b17;
+  border-radius:12px;
+}
+.boost-admin button {
+  width:100%;
+  padding:13px;
+  margin-top:12px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  font-weight:bold;
+}
+</style>
+
+<section class="boost-admin">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Admin Master Dashboard</h3>
+
+  <div class="admin-grid">
+    <div class="admin-card">
+      <h3>🍔 Food</h3>
+      <p id="adminFood">0 Orders</p>
+    </div>
+
+    <div class="admin-card">
+      <h3>🏍️ Ride</h3>
+      <p id="adminRide">0 Bookings</p>
+    </div>
+
+    <div class="admin-card">
+      <h3>💊 Medical</h3>
+      <p id="adminMedical">0 Requests</p>
+    </div>
+
+    <div class="admin-card">
+      <h3>🛒 Bazaar</h3>
+      <p id="adminBazaar">0 Orders</p>
+    </div>
+
+    <div class="admin-card">
+      <h3>👤 Customers</h3>
+      <p id="adminCustomers">0</p>
+    </div>
+
+    <div class="admin-card">
+      <h3>🛵 Riders</h3>
+      <p id="adminRiders">0</p>
+    </div>
+  </div>
+
+  <button onclick="boostRefreshAdmin()">
+    REFRESH DASHBOARD
+  </button>
+
+  <p id="adminRefreshMessage"></p>
+</section>
+
+<script>
+function boostAdminCount(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(data) ? data.length : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function boostRefreshAdmin() {
+  document.getElementById("adminFood").textContent =
+    boostAdminCount("boostFoodOrders") + " Orders";
+
+  document.getElementById("adminRide").textContent =
+    boostAdminCount("boostRideBookings") + " Bookings";
+
+  document.getElementById("adminMedical").textContent =
+    boostAdminCount("boostMedicalOrders") + " Requests";
+
+  document.getElementById("adminBazaar").textContent =
+    boostAdminCount("boostBazaarOrders") + " Orders";
+
+  document.getElementById("adminCustomers").textContent =
+    boostAdminCount("boostCustomers");
+
+  document.getElementById("adminRiders").textContent =
+    boostAdminCount("boostRiders");
+
+  document.getElementById("adminRefreshMessage").textContent =
+    "Demo data refreshed.";
+}
+
+boostRefreshAdmin();
+</script>
+
+<style>
+.boost-orders {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:18px;
+  margin:15px 0;
+}
+.boost-orders input,
+.boost-orders select {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #c9a227;
+}
+.boost-orders button {
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+.boost-order-card {
+  background:#222;
+  padding:14px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #705718;
+}
+</style>
+
+<section class="boost-orders">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Order Management</h3>
+
+  <input id="manageOrderId"
+    placeholder="Enter Order ID">
+
+  <select id="manageOrderType">
+    <option>Food</option>
+    <option>Ride</option>
+    <option>Medical</option>
+    <option>Bazaar</option>
+  </select>
+
+  <select id="manageOrderStatus">
+    <option>Order Placed</option>
+    <option>Confirmed</option>
+    <option>Preparing</option>
+    <option>Rider Assigned</option>
+    <option>Picked Up</option>
+    <option>On The Way</option>
+    <option>Delivered</option>
+    <option>Cancelled</option>
+  </select>
+
+  <button onclick="boostUpdateOrder()">
+    UPDATE ORDER STATUS
+  </button>
+
+  <p id="manageOrderMessage"></p>
+
+  <hr>
+
+  <h3>Recent Orders</h3>
+  <button onclick="boostShowOrders()">
+    LOAD DEMO ORDERS
+  </button>
+
+  <div id="boostOrderList"></div>
+</section>
+
+<script>
+const boostOrderCollections = {
+  Food: "boostFoodOrders",
+  Ride: "boostRideBookings",
+  Medical: "boostMedicalOrders",
+  Bazaar: "boostBazaarOrders"
+};
+
+function boostUpdateOrder() {
+  const id = document.getElementById("manageOrderId").value.trim();
+  const type = document.getElementById("manageOrderType").value;
+  const status = document.getElementById("manageOrderStatus").value;
+  const msg = document.getElementById("manageOrderMessage");
+
+  if (!id) {
+    msg.textContent = "Enter Order ID.";
+    return;
+  }
+
+  const key = boostOrderCollections[type];
+
+  try {
+    const orders = JSON.parse(localStorage.getItem(key) || "[]");
+    const index = orders.findIndex(order =>
+      String(order.id || order.orderId || "") === id
+    );
+
+    if (index === -1) {
+      msg.textContent = "Order not found in this device's demo data.";
+      return;
+    }
+
+    orders[index].status = status;
+    localStorage.setItem(key, JSON.stringify(orders));
+
+    msg.textContent = "Demo order status updated: " + status;
+    boostShowOrders();
+  } catch (error) {
+    msg.textContent = "Could not update demo order.";
+  }
+}
+
+function boostShowOrders() {
+  const list = document.getElementById("boostOrderList");
+  list.innerHTML = "";
+
+  Object.entries(boostOrderCollections).forEach(([type, key]) => {
+    let orders = [];
+
+    try {
+      orders = JSON.parse(localStorage.getItem(key) || "[]");
+    } catch (error) {}
+
+    if (!Array.isArray(orders)) return;
+
+    orders.forEach(order => {
+      const card = document.createElement("div");
+      card.className = "boost-order-card";
+
+      const heading = document.createElement("strong");
+      heading.textContent = type + " Order";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "ID: " + (order.id || order.orderId || "Not available") +
+        " | Status: " + (order.status || "Order Placed");
+
+      card.append(heading, details);
+      list.appendChild(card);
+    });
+  });
+
+  if (!list.children.length) {
+    list.textContent = "No demo orders found on this device.";
+  }
+}
+</script>
+
+<style>
+.boost-gps {
+  background:#101010;
+  color:#ffd700;
+  padding:18px;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  margin:15px 0;
+}
+.boost-gps button {
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+.boost-gps iframe {
+  width:100%;
+  height:300px;
+  border:0;
+  border-radius:12px;
+}
+</style>
+
+<section class="boost-gps">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Rider GPS Tracking</h3>
+
+  <button onclick="boostStartGPS()">
+    START RIDER GPS
+  </button>
+
+  <button onclick="boostStopGPS()">
+    STOP GPS
+  </button>
+
+  <p id="boostGPSStatus">
+    GPS Not Started
+  </p>
+
+  <p id="boostGPSCoordinates">
+    Location: Waiting...
+  </p>
+
+  <iframe
+    id="boostGPSMap"
+    title="Rider location map"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</section>
+
+<script>
+let boostGPSWatch = null;
+
+function boostStartGPS() {
+  const status = document.getElementById("boostGPSStatus");
+
+  if (!navigator.geolocation) {
+    status.textContent = "GPS not supported.";
+    return;
+  }
+
+  if (!window.isSecureContext) {
+    status.textContent =
+      "GPS కోసం HTTPS website లేదా localhost అవసరం.";
+    return;
+  }
+
+  status.textContent = "Waiting for location permission...";
+
+  boostGPSWatch = navigator.geolocation.watchPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      document.getElementById("boostGPSStatus").textContent =
+        "GPS Active";
+
+      document.getElementById("boostGPSCoordinates").textContent =
+        "Latitude: " + lat.toFixed(6) +
+        " | Longitude: " + lng.toFixed(6);
+
+      document.getElementById("boostGPSMap").src =
+        "https://www.openstreetmap.org/export/embed.html?marker=" +
+        lat + "," + lng +
+        "&zoom=16";
+    },
+    function(error) {
+      status.textContent = "GPS Error: " + error.message;
+    },
+    {
+      enableHighAccuracy: true,
+      maximumAge: 5000,
+      timeout: 15000
+    }
+  );
+}
+
+function boostStopGPS() {
+  if (boostGPSWatch !== null) {
+    navigator.geolocation.clearWatch(boostGPSWatch);
+    boostGPSWatch = null;
+  }
+
+  document.getElementById("boostGPSStatus").textContent =
+    "GPS Stopped";
+}
+</script>
+
+<style>
+.boost-customer-track {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-customer-track input,
+.boost-customer-track select {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-customer-track button {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+.boost-track-result {
+  background:#222;
+  padding:15px;
+  margin-top:15px;
+  border-radius:10px;
+}
+</style>
+
+<section class="boost-customer-track">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Track Your Order</h3>
+
+  <select id="customerTrackType">
+    <option>Food</option>
+    <option>Ride</option>
+    <option>Medical</option>
+    <option>Bazaar</option>
+  </select>
+
+  <input id="customerTrackId"
+    placeholder="Enter Your Order ID">
+
+  <button onclick="boostTrackCustomerOrder()">
+    TRACK ORDER
+  </button>
+
+  <div id="customerTrackResult"
+       class="boost-track-result">
+    Your order status will appear here.
+  </div>
+</section>
+
+<script>
+function boostTrackCustomerOrder() {
+  const type = document.getElementById("customerTrackType").value;
+  const id = document.getElementById("customerTrackId").value.trim();
+  const result = document.getElementById("customerTrackResult");
+
+  const collections = {
+    Food: "boostFoodOrders",
+    Ride: "boostRideBookings",
+    Medical: "boostMedicalOrders",
+    Bazaar: "boostBazaarOrders"
+  };
+
+  if (!id) {
+    result.textContent = "Please enter Order ID.";
+    return;
+  }
+
+  try {
+    const orders = JSON.parse(
+      localStorage.getItem(collections[type]) || "[]"
+    );
+
+    const order = orders.find(item =>
+      String(item.id || item.orderId || "") === id
+    );
+
+    if (!order) {
+      result.textContent =
+        "Order not found on this device. This is a demo tracker.";
+      return;
+    }
+
+    result.textContent =
+      "Service: " + type +
+      " | Order ID: " + id +
+      " | Status: " + (order.status || "Order Placed");
+  } catch (error) {
+    result.textContent = "Unable to load demo order.";
+  }
+}
+</script>
+
+<style>
+.boost-help {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-help input,
+.boost-help select,
+.boost-help textarea {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-help button {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+.boost-complaint {
+  background:#222;
+  border-radius:10px;
+  padding:12px;
+  margin-top:10px;
+}
+</style>
+
+<section class="boost-help">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Customer Help Centre</h3>
+
+  <input id="helpCustomerName"
+    placeholder="Your Name">
+
+  <input id="helpCustomerMobile"
+    type="tel" maxlength="10"
+    placeholder="Mobile Number">
+
+  <select id="helpService">
+    <option>Food</option>
+    <option>Ride</option>
+    <option>Medical</option>
+    <option>Bazaar</option>
+  </select>
+
+  <input id="helpOrderId"
+    placeholder="Order ID (if available)">
+
+  <select id="helpIssue">
+    <option>Order Delay</option>
+    <option>Payment Problem</option>
+    <option>Wrong Order</option>
+    <option>Rider Behaviour</option>
+    <option>Refund Request</option>
+    <option>Other</option>
+  </select>
+
+  <textarea id="helpDescription"
+    rows="4"
+    placeholder="Explain your problem"></textarea>
+
+  <button onclick="boostSubmitComplaint()">
+    SUBMIT COMPLAINT
+  </button>
+
+  <p id="helpMessage"></p>
+
+  <hr>
+
+  <h3>My Complaints</h3>
+  <div id="boostComplaintList"></div>
+</section>
+
+<script>
+function boostSubmitComplaint() {
+  const name = document.getElementById("helpCustomerName").value.trim();
+  const mobile = document.getElementById("helpCustomerMobile").value.trim();
+  const service = document.getElementById("helpService").value;
+  const orderId = document.getElementById("helpOrderId").value.trim();
+  const issue = document.getElementById("helpIssue").value;
+  const description = document.getElementById("helpDescription").value.trim();
+  const message = document.getElementById("helpMessage");
+
+  if (!name || !/^[6-9][0-9]{9}$/.test(mobile) ||
+      !description) {
+    message.textContent =
+      "Please enter your name, valid mobile number and complaint.";
+    return;
+  }
+
+  const complaints = JSON.parse(
+    localStorage.getItem("boostComplaints") || "[]"
+  );
+
+  const complaint = {
+    id: "BHC" + Date.now(),
+    name,
+    mobile,
+    service,
+    orderId,
+    issue,
+    description,
+    status: "Submitted",
+    date: new Date().toLocaleString()
+  };
+
+  complaints.push(complaint);
+
+  localStorage.setItem(
+    "boostComplaints",
+    JSON.stringify(complaints)
+  );
+
+  message.textContent =
+    "Demo complaint submitted. ID: " + complaint.id;
+
+  document.getElementById("helpDescription").value = "";
+  boostShowComplaints();
+}
+
+function boostShowComplaints() {
+  const list = document.getElementById("boostComplaintList");
+  list.replaceChildren();
+
+  let complaints = [];
+
+  try {
+    complaints = JSON.parse(
+      localStorage.getItem("boostComplaints") || "[]"
+    );
+  } catch (error) {}
+
+  complaints.slice().reverse().forEach(item => {
+    const card = document.createElement("div");
+    card.className = "boost-complaint";
+
+    const title = document.createElement("strong");
+    title.textContent = item.id;
+
+    const details = document.createElement("p");
+    details.textContent =
+      item.service + " | " + item.issue +
+      " | Status: " + item.status;
+
+    card.append(title, details);
+    list.appendChild(card);
+  });
+
+  if (!list.children.length) {
+    list.textContent = "No complaints yet.";
+  }
+}
+
+boostShowComplaints();
+</script>
+
+<style>
+.boost-earnings {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-earnings input {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-earnings button {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+.boost-earning-card {
+  background:#222;
+  padding:14px;
+  border-radius:10px;
+  margin:10px 0;
+}
+</style>
+
+<section class="boost-earnings">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Rider Earnings Dashboard</h3>
+
+  <input id="earningRiderId"
+    placeholder="Rider ID">
+
+  <input id="earningTrips"
+    type="number" min="0"
+    placeholder="Completed Deliveries">
+
+  <input id="earningPerTrip"
+    type="number" min="0"
+    placeholder="Earning Per Delivery ₹">
+
+  <input id="earningBonus"
+    type="number" min="0"
+    placeholder="Incentive Bonus ₹">
+
+  <button onclick="boostCalculateEarnings()">
+    CALCULATE EARNINGS
+  </button>
+
+  <div class="boost-earning-card">
+    <h3>Delivery Earnings</h3>
+    <p id="earningBase">₹0</p>
+
+    <h3>Incentive</h3>
+    <p id="earningExtra">₹0</p>
+
+    <h2>Total Earnings</h2>
+    <h2 id="earningTotal">₹0</h2>
+  </div>
+
+  <button onclick="boostSaveEarnings()">
+    SAVE DEMO RECORD
+  </button>
+
+  <p id="earningMessage"></p>
+</section>
+
+<script>
+let boostCurrentEarning = null;
+
+function boostCalculateEarnings() {
+  const riderId =
+    document.getElementById("earningRiderId").value.trim();
+
+  const trips = Number(
+    document.getElementById("earningTrips").value
+  );
+
+  const perTrip = Number(
+    document.getElementById("earningPerTrip").value
+  );
+
+  const bonus = Number(
+    document.getElementById("earningBonus").value || 0
+  );
+
+  if (!riderId || !Number.isInteger(trips) || trips < 0 ||
+      !Number.isFinite(perTrip) || perTrip < 0 ||
+      !Number.isFinite(bonus) || bonus < 0) {
+    alert("Please enter valid earnings details.");
+    return;
+  }
+
+  const base = trips * perTrip;
+  const total = base + bonus;
+
+  boostCurrentEarning = {
+    id: riderId,
+    trips: trips,
+    base: base,
+    bonus: bonus,
+    total: total,
+    date: new Date().toISOString()
+  };
+
+  document.getElementById("earningBase").textContent =
+    "₹" + base.toFixed(2);
+
+  document.getElementById("earningExtra").textContent =
+    "₹" + bonus.toFixed(2);
+
+  document.getElementById("earningTotal").textContent =
+    "₹" + total.toFixed(2);
+}
+
+function boostSaveEarnings() {
+  if (!boostCurrentEarning) {
+    alert("Calculate earnings first.");
+    return;
+  }
+
+  const records = JSON.parse(
+    localStorage.getItem("boostRiderEarnings") || "[]"
+  );
+
+  records.push(boostCurrentEarning);
+
+  localStorage.setItem(
+    "boostRiderEarnings",
+    JSON.stringify(records)
+  );
+
+  document.getElementById("earningMessage").textContent =
+    "Demo earnings record saved. Actual payout not processed.";
+}
+</script>
+
+<style>
+.boost-finance {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-finance input {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-finance button {
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+.boost-finance-card {
+  background:#222;
+  padding:14px;
+  margin-top:12px;
+  border-radius:10px;
+}
+</style>
+
+<section class="boost-finance">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Company Finance Dashboard</h3>
+
+  <label>Food Revenue ₹</label>
+  <input id="finFood" type="number" min="0" value="0">
+
+  <label>Ride Revenue ₹</label>
+  <input id="finRide" type="number" min="0" value="0">
+
+  <label>Medical Revenue ₹</label>
+  <input id="finMedical" type="number" min="0" value="0">
+
+  <label>Bazaar Revenue ₹</label>
+  <input id="finBazaar" type="number" min="0" value="0">
+
+  <label>Rider Payments ₹</label>
+  <input id="finRider" type="number" min="0" value="0">
+
+  <label>Staff Salaries ₹</label>
+  <input id="finSalary" type="number" min="0" value="0">
+
+  <label>Marketing Expenses ₹</label>
+  <input id="finMarketing" type="number" min="0" value="0">
+
+  <label>Other Expenses ₹</label>
+  <input id="finOther" type="number" min="0" value="0">
+
+  <button onclick="boostCalculateFinance()">
+    CALCULATE COMPANY PROFIT
+  </button>
+
+  <div class="boost-finance-card">
+    <p>Total Revenue</p>
+    <h2 id="finRevenue">₹0</h2>
+
+    <p>Total Expenses</p>
+    <h2 id="finExpenses">₹0</h2>
+
+    <p>Net Operating Result</p>
+    <h1 id="finProfit">₹0</h1>
+
+    <p id="finMessage"></p>
+  </div>
+</section>
+
+<script>
+function boostCalculateFinance() {
+  const ids = [
+    "finFood", "finRide", "finMedical", "finBazaar",
+    "finRider", "finSalary", "finMarketing", "finOther"
+  ];
+
+  const values = {};
+
+  for (const id of ids) {
+    const raw = document.getElementById(id).value;
+    const value = Number(raw);
+
+    if (raw === "" || !Number.isFinite(value) || value < 0) {
+      alert("Enter valid non-negative amounts.");
+      return;
+    }
+
+    values[id] = value;
+  }
+
+  const revenue =
+    values.finFood + values.finRide +
+    values.finMedical + values.finBazaar;
+
+  const expenses =
+    values.finRider + values.finSalary +
+    values.finMarketing + values.finOther;
+
+  const profit = revenue - expenses;
+
+  document.getElementById("finRevenue").textContent =
+    "₹" + revenue.toLocaleString("en-IN");
+
+  document.getElementById("finExpenses").textContent =
+    "₹" + expenses.toLocaleString("en-IN");
+
+  document.getElementById("finProfit").textContent =
+    "₹" + profit.toLocaleString("en-IN");
+
+  document.getElementById("finMessage").textContent =
+    profit >= 0 ? "Operating surplus" : "Operating loss";
+}
+</script>
+
+<style>
+.boost-notify {
+  background:#101010;
+  color:#ffd700;
+  padding:20px;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  margin:15px 0;
+}
+.boost-notify input,
+.boost-notify select {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-notify button {
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  font-weight:bold;
+}
+.boost-notification-card {
+  background:#222;
+  padding:13px;
+  margin-top:10px;
+  border-radius:10px;
+}
+</style>
+
+<section class="boost-notify">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Notification Centre 🔔</h3>
+
+  <select id="notifyReceiver">
+    <option>Customer</option>
+    <option>Rider</option>
+    <option>Restaurant</option>
+    <option>Medical Shop</option>
+    <option>Bazaar Partner</option>
+  </select>
+
+  <input id="notifyOrderId"
+    placeholder="Order ID">
+
+  <select id="notifyType">
+    <option>Order Confirmed</option>
+    <option>Rider Assigned</option>
+    <option>Order Picked Up</option>
+    <option>On The Way</option>
+    <option>Order Delivered</option>
+    <option>Order Cancelled</option>
+    <option>Payment Received</option>
+  </select>
+
+  <button onclick="boostCreateNotification()">
+    CREATE NOTIFICATION
+  </button>
+
+  <p id="notifyMessage"></p>
+
+  <h3>Recent Notifications</h3>
+  <div id="boostNotificationList"></div>
+</section>
+
+<script>
+function boostCreateNotification() {
+  const receiver =
+    document.getElementById("notifyReceiver").value;
+
+  const orderId =
+    document.getElementById("notifyOrderId").value.trim();
+
+  const type =
+    document.getElementById("notifyType").value;
+
+  if (!orderId) {
+    alert("Please enter Order ID.");
+    return;
+  }
+
+  let notifications = [];
+
+  try {
+    notifications = JSON.parse(
+      localStorage.getItem("boostNotifications") || "[]"
+    );
+  } catch(error) {}
+
+  if (!Array.isArray(notifications)) {
+    notifications = [];
+  }
+
+  notifications.push({
+    id: "BN" + Date.now(),
+    receiver: receiver,
+    orderId: orderId,
+    message: type,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "boostNotifications",
+    JSON.stringify(notifications)
+  );
+
+  document.getElementById("notifyMessage").textContent =
+    "Demo notification created successfully.";
+
+  boostShowNotifications();
+}
+
+function boostShowNotifications() {
+  const list = document.getElementById("boostNotificationList");
+  list.replaceChildren();
+
+  let notifications = [];
+
+  try {
+    notifications = JSON.parse(
+      localStorage.getItem("boostNotifications") || "[]"
+    );
+  } catch(error) {}
+
+  if (!Array.isArray(notifications)) return;
+
+  notifications.slice().reverse().forEach(item => {
+    const card = document.createElement("div");
+    card.className = "boost-notification-card";
+
+    const heading = document.createElement("strong");
+    heading.textContent = item.receiver + " – " + item.message;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Order: " + item.orderId + " | " + item.date;
+
+    card.append(heading, details);
+    list.appendChild(card);
+  });
+}
+
+boostShowNotifications();
+</script>
+
+<style>
+.boost-offers {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-offers input,
+.boost-offers select {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-offers button {
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+.boost-coupon-card {
+  background:#222;
+  padding:14px;
+  border-radius:10px;
+  margin-top:12px;
+}
+</style>
+
+<section class="boost-offers">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Special Offers & Rewards 🎁</h3>
+
+  <h3>Available Coupons</h3>
+
+  <div class="boost-coupon-card">
+    <strong>WELCOME50</strong>
+    <p>First Order – ₹50 Off</p>
+  </div>
+
+  <div class="boost-coupon-card">
+    <strong>BOOST10</strong>
+    <p>10% Discount – Maximum ₹100</p>
+  </div>
+
+  <div class="boost-coupon-card">
+    <strong>FESTIVE100</strong>
+    <p>Festival Offer – ₹100 Off</p>
+  </div>
+
+  <hr>
+
+  <h3>Apply Coupon</h3>
+
+  <input id="offerAmount"
+    type="number" min="1"
+    placeholder="Order Amount ₹">
+
+  <input id="offerCode"
+    placeholder="Enter Coupon Code">
+
+  <button onclick="boostApplyCoupon()">
+    APPLY OFFER
+  </button>
+
+  <h3 id="offerResult">Discount: ₹0</h3>
+  <h2 id="offerFinal">Final Amount: ₹0</h2>
+
+  <hr>
+
+  <h3>Refer a Friend</h3>
+
+  <input id="referralCode"
+    placeholder="Your Referral Code">
+
+  <button onclick="boostReferralShare()">
+    SHARE REFERRAL
+  </button>
+
+  <p id="referralMessage"></p>
+</section>
+
+<script>
+function boostApplyCoupon() {
+  const amount = Number(
+    document.getElementById("offerAmount").value
+  );
+
+  const code = document.getElementById("offerCode")
+    .value.trim().toUpperCase();
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Enter a valid order amount.");
+    return;
+  }
+
+  let discount = 0;
+
+  if (code === "WELCOME50" && amount >= 199) {
+    discount = 50;
+  } else if (code === "BOOST10" && amount >= 299) {
+    discount = Math.min(amount * 0.10, 100);
+  } else if (code === "FESTIVE100" && amount >= 499) {
+    discount = 100;
+  } else {
+    alert("Invalid coupon or minimum order amount not reached.");
+    return;
+  }
+
+  const finalAmount = amount - discount;
+
+  document.getElementById("offerResult").textContent =
+    "Discount: ₹" + discount.toFixed(2);
+
+  document.getElementById("offerFinal").textContent =
+    "Final Amount: ₹" + finalAmount.toFixed(2);
+}
+
+function boostReferralShare() {
+  const code = document.getElementById("referralCode")
+    .value.trim();
+
+  if (!code) {
+    alert("Enter your referral code.");
+    return;
+  }
+
+  const text =
+    "Join BOOST HYDERABAD! Use my referral code: " + code;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "BOOST HYDERABAD",
+      text: text
+    }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+    document.getElementById("referralMessage").textContent =
+      "Referral message copied.";
+  } else {
+    document.getElementById("referralMessage").textContent =
+      text;
+  }
+}
+</script>
+
+<style>
+.boost-reviews {
+  background:#101010;
+  color:#ffd700;
+  border:1px solid #c9a227;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.boost-reviews input,
+.boost-reviews select,
+.boost-reviews textarea {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #c9a227;
+  border-radius:8px;
+}
+.boost-reviews button {
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  background:linear-gradient(90deg,#a77b12,#ffd700);
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+}
+.boost-review-card {
+  background:#222;
+  padding:13px;
+  border-radius:10px;
+  margin-top:10px;
+}
+</style>
+
+<section class="boost-reviews">
+  <h2>BOOST HYDERABAD</h2>
+  <h3>Rate Your Experience ⭐</h3>
+
+  <input id="reviewCustomer"
+    placeholder="Your Name">
+
+  <select id="reviewService">
+    <option>Food</option>
+    <option>Ride</option>
+    <option>Medical</option>
+    <option>Bazaar</option>
+  </select>
+
+  <input id="reviewOrder"
+    placeholder="Order ID">
+
+  <select id="reviewStars">
+    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+    <option value="4">⭐⭐⭐⭐ Very Good</option>
+    <option value="3">⭐⭐⭐ Good</option>
+    <option value="2">⭐⭐ Poor</option>
+    <option value="1">⭐ Very Poor</option>
+  </select>
+
+  <textarea id="reviewText"
+    rows="4"
+    placeholder="Write your feedback"></textarea>
+
+  <button onclick="boostSubmitReview()">
+    SUBMIT REVIEW
+  </button>
+
+  <p id="reviewMessage"></p>
+
+  <h3>Recent Feedback</h3>
+  <div id="boostReviewList"></div>
+</section>
+
+<script>
+function boostSubmitReview() {
+  const name = document.getElementById("reviewCustomer").value.trim();
+  const service = document.getElementById("reviewService").value;
+  const order = document.getElementById("reviewOrder").value.trim();
+  const stars = Number(document.getElementById("reviewStars").value);
+  const feedback = document.getElementById("reviewText").value.trim();
+
+  if (!name || !order || !feedback) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  let reviews = [];
+
+  try {
+    reviews = JSON.parse(
+      localStorage.getItem("boostReviews") || "[]"
+    );
+  } catch(error) {}
+
+  if (!Array.isArray(reviews)) reviews = [];
+
+  reviews.push({
+    id: "BR" + Date.now(),
+    name: name,
+    service: service,
+    order: order,
+    stars: stars,
+    feedback: feedback,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("boostReviews", JSON.stringify(reviews));
+
+  document.getElementById("reviewMessage").textContent =
+    "Thank you! Demo review submitted.";
+
+  document.getElementById("reviewText").value = "";
+
+  boostShowReviews();
+}
+
+function boostShowReviews() {
+  const list = document.getElementById("boostReviewList");
+  list.replaceChildren();
+
+  let reviews = [];
+
+  try {
+    reviews = JSON.parse(
+      localStorage.getItem("boostReviews") || "[]"
+    );
+  } catch(error) {}
+
+  if (!Array.isArray(reviews)) return;
+
+  reviews.slice().reverse().forEach(review => {
+    const card = document.createElement("div");
+    card.className = "boost-review-card";
+
+    const heading = document.createElement("strong");
+    heading.textContent =
+      review.service + " – " + "⭐".repeat(review.stars);
+
+    const details = document.createElement("p");
+    details.textContent =
+      review.name + ": " + review.feedback;
+
+    card.append(heading, details);
+    list.appendChild(card);
+  });
+}
+
+boostShowReviews();
+</script>
+
+<!-- BOOST HYDERABAD PART 27 -->
+<section id="liveTracking" style="
+background:#111;color:#fff;padding:20px;
+border-radius:15px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center;">
+🚀 BOOST LIVE TRACKING
+</h2>
+
+<p style="text-align:center;">
+Track Your Booking
+</p>
+
+<input id="trackBookingId"
+placeholder="Enter Booking ID"
+style="width:100%;padding:13px;
+border-radius:8px;box-sizing:border-box;">
+
+<button onclick="boostTrackOrder()"
+style="width:100%;padding:13px;
+background:gold;color:black;
+border:0;border-radius:8px;
+margin-top:12px;font-weight:bold;">
+TRACK ORDER
+</button>
+
+<div id="trackingResult" style="margin-top:20px;">
+</div>
+
+</section>
+
+<script>
+function boostTrackOrder(){
+
+ const id = document.getElementById(
+ "trackBookingId").value.trim();
+
+ const result = document.getElementById(
+ "trackingResult");
+
+ if(!id){
+   result.innerHTML="Please Enter Booking ID";
+   return;
+ }
+
+ const orders = JSON.parse(
+ localStorage.getItem("boostOrders") || "[]"
+ );
+
+ const order = orders.find(o =>
+ String(o.id) === id
+ );
+
+ if(!order){
+   result.innerHTML=
+   "<p style='color:#ff7777'>Booking Not Found</p>";
+   return;
+ }
+
+ const steps = [
+ "Order Confirmed",
+ "Preparing",
+ "Rider Assigned",
+ "Picked Up",
+ "On The Way",
+ "Delivered"
+ ];
+
+ const current = steps.indexOf(order.status);
+
+ result.innerHTML=`
+ <h3 style="color:gold">Booking: ${order.id}</h3>
+ <p>Service: ${order.service || "BOOST"}</p>
+ <p>Current Status: ${order.status}</p>
+ <hr>
+ ${steps.map((step,i)=>`
+ <p style="color:${i<=current?'#00e676':'#888'}">
+ ${i<=current?'✅':'⚪'} ${step}
+ </p>`).join("")}
+ `;
+}
+</script>
+
+<!-- BOOST HYDERABAD PART 28 -->
+
+<section id="riderGPS" style="
+background:#111;color:white;padding:20px;
+border-radius:15px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center;">
+📍 BOOST RIDER GPS
+</h2>
+
+<p>Rider ID</p>
+
+<input id="riderGPSId"
+placeholder="Enter Rider ID"
+style="width:100%;padding:12px;
+box-sizing:border-box;border-radius:8px;">
+
+<button onclick="startBoostGPS()"
+style="width:100%;padding:13px;
+background:gold;border:0;
+border-radius:8px;margin-top:12px;">
+START LIVE LOCATION
+</button>
+
+<button onclick="stopBoostGPS()"
+style="width:100%;padding:13px;
+background:#444;color:white;border:0;
+border-radius:8px;margin-top:10px;">
+STOP LOCATION
+</button>
+
+<div id="gpsResult" style="margin-top:20px;">
+GPS: Waiting...
+</div>
+
+</section>
+
+<script>
+let boostGPSWatch = null;
+
+function startBoostGPS(){
+
+ const riderId =
+ document.getElementById("riderGPSId").value.trim();
+
+ const output =
+ document.getElementById("gpsResult");
+
+ if(!riderId){
+   output.innerHTML="Enter Rider ID";
+   return;
+ }
+
+ if(!navigator.geolocation){
+   output.innerHTML="GPS not supported";
+   return;
+ }
+
+ if(!window.isSecureContext){
+   output.innerHTML="Open this page using HTTPS to access GPS.";
+   return;
+ }
+
+ if(boostGPSWatch !== null){
+   navigator.geolocation.clearWatch(boostGPSWatch);
+ }
+
+ output.innerHTML="Getting GPS Location...";
+
+ boostGPSWatch = navigator.geolocation.watchPosition(
+ function(position){
+
+   const lat = position.coords.latitude;
+   const lng = position.coords.longitude;
+
+   const data = {
+     riderId:riderId,
+     latitude:lat,
+     longitude:lng,
+     updatedAt:new Date().toISOString()
+   };
+
+   localStorage.setItem(
+     "boostRiderLocation",
+     JSON.stringify(data)
+   );
+
+   output.innerHTML=`
+   <h3 style="color:#00e676">
+   GPS ACTIVE
+   </h3>
+   <p>Rider: ${riderId}</p>
+   <p>Latitude: ${lat}</p>
+   <p>Longitude: ${lng}</p>
+   <a target="_blank"
+   style="color:gold"
+   href="https://www.google.com/maps?q=${lat},${lng}">
+   OPEN GOOGLE MAPS
+   </a>
+   `;
+
+ },
+ function(error){
+   output.innerHTML="GPS Error: "+error.message;
+ },
+ {
+   enableHighAccuracy:true,
+   maximumAge:5000,
+   timeout:15000
+ }
+ );
+}
+
+function stopBoostGPS(){
+
+ if(boostGPSWatch !== null){
+   navigator.geolocation.clearWatch(boostGPSWatch);
+   boostGPSWatch=null;
+ }
+
+ document.getElementById("gpsResult").innerHTML=
+ "GPS Location Stopped";
+}
+</script>
+
+<!-- BOOST HYDERABAD PART 29 -->
+
+<section id="customerRiderMap" style="
+background:#111;color:white;padding:20px;
+border-radius:15px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center;">
+🚕 BOOST RIDER TRACKING
+</h2>
+
+<input id="customerRiderId"
+placeholder="Enter Rider ID"
+style="width:100%;padding:13px;
+box-sizing:border-box;border-radius:8px;">
+
+<button onclick="viewBoostRider()"
+style="width:100%;padding:13px;
+background:gold;border:0;
+border-radius:8px;margin-top:12px;
+font-weight:bold;">
+VIEW RIDER LOCATION
+</button>
+
+<div id="customerMapResult"
+style="margin-top:20px;">
+Waiting for Rider Location...
+</div>
+
+</section>
+
+<script>
+function viewBoostRider(){
+
+ const riderId =
+ document.getElementById("customerRiderId").value.trim();
+
+ const output =
+ document.getElementById("customerMapResult");
+
+ if(!riderId){
+   output.innerHTML="Enter Rider ID";
+   return;
+ }
+
+ const data = JSON.parse(
+ localStorage.getItem("boostRiderLocation") || "null"
+ );
+
+ if(!data || data.riderId !== riderId){
+   output.innerHTML="Rider Location Not Available";
+   return;
+ }
+
+ const lat=data.latitude;
+ const lng=data.longitude;
+
+ output.innerHTML=`
+ <h3 style="color:#00e676">RIDER LOCATION FOUND</h3>
+ <p>Rider ID: ${data.riderId}</p>
+ <p>Latitude: ${lat}</p>
+ <p>Longitude: ${lng}</p>
+ <p>Updated: ${new Date(data.updatedAt).toLocaleString()}</p>
+
+ <iframe
+ width="100%"
+ height="280"
+ style="border:0;border-radius:10px"
+ loading="lazy"
+ src="https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed">
+ </iframe>
+
+ <a target="_blank"
+ style="color:gold"
+ href="https://www.google.com/maps?q=${lat},${lng}">
+ OPEN FULL GOOGLE MAPS
+ </a>
+ `;
+}
+</script>
+
+<!-- BOOST HYDERABAD PART 30 -->
+
+<section id="boostAdmin" style="
+background:#101010;color:white;
+padding:20px;border-radius:16px;
+margin:15px 0;font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST HYDERABAD
+</h2>
+<h3 style="text-align:center">ADMIN DASHBOARD</h3>
+
+<div style="display:grid;
+grid-template-columns:1fr 1fr;gap:12px;">
+
+<div style="background:#222;padding:16px;border-radius:10px">
+Customers
+<h2 id="adminCustomers" style="color:gold">0</h2>
+</div>
+
+<div style="background:#222;padding:16px;border-radius:10px">
+Riders
+<h2 id="adminRiders" style="color:gold">0</h2>
+</div>
+
+<div style="background:#222;padding:16px;border-radius:10px">
+Total Bookings
+<h2 id="adminBookings" style="color:gold">0</h2>
+</div>
+
+<div style="background:#222;padding:16px;border-radius:10px">
+Completed Orders
+<h2 id="adminCompleted" style="color:gold">0</h2>
+</div>
+
+<div style="background:#222;padding:16px;border-radius:10px">
+Food Orders
+<h2 id="adminFood">0</h2>
+</div>
+
+<div style="background:#222;padding:16px;border-radius:10px">
+Ride Bookings
+<h2 id="adminRide">0</h2>
+</div>
+
+<div style="background:#222;padding:16px;border-radius:10px">
+Medical Orders
+<h2 id="adminMedical">0</h2>
+</div>
+
+<div style="background:#222;padding:16px;border-radius:10px">
+Bazaar Orders
+<h2 id="adminBazaar">0</h2>
+</div>
+
+</div>
+
+<div style="background:#222;padding:18px;
+border-radius:10px;margin-top:15px">
+<h3 style="color:gold">Company Earnings</h3>
+<h2 id="adminEarnings">₹0</h2>
+<p style="color:#aaa;font-size:12px">
+Demo calculation from recorded company fees.
+</p>
+</div>
+
+<button onclick="boostAdminRefresh()"
+style="width:100%;padding:14px;
+background:gold;color:black;border:0;
+border-radius:8px;margin-top:15px;
+font-weight:bold">
+REFRESH DASHBOARD
+</button>
+
+<div id="adminOrderList" style="margin-top:18px"></div>
+
+</section>
+
+<script>
+function boostAdminRefresh(){
+
+const orders = JSON.parse(
+localStorage.getItem("boostOrders") || "[]"
+);
+
+const customers = JSON.parse(
+localStorage.getItem("boostCustomers") || "[]"
+);
+
+const riders = JSON.parse(
+localStorage.getItem("boostRiders") || "[]"
+);
+
+const count = (service) =>
+orders.filter(o =>
+String(o.service || "").toLowerCase()
+=== service.toLowerCase()
+).length;
+
+const completed = orders.filter(o =>
+String(o.status || "").toLowerCase()
+=== "delivered"
+).length;
+
+const earnings = orders.reduce((sum,o) =>
+sum + Number(o.companyFee || 0),0);
+
+document.getElementById("adminCustomers").textContent =
+customers.length;
+
+document.getElementById("adminRiders").textContent =
+riders.length;
+
+document.getElementById("adminBookings").textContent =
+orders.length;
+
+document.getElementById("adminCompleted").textContent =
+completed;
+
+document.getElementById("adminFood").textContent =
+count("food");
+
+document.getElementById("adminRide").textContent =
+count("ride");
+
+document.getElementById("adminMedical").textContent =
+count("medical");
+
+document.getElementById("adminBazaar").textContent =
+count("bazaar");
+
+document.getElementById("adminEarnings").textContent =
+"₹" + earnings.toLocaleString("en-IN");
+
+document.getElementById("adminOrderList").innerHTML =
+"<h3 style='color:gold'>Recent Bookings</h3>" +
+orders.slice(-10).reverse().map(o => `
+<div style="background:#222;padding:12px;
+margin-bottom:8px;border-radius:8px">
+Booking: ${String(o.id)}
+<br>Service: ${String(o.service || "BOOST")}
+<br>Status: ${String(o.status || "Pending")}
+</div>
+`).join("") || "No Bookings Yet";
+
+}
+
+boostAdminRefresh();
+</script>
+
+<!-- BOOST HYDERABAD PART 31 -->
+
+<section id="boostFinance" style="
+background:#101010;color:white;
+padding:20px;border-radius:16px;
+margin:15px 0;font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST FINANCE REPORT
+</h2>
+
+<p>Company Fee Per Booking (₹)</p>
+
+<input id="boostFee" type="number" value="40"
+style="width:100%;padding:12px;
+box-sizing:border-box;border-radius:8px;">
+
+<button onclick="boostCalculateFinance()"
+style="width:100%;padding:14px;
+background:gold;border:0;
+border-radius:8px;margin-top:12px;
+font-weight:bold">
+CALCULATE REPORT
+</button>
+
+<div id="boostFinanceResult" style="margin-top:20px">
+</div>
+
+</section>
+
+<script>
+function boostCalculateFinance(){
+
+const fee = Math.max(
+0,Number(document.getElementById("boostFee").value)
+);
+
+const orders = JSON.parse(
+localStorage.getItem("boostOrders") || "[]"
+);
+
+const completed = orders.filter(o =>
+String(o.status || "").toLowerCase() === "delivered"
+);
+
+const count = service =>
+completed.filter(o =>
+String(o.service || "").toLowerCase() === service
+).length;
+
+const food = count("food");
+const ride = count("ride");
+const medical = count("medical");
+const bazaar = count("bazaar");
+
+const total = completed.length * fee;
+const daily = total;
+const monthly = daily * 30;
+
+document.getElementById("boostFinanceResult").innerHTML = `
+<div style="background:#222;padding:15px;border-radius:10px">
+<h3 style="color:gold">Completed Bookings: ${completed.length}</h3>
+<p>Food: ${food}</p>
+<p>Ride: ${ride}</p>
+<p>Medical: ${medical}</p>
+<p>Bazaar: ${bazaar}</p>
+<hr>
+<h3>Daily Company Fee: ₹${daily.toLocaleString("en-IN")}</h3>
+<h3>30-Day Estimate: ₹${monthly.toLocaleString("en-IN")}</h3>
+<p style="color:#aaa;font-size:12px">
+Gross company fees only. Expenses, taxes and refunds are not deducted.
+</p>
+</div>
+`;
+}
+</script>
+
+<!-- BOOST HYDERABAD PART 32 -->
+
+<section id="boostExpenses" style="
+background:#111;color:white;
+padding:20px;border-radius:16px;
+margin:15px 0;font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST COMPANY EXPENSES
+</h2>
+
+<label>Staff Salaries (₹)</label>
+<input id="staffSalary" type="number" value="200000"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<label>Office Expenses (₹)</label>
+<input id="officeExpense" type="number" value="20000"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<label>Marketing Expenses (₹)</label>
+<input id="marketingExpense" type="number" value="15000"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<label>Technology Expenses (₹)</label>
+<input id="techExpense" type="number" value="10000"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<label>Other Expenses (₹)</label>
+<input id="otherExpense" type="number" value="5000"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<button onclick="boostNetProfit()"
+style="width:100%;padding:14px;
+background:gold;color:black;border:0;
+border-radius:8px;margin-top:15px;font-weight:bold">
+CALCULATE NET PROFIT
+</button>
+
+<div id="netProfitResult" style="margin-top:20px"></div>
+
+</section>
+
+<script>
+function boostNetProfit(){
+
+const values = [
+"staffSalary",
+"officeExpense",
+"marketingExpense",
+"techExpense",
+"otherExpense"
+];
+
+let expenses = 0;
+
+values.forEach(id=>{
+const value = Math.max(
+0,Number(document.getElementById(id).value)
+);
+expenses += value;
+});
+
+const orders = JSON.parse(
+localStorage.getItem("boostOrders") || "[]"
+);
+
+const completed = orders.filter(o =>
+String(o.status || "").toLowerCase() === "delivered"
+);
+
+const fee = Math.max(
+0,Number(document.getElementById("boostFee")?.value || 40)
+);
+
+const income = completed.reduce((sum,o)=>
+sum + Math.max(0,Number(o.companyFee || fee)),0);
+
+const profit = income - expenses;
+
+document.getElementById("netProfitResult").innerHTML=`
+<div style="background:#222;padding:15px;border-radius:10px">
+<h3>Company Income: ₹${income.toLocaleString("en-IN")}</h3>
+<h3>Monthly Expenses: ₹${expenses.toLocaleString("en-IN")}</h3>
+<hr>
+<h2 style="color:${profit>=0?'#00e676':'#ff6666'}">
+Net Result: ₹${profit.toLocaleString("en-IN")}
+</h2>
+<p>${profit>=0?'Profit':'Loss'} (Demo Calculation)</p>
+</div>`;
+}
+</script>
+
+<!-- BOOST HYDERABAD PART 33 -->
+
+<section id="boostCustomer" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST CUSTOMER ACCOUNT
+</h2>
+
+<h3>Customer Registration</h3>
+
+<input id="custName" placeholder="Full Name"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<input id="custPhone" placeholder="Mobile Number"
+type="tel" maxlength="10"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<input id="custAddress" placeholder="Delivery Address"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<button onclick="boostRegisterCustomer()"
+style="width:100%;padding:14px;background:gold;
+border:0;border-radius:8px;margin-top:12px;font-weight:bold">
+REGISTER
+</button>
+
+<hr style="margin:20px 0">
+
+<h3>Customer Login</h3>
+
+<input id="loginPhone" placeholder="Registered Mobile Number"
+type="tel" maxlength="10"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<button onclick="boostCustomerLogin()"
+style="width:100%;padding:14px;background:#d5a928;
+border:0;border-radius:8px;margin-top:12px">
+LOGIN
+</button>
+
+<div id="customerMessage" style="margin-top:20px"></div>
+
+</section>
+
+<script>
+function boostRegisterCustomer(){
+
+const name = document.getElementById("custName").value.trim();
+const phone = document.getElementById("custPhone").value.trim();
+const address = document.getElementById("custAddress").value.trim();
+
+const message = document.getElementById("customerMessage");
+
+if(!name || !/^[6-9]\d{9}$/.test(phone) || !address){
+message.innerHTML="Please enter valid details";
+return;
+}
+
+const customers = JSON.parse(
+localStorage.getItem("boostCustomers") || "[]"
+);
+
+if(customers.some(c=>c.phone===phone)){
+message.innerHTML="Mobile number already registered";
+return;
+}
+
+const customer = {
+id:"BHC"+Date.now(),
+name:name,
+phone:phone,
+address:address
+};
+
+customers.push(customer);
+
+localStorage.setItem(
+"boostCustomers",JSON.stringify(customers)
+);
+
+message.innerHTML="<p style='color:#00e676'>Registration Successful!</p><p>Customer ID: "+customer.id+"</p>";
+
+}
+
+function boostCustomerLogin(){
+
+const phone = document.getElementById("loginPhone").value.trim();
+
+const customers = JSON.parse(
+localStorage.getItem("boostCustomers") || "[]"
+);
+
+const customer = customers.find(c=>c.phone===phone);
+
+const message = document.getElementById("customerMessage");
+
+if(!customer){
+message.innerHTML="Customer Not Found. Please Register.";
+return;
+}
+
+sessionStorage.setItem("boostCurrentCustomer",customer.id);
+
+message.innerHTML=`
+<h3 style="color:gold">Welcome ${customer.name}</h3>
+<p>Customer ID: ${customer.id}</p>
+<p>Mobile: ${customer.phone}</p>
+<p>Address: ${customer.address}</p>
+<p style="color:#00e676">Login Successful</p>
+`;
+}
+</script>
+
+<!-- BOOST HYDERABAD PART 34 -->
+
+<section id="boostProfile" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+MY BOOST PROFILE
+</h2>
+
+<div id="profileDetails">
+Please Login First
+</div>
+
+<div id="profileEdit" style="display:none">
+
+<input id="editName" placeholder="Full Name"
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<input id="editPhone" placeholder="Mobile Number"
+disabled
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<textarea id="editAddress" placeholder="Delivery Address"
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0"></textarea>
+
+<button onclick="boostUpdateProfile()"
+style="width:100%;padding:13px;background:gold;
+border:0;border-radius:8px;font-weight:bold">
+UPDATE PROFILE
+</button>
+
+</div>
+
+<hr style="margin:20px 0">
+
+<h3 style="color:gold">MY ORDER HISTORY</h3>
+<div id="boostOrderHistory">No Orders Yet</div>
+
+<button onclick="boostLoadProfile()"
+style="width:100%;padding:12px;background:#444;
+color:white;border:0;border-radius:8px;margin-top:15px">
+REFRESH PROFILE
+</button>
+
+</section>
+
+<script>
+function boostLoadProfile(){
+
+const customerId =
+sessionStorage.getItem("boostCurrentCustomer");
+
+const details = document.getElementById("profileDetails");
+const edit = document.getElementById("profileEdit");
+const history = document.getElementById("boostOrderHistory");
+
+if(!customerId){
+details.innerHTML="Please Login First";
+edit.style.display="none";
+history.innerHTML="Login to see your orders";
+return;
+}
+
+const customers = JSON.parse(
+localStorage.getItem("boostCustomers") || "[]"
+);
+
+const customer = customers.find(c=>c.id===customerId);
+
+if(!customer){
+details.innerHTML="Customer Not Found";
+edit.style.display="none";
+return;
+}
+
+details.innerHTML=`
+<p>Customer ID: ${customer.id}</p>
+<p>Name: ${customer.name}</p>
+<p>Mobile: ${customer.phone}</p>
+<p>Address: ${customer.address}</p>
+`;
+
+edit.style.display="block";
+
+document.getElementById("editName").value=customer.name;
+document.getElementById("editPhone").value=customer.phone;
+document.getElementById("editAddress").value=customer.address;
+
+const orders = JSON.parse(
+localStorage.getItem("boostOrders") || "[]"
+);
+
+const myOrders = orders.filter(o=>
+String(o.customerId)===String(customerId)
+);
+
+history.innerHTML=myOrders.length ?
+myOrders.map(o=>`
+<div style="background:#222;padding:12px;
+border-radius:8px;margin:8px 0">
+Booking: ${o.id}
+<br>Service: ${o.service || "BOOST"}
+<br>Status: ${o.status || "Pending"}
+</div>
+`).join("") : "No Orders Yet";
+}
+
+function boostUpdateProfile(){
+
+const customerId =
+sessionStorage.getItem("boostCurrentCustomer");
+
+const customers = JSON.parse(
+localStorage.getItem("boostCustomers") || "[]"
+);
+
+const index=customers.findIndex(c=>c.id===customerId);
+
+if(index<0)return;
+
+const name=document.getElementById("editName").value.trim();
+const address=document.getElementById("editAddress").value.trim();
+
+if(!name || !address){
+alert("Enter Name and Address");
+return;
+}
+
+customers[index].name=name;
+customers[index].address=address;
+
+localStorage.setItem(
+"boostCustomers",JSON.stringify(customers)
+);
+
+alert("Profile Updated Successfully");
+boostLoadProfile();
+}
+
+boostLoadProfile();
+</script>
+
+<!-- BOOST HYDERABAD PART 35 -->
+
+<section id="boostSecurity" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST ACCOUNT SECURITY
+</h2>
+
+<div id="securityStatus">
+Checking Account...
+</div>
+
+<hr>
+
+<h3>OTP Verification Demo</h3>
+
+<input id="otpPhone"
+placeholder="Registered Mobile Number"
+maxlength="10"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<button onclick="boostSendOTP()"
+style="width:100%;padding:13px;
+background:gold;border:0;border-radius:8px;margin-top:10px">
+GENERATE DEMO OTP
+</button>
+
+<div id="otpArea"></div>
+
+<button onclick="boostLogout()"
+style="width:100%;padding:14px;
+background:#b3261e;color:white;border:0;
+border-radius:8px;margin-top:20px">
+CUSTOMER LOGOUT
+</button>
+
+</section>
+
+<script>
+let boostDemoOTP = null;
+
+function boostSecurityRefresh(){
+
+const id=sessionStorage.getItem("boostCurrentCustomer");
+
+document.getElementById("securityStatus").innerHTML =
+id ?
+"<p style='color:#00e676'>Account Session Active</p>" :
+"<p style='color:#ff7777'>Please Login</p>";
+}
+
+function boostSendOTP(){
+
+const phone=document.getElementById("otpPhone").value.trim();
+
+const customers=JSON.parse(
+localStorage.getItem("boostCustomers") || "[]"
+);
+
+if(!/^[6-9]\d{9}$/.test(phone) ||
+!customers.some(c=>c.phone===phone)){
+alert("Enter Registered Mobile Number");
+return;
+}
+
+// DEMO ONLY - NOT A REAL OTP SERVICE
+boostDemoOTP=String(
+Math.floor(100000+Math.random()*900000)
+);
+
+document.getElementById("otpArea").innerHTML=`
+<p style="color:gold">DEMO OTP: ${boostDemoOTP}</p>
+<input id="verifyOTP" placeholder="Enter Demo OTP"
+maxlength="6"
+style="width:100%;padding:12px;box-sizing:border-box">
+<button onclick="boostVerifyOTP()"
+style="width:100%;padding:12px;background:gold;
+border:0;border-radius:8px;margin-top:10px">
+VERIFY OTP
+</button>
+`;
+}
+
+function boostVerifyOTP(){
+
+const entered=document.getElementById("verifyOTP").value;
+
+if(boostDemoOTP && entered===boostDemoOTP){
+
+alert("Demo OTP Verified Successfully");
+
+boostDemoOTP=null;
+
+}else{
+alert("Invalid OTP");
+}
+}
+
+function boostLogout(){
+
+sessionStorage.removeItem("boostCurrentCustomer");
+
+boostDemoOTP=null;
+
+document.getElementById("otpArea").innerHTML="";
+document.getElementById("otpPhone").value="";
+
+boostSecurityRefresh();
+
+alert("Logged Out Successfully");
+}
+
+boostSecurityRefresh();
+</script>
+
+<!-- BOOST HYDERABAD PART 36 -->
+
+<section id="boostRiderRegistration" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST RIDER REGISTRATION
+</h2>
+
+<input id="riderName" placeholder="Full Name"
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<input id="riderPhone" placeholder="Mobile Number"
+maxlength="10" type="tel"
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<textarea id="riderAddress" placeholder="Full Address"
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0"></textarea>
+
+<select id="riderVehicle"
+style="width:100%;padding:12px;margin:6px 0">
+<option value="">Select Vehicle</option>
+<option>Motorcycle</option>
+<option>Scooter</option>
+<option>Electric Bike</option>
+</select>
+
+<input id="vehicleNumber" placeholder="Vehicle Registration Number"
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<input id="riderDL" placeholder="Driving Licence Number"
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<input id="riderEmergency" placeholder="Emergency Contact"
+maxlength="10" type="tel"
+style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<button onclick="boostRegisterRider()"
+style="width:100%;padding:14px;background:gold;
+border:0;border-radius:8px;margin-top:12px;
+font-weight:bold">
+SUBMIT RIDER REGISTRATION
+</button>
+
+<div id="riderRegistrationResult" style="margin-top:18px"></div>
+
+</section>
+
+<script>
+function boostRegisterRider(){
+
+const name=document.getElementById("riderName").value.trim();
+const phone=document.getElementById("riderPhone").value.trim();
+const address=document.getElementById("riderAddress").value.trim();
+const vehicle=document.getElementById("riderVehicle").value;
+const vehicleNumber=document.getElementById("vehicleNumber").value.trim();
+const dl=document.getElementById("riderDL").value.trim();
+const emergency=document.getElementById("riderEmergency").value.trim();
+
+const output=document.getElementById("riderRegistrationResult");
+
+if(!name || !address || !vehicle || !vehicleNumber || !dl){
+output.innerHTML="Please fill all required details";
+return;
+}
+
+if(!/^[6-9]\d{9}$/.test(phone) ||
+!/^[6-9]\d{9}$/.test(emergency)){
+output.innerHTML="Enter valid mobile numbers";
+return;
+}
+
+const riders=JSON.parse(
+localStorage.getItem("boostRiders") || "[]"
+);
+
+if(riders.some(r=>r.phone===phone)){
+output.innerHTML="Rider already registered";
+return;
+}
+
+const rider={
+id:"BHR"+Date.now(),
+name:name,
+phone:phone,
+address:address,
+vehicle:vehicle,
+vehicleNumber:vehicleNumber,
+dl:dl,
+emergency:emergency,
+status:"Pending Approval"
+};
+
+riders.push(rider);
+
+localStorage.setItem("boostRiders",JSON.stringify(riders));
+
+output.innerHTML=`
+<h3 style="color:#00e676">Registration Submitted!</h3>
+<p>Rider ID: ${rider.id}</p>
+<p>Status: Pending Approval</p>
+`;
+
+}
+</script>
+
+<!-- BOOST HYDERABAD PART 37 -->
+
+<section id="boostRiderDashboard" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST RIDER LOGIN
+</h2>
+
+<input id="riderLoginID"
+placeholder="Enter Rider ID"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<input id="riderLoginPhone"
+placeholder="Registered Mobile Number"
+maxlength="10"
+style="width:100%;padding:12px;
+box-sizing:border-box;margin-top:10px">
+
+<button onclick="boostRiderLogin()"
+style="width:100%;padding:14px;
+background:gold;border:0;border-radius:8px;
+margin-top:12px;font-weight:bold">
+RIDER LOGIN
+</button>
+
+<div id="riderDashboardResult" style="margin-top:20px"></div>
+
+</section>
+
+<script>
+function boostRiderLogin(){
+
+const id=document.getElementById("riderLoginID").value.trim();
+const phone=document.getElementById("riderLoginPhone").value.trim();
+
+const riders=JSON.parse(
+localStorage.getItem("boostRiders") || "[]"
+);
+
+const rider=riders.find(r=>
+r.id===id && r.phone===phone
+);
+
+const output=document.getElementById("riderDashboardResult");
+
+if(!rider){
+output.innerHTML="Invalid Rider ID or Mobile Number";
+return;
+}
+
+if(rider.status!=="Approved"){
+output.innerHTML=`
+<h3 style="color:orange">Approval Pending</h3>
+<p>Your registration is under verification.</p>
+`;
+return;
+}
+
+sessionStorage.setItem("boostCurrentRider",rider.id);
+
+output.innerHTML=`
+<h2 style="color:#00e676">Welcome ${rider.name}</h2>
+<p>Rider ID: ${rider.id}</p>
+<p>Vehicle: ${rider.vehicle}</p>
+<p>Vehicle Number: ${rider.vehicleNumber}</p>
+<p>Status: ${rider.status}</p>
+<h3 style="color:gold">RIDER DASHBOARD</h3>
+<p>Available Jobs: Coming Soon</p>
+<p>Today's Earnings: ₹0</p>
+<p>Completed Rides: 0</p>
+<button onclick="boostRiderLogout()"
+style="width:100%;padding:12px;background:#b3261e;
+color:white;border:0;border-radius:8px">
+LOGOUT
+</button>
+`;
+}
+
+function boostRiderLogout(){
+
+sessionStorage.removeItem("boostCurrentRider");
+
+document.getElementById("riderDashboardResult").innerHTML=
+"Rider Logged Out";
+}
+</script>
+
+<!-- BOOST HYDERABAD PART 38 -->
+
+<section id="boostKYCAdmin" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST RIDER KYC APPROVAL
+</h2>
+
+<div id="boostKYCList">Loading Riders...</div>
+
+</section>
+
+<script>
+function boostLoadKYC(){
+
+const riders=JSON.parse(
+localStorage.getItem("boostRiders") || "[]"
+);
+
+const output=document.getElementById("boostKYCList");
+
+if(!riders.length){
+output.innerHTML="No Rider Registrations";
+return;
+}
+
+output.innerHTML=riders.map(r=>`
+<div style="background:#222;padding:15px;
+border-radius:10px;margin:12px 0">
+
+<h3 style="color:gold">${r.name}</h3>
+<p>Rider ID: ${r.id}</p>
+<p>Mobile: ${r.phone}</p>
+<p>Vehicle: ${r.vehicle}</p>
+<p>Vehicle Number: ${r.vehicleNumber}</p>
+<p>Licence: ${r.dl}</p>
+<p>Status: <b>${r.status}</b></p>
+
+<button onclick="boostApproveRider('${r.id}')"
+style="padding:10px;background:#168a46;
+color:white;border:0;border-radius:6px">
+APPROVE
+</button>
+
+<button onclick="boostRejectRider('${r.id}')"
+style="padding:10px;background:#b3261e;
+color:white;border:0;border-radius:6px">
+REJECT
+</button>
+
+</div>
+`).join("");
+}
+
+function boostApproveRider(id){
+
+const riders=JSON.parse(
+localStorage.getItem("boostRiders") || "[]"
+);
+
+const rider=riders.find(r=>r.id===id);
+
+if(!rider)return;
+
+rider.status="Approved";
+
+localStorage.setItem(
+"boostRiders",JSON.stringify(riders)
+);
+
+boostLoadKYC();
+}
+
+function boostRejectRider(id){
+
+const riders=JSON.parse(
+localStorage.getItem("boostRiders") || "[]"
+);
+
+const rider=riders.find(r=>r.id===id);
+
+if(!rider)return;
+
+rider.status="Rejected";
+
+localStorage.setItem(
+"boostRiders",JSON.stringify(riders)
+);
+
+boostLoadKYC();
+}
+
+boostLoadKYC();
+</script>
+
+<!-- BOOST HYDERABAD PART 39 -->
+
+<section id="boostFood" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+🍔 BOOST FOOD
+</h2>
+<p style="text-align:center">Hyderabad Restaurant Partner</p>
+
+<h3 style="color:gold">Restaurant Registration</h3>
+
+<input id="foodRestName" placeholder="Restaurant Name"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<input id="foodRestAddress" placeholder="Restaurant Address"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<input id="foodRestPhone" placeholder="Restaurant Mobile"
+maxlength="10"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<button onclick="boostRegisterRestaurant()"
+style="width:100%;padding:13px;background:gold;
+border:0;border-radius:8px;margin-top:10px">
+REGISTER RESTAURANT
+</button>
+
+<hr style="margin:22px 0">
+
+<h3 style="color:gold">ADD FOOD ITEMS</h3>
+
+<input id="foodRestID" placeholder="Restaurant ID"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<input id="foodItemName" placeholder="Food Item Name"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<select id="foodCategory"
+style="width:100%;padding:12px;margin:5px 0">
+<option value="South Indian">South Indian</option>
+<option value="North Indian">North Indian</option>
+<option value="Biryani">Biryani</option>
+<option value="Chinese">Chinese</option>
+<option value="Fast Food">Fast Food</option>
+<option value="Beverages">Beverages</option>
+<option value="Desserts">Desserts</option>
+</select>
+
+<select id="foodType"
+style="width:100%;padding:12px;margin:5px 0">
+<option value="Veg">Veg</option>
+<option value="Non-Veg">Non-Veg</option>
+</select>
+
+<input id="foodPrice" type="number"
+placeholder="Food Price ₹"
+min="1"
+style="width:100%;padding:12px;box-sizing:border-box;margin:5px 0">
+
+<button onclick="boostAddFoodItem()"
+style="width:100%;padding:13px;background:gold;
+border:0;border-radius:8px;margin-top:10px">
+ADD FOOD ITEM
+</button>
+
+<div id="foodMessage" style="margin-top:15px"></div>
+
+<hr style="margin:22px 0">
+
+<h3 style="color:gold">AVAILABLE RESTAURANTS</h3>
+<div id="boostRestaurantList"></div>
+
+<h3 style="color:gold">FOOD MENU</h3>
+<div id="boostFoodMenu"></div>
+
+</section>
+
+<script>
+
+function boostGetData(key){
+try{
+return JSON.parse(localStorage.getItem(key)||"[]");
+}catch(e){
+return [];
+}
+}
+
+function boostRegisterRestaurant(){
+
+const name=document.getElementById("foodRestName").value.trim();
+const address=document.getElementById("foodRestAddress").value.trim();
+const phone=document.getElementById("foodRestPhone").value.trim();
+
+if(!name || !address || !/^[6-9]\d{9}$/.test(phone)){
+alert("Enter valid restaurant details");
+return;
+}
+
+const restaurants=boostGetData("boostRestaurants");
+
+if(restaurants.some(r=>r.phone===phone)){
+alert("Restaurant already registered");
+return;
+}
+
+const restaurant={
+id:"BFR"+Date.now(),
+name:name,
+address:address,
+phone:phone,
+status:"Pending Approval"
+};
+
+restaurants.push(restaurant);
+
+localStorage.setItem(
+"boostRestaurants",JSON.stringify(restaurants)
+);
+
+document.getElementById("foodMessage").innerHTML=
+"Restaurant Registered! ID: "+restaurant.id;
+
+boostFoodRefresh();
+}
+
+function boostAddFoodItem(){
+
+const restID=document.getElementById("foodRestID").value.trim();
+const name=document.getElementById("foodItemName").value.trim();
+const category=document.getElementById("foodCategory").value;
+const type=document.getElementById("foodType").value;
+const price=Number(document.getElementById("foodPrice").value);
+
+const restaurants=boostGetData("boostRestaurants");
+
+if(!restaurants.some(r=>r.id===restID)){
+alert("Restaurant ID not found");
+return;
+}
+
+if(!name || !Number.isFinite(price) || price<=0){
+alert("Enter valid food name and price");
+return;
+}
+
+const items=boostGetData("boostFoodItems");
+
+items.push({
+id:"BFI"+Date.now(),
+restaurantId:restID,
+name:name,
+category:category,
+type:type,
+price:price,
+available:true
+});
+
+localStorage.setItem(
+"boostFoodItems",JSON.stringify(items)
+);
+
+document.getElementById("foodMessage").innerHTML=
+"Food Item Added Successfully!";
+
+boostFoodRefresh();
+}
+
+function boostFoodRefresh(){
+
+const restaurants=boostGetData("boostRestaurants");
+const items=boostGetData("boostFoodItems");
+
+document.getElementById("boostRestaurantList").innerHTML=
+restaurants.map(r=>`
+<div style="background:#222;padding:12px;
+margin:8px 0;border-radius:8px">
+<b style="color:gold">${r.name}</b>
+<p>${r.address}</p>
+<p>Restaurant ID: ${r.id}</p>
+<p>Status: ${r.status}</p>
+</div>
+`).join("") || "No Restaurants Yet";
+
+document.getElementById("boostFoodMenu").innerHTML=
+items.filter(i=>i.available).map(i=>`
+<div style="background:#222;padding:12px;
+margin:8px 0;border-radius:8px">
+<b>${i.name}</b>
+<p>${i.category} | ${i.type}</p>
+<p style="color:gold">₹${i.price}</p>
+<p>Restaurant ID: ${i.restaurantId}</p>
+</div>
+`).join("") || "No Food Items Yet";
+
+}
+
+boostFoodRefresh();
+
+</script>
+
+<!-- BOOST HYDERABAD PART 40 -->
+
+<section id="boostFoodOrder" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+🍔 BOOST FOOD ORDER
+</h2>
+
+<div id="customerFoodMenu"></div>
+
+<hr>
+
+<h3 style="color:gold">MY FOOD CART</h3>
+<div id="boostCartItems">Cart is Empty</div>
+
+<h2 id="boostCartTotal" style="color:gold">
+Total: ₹0
+</h2>
+
+<button onclick="boostPlaceFoodOrder()"
+style="width:100%;padding:14px;
+background:gold;color:black;border:0;
+border-radius:8px;font-weight:bold">
+PLACE FOOD ORDER
+</button>
+
+<div id="foodOrderMessage" style="margin-top:15px"></div>
+
+</section>
+
+<script>
+let boostFoodCart = [];
+
+function boostFoodData(key){
+try{
+return JSON.parse(localStorage.getItem(key)||"[]");
+}catch(e){
+return [];
+}
+}
+
+function boostShowCustomerMenu(){
+
+const items=boostFoodData("boostFoodItems");
+const restaurants=boostFoodData("boostRestaurants");
+
+const approvedRestaurants=restaurants.filter(r=>
+r.status==="Approved"
+);
+
+const approvedIDs=approvedRestaurants.map(r=>r.id);
+
+const availableItems=items.filter(i=>
+i.available && approvedIDs.includes(i.restaurantId)
+);
+
+document.getElementById("customerFoodMenu").innerHTML=
+availableItems.map(i=>`
+<div style="background:#222;padding:14px;
+border-radius:10px;margin:10px 0">
+<h3>${i.name}</h3>
+<p>${i.category} | ${i.type}</p>
+<p>Restaurant: ${
+approvedRestaurants.find(r=>r.id===i.restaurantId)?.name || ""
+}</p>
+<h3 style="color:gold">₹${i.price}</h3>
+<button onclick="boostAddCart('${i.id}')"
+style="background:gold;padding:10px;border:0;
+border-radius:6px">
+ADD TO CART
+</button>
+</div>
+`).join("") || "No Approved Restaurant Menu Available";
+}
+
+function boostAddCart(id){
+
+const items=boostFoodData("boostFoodItems");
+const item=items.find(i=>i.id===id);
+
+if(!item)return;
+
+const existing=boostFoodCart.find(i=>i.id===id);
+
+if(existing){
+existing.qty++;
+}else{
+boostFoodCart.push({...item,qty:1});
+}
+
+boostRefreshCart();
+}
+
+function boostChangeQty(id,change){
+
+const item=boostFoodCart.find(i=>i.id===id);
+
+if(!item)return;
+
+item.qty+=change;
+
+if(item.qty<=0){
+boostFoodCart=boostFoodCart.filter(i=>i.id!==id);
+}
+
+boostRefreshCart();
+}
+
+function boostRefreshCart(){
+
+let total=0;
+
+document.getElementById("boostCartItems").innerHTML=
+boostFoodCart.map(i=>{
+
+const amount=i.price*i.qty;
+total+=amount;
+
+return `
+<div style="background:#222;padding:12px;
+margin:8px 0;border-radius:8px">
+<b>${i.name}</b>
+<p>₹${i.price} × ${i.qty} = ₹${amount}</p>
+<button onclick="boostChangeQty('${i.id}',-1)">−</button>
+<button onclick="boostChangeQty('${i.id}',1)">+</button>
+</div>`;
+}).join("") || "Cart is Empty";
+
+document.getElementById("boostCartTotal").innerHTML=
+"Total: ₹"+total.toLocaleString("en-IN");
+}
+
+function boostPlaceFoodOrder(){
+
+if(boostFoodCart.length===0){
+alert("Please Add Food Items");
+return;
+}
+
+const customerId=
+sessionStorage.getItem("boostCurrentCustomer");
+
+if(!customerId){
+alert("Please Login First");
+return;
+}
+
+const restaurants=boostFoodData("boostRestaurants");
+
+const valid=boostFoodCart.every(item=>
+restaurants.some(r=>
+r.id===item.restaurantId && r.status==="Approved"
+)
+);
+
+if(!valid){
+alert("A restaurant is unavailable. Refresh the menu.");
+boostShowCustomerMenu();
+return;
+}
+
+const total=boostFoodCart.reduce(
+(sum,i)=>sum+i.price*i.qty,0
+);
+
+const orders=boostFoodData("boostOrders");
+
+const order={
+id:"BFO"+Date.now(),
+customerId:customerId,
+service:"food",
+items:boostFoodCart.map(i=>({
+name:i.name,
+price:i.price,
+qty:i.qty
+})),
+restaurantId:boostFoodCart[0].restaurantId,
+total:total,
+companyFee:0,
+status:"Order Confirmed",
+createdAt:new Date().toISOString()
+};
+
+orders.push(order);
+
+localStorage.setItem("boostOrders",JSON.stringify(orders));
+
+boostFoodCart=[];
+
+boostRefreshCart();
+
+document.getElementById("foodOrderMessage").innerHTML=`
+<h3 style="color:#00e676">ORDER SUCCESSFUL!</h3>
+<p>Booking ID: ${order.id}</p>
+<p>Total: ₹${total}</p>
+<p>Status: Order Confirmed</p>
+`;
+
+}
+
+boostShowCustomerMenu();
+boostRefreshCart();
+</script>
+
+<!-- BOOST HYDERABAD PART 41 -->
+
+<section id="boostRestaurantDashboard" style="
+background:#111;color:white;padding:20px;
+border-radius:16px;margin:15px 0;
+font-family:Arial;">
+
+<h2 style="color:gold;text-align:center">
+BOOST RESTAURANT DASHBOARD
+</h2>
+
+<input id="restaurantLoginID"
+placeholder="Enter Restaurant ID"
+style="width:100%;padding:12px;box-sizing:border-box">
+
+<button onclick="boostRestaurantLogin()"
+style="width:100%;padding:13px;background:gold;
+border:0;border-radius:8px;margin-top:10px">
+OPEN RESTAURANT DASHBOARD
+</button>
+
+<div id="restaurantOrders" style="margin-top:20px"></div>
+
+</section>
+
+<script>
+function boostRestaurantLogin(){
+
+const id=document.getElementById("restaurantLoginID")
+.value.trim();
+
+const restaurants=JSON.parse(
+localStorage.getItem("boostRestaurants") || "[]"
+);
+
+const restaurant=restaurants.find(r=>
+r.id===id && r.status==="Approved"
+);
+
+if(!restaurant){
+alert("Approved Restaurant Not Found");
+return;
+}
+
+sessionStorage.setItem("boostCurrentRestaurant",id);
+
+boostLoadRestaurantOrders();
+}
+
+function boostLoadRestaurantOrders(){
+
+const id=sessionStorage.getItem("boostCurrentRestaurant");
+
+if(!id)return;
+
+const orders=JSON.parse(
+localStorage.getItem("boostOrders") || "[]"
+);
+
+const myOrders=orders.filter(o=>
+o.service==="food" && o.restaurantId===id
+);
+
+const output=document.getElementById("restaurantOrders");
+
+output.innerHTML=myOrders.map(o=>`
+<div style="background:#222;padding:15px;
+border-radius:10px;margin:10px 0">
+
+<h3 style="color:gold">Order ${o.id}</h3>
+<p>Customer ID: ${o.customerId}</p>
+<p>Total: ₹${o.total}</p>
+<p>Status: ${o.status}</p>
+
+${(o.items||[]).map(i=>
+`<p>${i.name} × ${i.qty}</p>`
+).join("")}
+
+<button onclick="boostRestaurantUpdate('${o.id}','Accepted')"
+style="padding:10px;background:#168a46;
+color:white;border:0;border-radius:6px">
+ACCEPT
+</button>
+
+<button onclick="boostRestaurantUpdate('${o.id}','Rejected')"
+style="padding:10px;background:#b3261e;
+color:white;border:0;border-radius:6px">
+REJECT
+</button>
+
+<button onclick="boostRestaurantUpdate('${o.id}','Preparing')"
+style="padding:10px;background:gold;
+border:0;border-radius:6px;margin-top:8px">
+FOOD PREPARING
+</button>
+
+<button onclick="boostRestaurantUpdate('${o.id}','Ready for Pickup')"
+style="padding:10px;background:#287ac0;
+color:white;border:0;border-radius:6px;margin-top:8px">
+READY FOR PICKUP
+</button>
+
+</div>
+`).join("") || "No Food Orders Yet";
+}
+
+function boostRestaurantUpdate(orderId,status){
+
+const restaurantId=
+sessionStorage.getItem("boostCurrentRestaurant");
+
+const orders=JSON.parse(
+localStorage.getItem("boostOrders") || "[]"
+);
+
+const order=orders.find(o=>
+o.id===orderId &&
+o.restaurantId===restaurantId &&
+o.service==="food"
+);
+
+if(!order)return;
+
+const allowed={
+"Order Confirmed":["Accepted","Rejected"],
+"Accepted":["Preparing","Rejected"],
+"Preparing":["Ready for Pickup"]
+};
+
+if(!allowed[order.status]?.includes(status)){
+alert("Invalid Order Status Change");
+return;
+}
+
+order.status=status;
+
+localStorage.setItem("boostOrders",JSON.stringify(orders));
+
+boostLoadRestaurantOrders();
+}
+
+boostLoadRestaurantOrders();
+</script>
+
+<!-- BOOST HYDERABAD - PART 42: MEDICAL SHOPS -->
+
+<section id="boostMedicalSection" style="padding:18px;background:#101010;color:white;border-radius:15px;margin:15px 0;">
+  <h2 style="color:gold;text-align:center;">BOOST MEDICAL</h2>
+  <h3>Medical Shop Registration</h3>
+
+  <input id="medShopName" placeholder="Medical Shop Name"
+    style="width:100%;padding:12px;margin:6px 0;">
+
+  <input id="medShopAddress" placeholder="Shop Address"
+    style="width:100%;padding:12px;margin:6px 0;">
+
+  <input id="medShopPhone" placeholder="Shop Phone Number"
+    style="width:100%;padding:12px;margin:6px 0;">
+
+  <input id="medShopLicense" placeholder="Drug Licence Number"
+    style="width:100%;padding:12px;margin:6px 0;">
+
+  <button onclick="boostRegisterMedicalShop()"
+    style="width:100%;padding:13px;background:gold;color:black;font-weight:bold;border:0;border-radius:8px;">
+    Register Medical Shop
+  </button>
+
+  <p id="medShopMessage" style="color:gold;"></p>
+
+  <hr style="margin:20px 0;">
+
+  <h3>Medicine Catalogue</h3>
+
+  <input id="medShopId" placeholder="Approved Medical Shop ID"
+    style="width:100%;padding:12px;margin:6px 0;">
+
+  <input id="medItemName" placeholder="Medicine / Product Name"
+    style="width:100%;padding:12px;margin:6px 0;">
+
+  <input id="medItemPrice" type="number" placeholder="Price ₹"
+    style="width:100%;padding:12px;margin:6px 0;">
+
+  <select id="medPrescription" style="width:100%;padding:12px;margin:6px 0;">
+    <option value="yes">Prescription Required</option>
+    <option value="no">Prescription Not Required</option>
+  </select>
+
+  <button onclick="boostAddMedicalItem()"
+    style="width:100%;padding:13px;background:gold;color:black;font-weight:bold;border:0;border-radius:8px;">
+    Add Medicine
+  </button>
+
+  <p id="medItemMessage" style="color:gold;"></p>
+</section>
+
+<script>
+function boostRegisterMedicalShop() {
+  const name = document.getElementById("medShopName").value.trim();
+  const address = document.getElementById("medShopAddress").value.trim();
+  const phone = document.getElementById("medShopPhone").value.trim();
+  const license = document.getElementById("medShopLicense").value.trim();
+
+  if (!name || !address || !phone || !license) {
+    document.getElementById("medShopMessage").innerText =
+      "Please fill all details.";
+    return;
+  }
+
+  let shops = JSON.parse(localStorage.getItem("boostMedicalShops") || "[]");
+
+  const shop = {
+    id: "BMED" + Date.now(),
+    name: name,
+    address: address,
+    phone: phone,
+    license: license,
+    status: "Pending Approval",
+    registeredAt: new Date().toISOString()
+  };
+
+  shops.push(shop);
+  localStorage.setItem("boostMedicalShops", JSON.stringify(shops));
+
+  document.getElementById("medShopMessage").innerText =
+    "Registration submitted. Waiting for verification. Shop ID: " + shop.id;
+
+  document.getElementById("medShopName").value = "";
+  document.getElementById("medShopAddress").value = "";
+  document.getElementById("medShopPhone").value = "";
+  document.getElementById("medShopLicense").value = "";
+}
+
+function boostAddMedicalItem() {
+  const shopId = document.getElementById("medShopId").value.trim();
+  const name = document.getElementById("medItemName").value.trim();
+  const price = Number(document.getElementById("medItemPrice").value);
+  const prescription = document.getElementById("medPrescription").value;
+
+  let shops = JSON.parse(localStorage.getItem("boostMedicalShops") || "[]");
+
+  const shop = shops.find(s =>
+    s.id === shopId && s.status === "Approved"
+  );
+
+  if (!shop) {
+    document.getElementById("medItemMessage").innerText =
+      "Only approved medical shops can add products.";
+    return;
+  }
+
+  if (!name || !Number.isFinite(price) || price <= 0) {
+    document.getElementById("medItemMessage").innerText =
+      "Enter valid product name and price.";
+    return;
+  }
+
+  let items = JSON.parse(localStorage.getItem("boostMedicalItems") || "[]");
+
+  items.push({
+    id: "BMEDITEM" + Date.now(),
+    shopId: shopId,
+    shopName: shop.name,
+    name: name,
+    price: price,
+    prescriptionRequired: prescription,
+    status: "Pending Pharmacist Verification"
+  });
+
+  localStorage.setItem("boostMedicalItems", JSON.stringify(items));
+
+  document.getElementById("medItemMessage").innerText =
+    "Product submitted for pharmacist verification.";
+
+  document.getElementById("medItemName").value = "";
+  document.getElementById("medItemPrice").value = "";
+}
+</script>
+
+<section id="boostOrderHistory" style="padding:18px;background:#111;color:#fff;border-radius:15px;margin:15px;">
+  <h2 style="color:#d4af37;text-align:center;">
+    BOOST HYDERABAD
+  </h2>
+
+  <h3>My Order History</h3>
+
+  <select id="boostHistoryType"
+    style="width:100%;padding:12px;margin-bottom:12px;">
+    <option value="all">All Orders</option>
+    <option value="Food">Food</option>
+    <option value="Ride">Ride</option>
+    <option value="Medical">Medical</option>
+    <option value="Bazaar">Bazaar</option>
+  </select>
+
+  <div id="boostHistoryList">
+    Loading Orders...
+  </div>
+</section>
+
+<script>
+function boostLoadOrderHistory() {
+  const collections = {
+    Food: "boostFoodOrders",
+    Ride: "boostRideBookings",
+    Medical: "boostMedicalOrders",
+    Bazaar: "boostBazaarOrders"
+  };
+
+  const selected =
+    document.getElementById("boostHistoryType").value;
+
+  let orders = [];
+
+  Object.entries(collections).forEach(([type, key]) => {
+    if (selected !== "all" && selected !== type) return;
+
+    try {
+      const data = JSON.parse(localStorage.getItem(key)) || [];
+
+      data.forEach(order => {
+        orders.push({ ...order, serviceType: type });
+      });
+    } catch (error) {
+      console.log("Order data error:", error);
+    }
+  });
+
+  const list = document.getElementById("boostHistoryList");
+
+  if (orders.length === 0) {
+    list.innerHTML = "<p>No orders found.</p>";
+    return;
+  }
+
+  list.innerHTML = orders.map(order => `
+    <div style="background:#222;padding:13px;margin:10px 0;border-radius:10px;border:1px solid #d4af37;">
+      <h3 style="color:#d4af37;">
+        ${order.serviceType}
+      </h3>
+      <p>Order ID: ${order.orderId || order.id || "N/A"}</p>
+      <p>Status: ${order.status || "Pending"}</p>
+    </div>
+  `).join("");
+}
+
+document.getElementById("boostHistoryType")
+.addEventListener("change", boostLoadOrderHistory);
+
+boostLoadOrderHistory();
+</script>
+
+<section id="boostProfile" style="background:#111;color:white;padding:20px;margin:15px;border-radius:15px;">
+
+<h2 style="color:#d4af37;text-align:center;">
+BOOST HYDERABAD
+</h2>
+
+<h3>Customer Profile</h3>
+
+<input id="boostName" placeholder="Enter Your Name"
+style="width:100%;padding:13px;margin:8px 0;">
+
+<input id="boostPhone" placeholder="Mobile Number"
+type="tel" maxlength="10"
+style="width:100%;padding:13px;margin:8px 0;">
+
+<textarea id="boostAddress"
+placeholder="Enter Your Full Address"
+style="width:100%;padding:13px;margin:8px 0;"></textarea>
+
+<button onclick="boostSaveProfile()"
+style="width:100%;padding:14px;background:#d4af37;color:black;border:0;border-radius:8px;font-weight:bold;">
+SAVE PROFILE
+</button>
+
+<p id="boostProfileMessage"></p>
+
+</section>
+
+<script>
+function boostSaveProfile() {
+  const name = document.getElementById("boostName").value.trim();
+  const phone = document.getElementById("boostPhone").value.trim();
+  const address = document.getElementById("boostAddress").value.trim();
+
+  if (!name || !/^[0-9]{10}$/.test(phone) || !address) {
+    alert("Please enter valid details");
+    return;
+  }
+
+  const profile = { name, phone, address };
+
+  localStorage.setItem(
+    "boostCustomerProfile",
+    JSON.stringify(profile)
+  );
+
+  document.getElementById("boostProfileMessage").innerText =
+    "Profile Saved Successfully!";
+}
+
+const savedProfile = JSON.parse(
+  localStorage.getItem("boostCustomerProfile") || "null"
+);
+
+if (savedProfile) {
+  document.getElementById("boostName").value = savedProfile.name;
+  document.getElementById("boostPhone").value = savedProfile.phone;
+  document.getElementById("boostAddress").value = savedProfile.address;
+}
+</script>
+
+<section id="boostLogin" style="background:#111;color:white;padding:20px;margin:15px;border-radius:15px;">
+
+<h2 style="color:#d4af37;text-align:center;">
+BOOST HYDERABAD
+</h2>
+
+<h3>Customer Login</h3>
+
+<input id="boostLoginPhone"
+type="tel"
+maxlength="10"
+placeholder="Enter Mobile Number"
+style="width:100%;padding:14px;margin:10px 0;">
+
+<button onclick="boostRequestOTP()"
+style="width:100%;padding:14px;background:#d4af37;border:0;border-radius:8px;">
+GET OTP
+</button>
+
+<div id="boostOTPSection" style="display:none;">
+<input id="boostOTP"
+type="text"
+maxlength="6"
+placeholder="Enter OTP"
+style="width:100%;padding:14px;margin:12px 0;">
+
+<button onclick="boostVerifyOTP()"
+style="width:100%;padding:14px;background:#d4af37;border:0;border-radius:8px;">
+VERIFY OTP
+</button>
+</div>
+
+<p id="boostLoginMessage"></p>
+
+</section>
+
+<script>
+function boostRequestOTP() {
+  const phone = document.getElementById("boostLoginPhone").value.trim();
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("Enter valid 10 digit mobile number");
+    return;
+  }
+
+  document.getElementById("boostOTPSection").style.display = "block";
+
+  document.getElementById("boostLoginMessage").innerText =
+    "OTP verification will be available after backend connection.";
+}
+
+function boostVerifyOTP() {
+  document.getElementById("boostLoginMessage").innerText =
+    "Real OTP verification is not connected yet.";
+}
+</script>
+
+<section id="boostDashboard" style="background:#101010;color:white;padding:20px;margin:15px;border-radius:18px;">
+
+<h2 style="text-align:center;color:#d4af37;">
+BOOST HYDERABAD
+</h2>
+
+<p style="text-align:center;">Welcome to Your City Services</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+<button onclick="boostOpenService('Food')"
+style="padding:25px 10px;background:#222;color:#d4af37;border:1px solid #d4af37;border-radius:14px;">
+🍔<br><h3>FOOD</h3>
+Restaurant Orders
+</button>
+
+<button onclick="boostOpenService('Ride')"
+style="padding:25px 10px;background:#222;color:#d4af37;border:1px solid #d4af37;border-radius:14px;">
+🏍️<br><h3>RIDE</h3>
+Book a Ride
+</button>
+
+<button onclick="boostOpenService('Medical')"
+style="padding:25px 10px;background:#222;color:#d4af37;border:1px solid #d4af37;border-radius:14px;">
+💊<br><h3>MEDICAL</h3>
+Medicine Delivery
+</button>
+
+<button onclick="boostOpenService('Bazaar')"
+style="padding:25px 10px;background:#222;color:#d4af37;border:1px solid #d4af37;border-radius:14px;">
+🛒<br><h3>BAZAAR</h3>
+Supermarket Shopping
+</button>
+
+</div>
+
+<div id="boostServiceMessage"
+style="margin-top:20px;text-align:center;color:#d4af37;">
+Select Your Service
+</div>
+
+</section>
+
+<script>
+function boostOpenService(service) {
+  document.getElementById("boostServiceMessage").innerText =
+    service + " Service Selected";
+
+  if (typeof openService === "function") {
+    openService(service);
+  }
+}
+</script>
+
+<section id="boostFood" style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="color:#d4af37;text-align:center;">BOOST FOOD</h2>
+<p>Restaurants in Hyderabad</p>
+
+<div id="boostRestaurantList"></div>
+
+<div id="boostFoodItems"></div>
+
+</section>
+
+<script>
+const boostRestaurants = [
+  {
+    name:"Paradise Biryani",
+    items:[
+      {name:"Chicken Biryani",price:280},
+      {name:"Mutton Biryani",price:350},
+      {name:"Veg Biryani",price:200}
+    ]
+  },
+  {
+    name:"Bawarchi",
+    items:[
+      {name:"Chicken Biryani",price:270},
+      {name:"Chicken 65",price:220},
+      {name:"Paneer Biryani",price:230}
+    ]
+  },
+  {
+    name:"Pista House",
+    items:[
+      {name:"Haleem",price:250},
+      {name:"Chicken Biryani",price:280},
+      {name:"Double Ka Meetha",price:100}
+    ]
+  },
+  {
+    name:"Shah Ghouse",
+    items:[
+      {name:"Mutton Biryani",price:330},
+      {name:"Chicken Biryani",price:270},
+      {name:"Grilled Chicken",price:300}
+    ]
+  }
+];
+
+const restaurantList =
+document.getElementById("boostRestaurantList");
+
+boostRestaurants.forEach((restaurant,index)=>{
+  restaurantList.innerHTML += `
+    <button onclick="boostShowFood(${index})"
+    style="width:100%;padding:16px;margin:7px 0;background:#222;color:#d4af37;border:1px solid #d4af37;border-radius:10px;">
+      ${restaurant.name}
+      <br>View Menu →
+    </button>
+  `;
+});
+
+function boostShowFood(index){
+  const restaurant = boostRestaurants[index];
+
+  document.getElementById("boostFoodItems").innerHTML =
+  `<h3 style="color:#d4af37">${restaurant.name} Menu</h3>` +
+  restaurant.items.map((item,i)=>`
+    <div style="background:#222;padding:13px;margin:8px 0;border-radius:10px;">
+      <b>${item.name}</b>
+      <p>₹${item.price}</p>
+      <button onclick="boostAddFood(${index},${i})"
+      style="background:#d4af37;padding:9px;border:0;border-radius:6px;">
+        ADD TO CART
+      </button>
+    </div>
+  `).join("");
+}
+
+function boostAddFood(restaurantIndex,itemIndex){
+  const restaurant=boostRestaurants[restaurantIndex];
+  const item=restaurant.items[itemIndex];
+
+  const cart=JSON.parse(
+    localStorage.getItem("boostFoodCart") || "[]"
+  );
+
+  cart.push({
+    restaurant:restaurant.name,
+    name:item.name,
+    price:item.price
+  });
+
+  localStorage.setItem("boostFoodCart",JSON.stringify(cart));
+
+  alert(item.name+" Added to Cart!");
+}
+</script>
+
+<section id="boostFoodCart" style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="color:#d4af37;text-align:center;">BOOST FOOD CART</h2>
+
+<div id="boostCartItems"></div>
+
+<h3 id="boostCartTotal" style="color:#d4af37;">
+Total: ₹0
+</h3>
+
+<button onclick="boostCheckout()"
+style="width:100%;padding:14px;background:#d4af37;color:black;border:0;border-radius:8px;font-weight:bold;">
+PROCEED TO CHECKOUT
+</button>
+
+</section>
+
+<script>
+function boostRenderCart(){
+  const cart=JSON.parse(
+    localStorage.getItem("boostFoodCart") || "[]"
+  );
+
+  const container=document.getElementById("boostCartItems");
+
+  if(cart.length===0){
+    container.innerHTML="<p>Your cart is empty.</p>";
+    document.getElementById("boostCartTotal").innerText="Total: ₹0";
+    return;
+  }
+
+  container.innerHTML=cart.map((item,index)=>`
+    <div style="background:#222;padding:12px;margin:8px 0;border-radius:10px;">
+      <b>${item.name}</b>
+      <p>${item.restaurant}</p>
+      ₹${item.price}
+      <br>
+      <button onclick="boostChangeQty(${index},-1)">−</button>
+      ${item.qty || 1}
+      <button onclick="boostChangeQty(${index},1)">+</button>
+      <button onclick="boostRemoveItem(${index})">Remove</button>
+    </div>
+  `).join("");
+
+  const total=cart.reduce(
+    (sum,item)=>sum+item.price*(item.qty || 1),0
+  );
+
+  document.getElementById("boostCartTotal").innerText=
+    "Total: ₹"+total;
+}
+
+function boostChangeQty(index,change){
+  const cart=JSON.parse(localStorage.getItem("boostFoodCart") || "[]");
+
+  cart[index].qty=(cart[index].qty || 1)+change;
+
+  if(cart[index].qty<=0){
+    cart.splice(index,1);
+  }
+
+  localStorage.setItem("boostFoodCart",JSON.stringify(cart));
+  boostRenderCart();
+}
+
+function boostRemoveItem(index){
+  const cart=JSON.parse(localStorage.getItem("boostFoodCart") || "[]");
+  cart.splice(index,1);
+
+  localStorage.setItem("boostFoodCart",JSON.stringify(cart));
+  boostRenderCart();
+}
+
+function boostCheckout(){
+  const cart=JSON.parse(localStorage.getItem("boostFoodCart") || "[]");
+
+  if(cart.length===0){
+    alert("Your cart is empty!");
+    return;
+  }
+
+  alert("Cart Ready! Proceed to Order Confirmation.");
+
+  localStorage.setItem("boostCheckoutCart",JSON.stringify(cart));
+}
+
+boostRenderCart();
+</script>
+
+<section id="boostFoodCheckout" style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="color:#d4af37;text-align:center;">BOOST FOOD CHECKOUT</h2>
+
+<input id="boostDeliveryName"
+placeholder="Customer Name"
+style="width:100%;padding:13px;margin:7px 0;">
+
+<input id="boostDeliveryPhone"
+placeholder="Mobile Number"
+type="tel" maxlength="10"
+style="width:100%;padding:13px;margin:7px 0;">
+
+<textarea id="boostDeliveryAddress"
+placeholder="Full Delivery Address"
+style="width:100%;padding:13px;margin:7px 0;"></textarea>
+
+<input id="boostLandmark"
+placeholder="Nearby Landmark"
+style="width:100%;padding:13px;margin:7px 0;">
+
+<button onclick="boostConfirmFoodOrder()"
+style="width:100%;padding:14px;background:#d4af37;border:0;border-radius:8px;font-weight:bold;">
+CONFIRM FOOD ORDER
+</button>
+
+<div id="boostFoodConfirmation" style="margin-top:15px;color:#d4af37;"></div>
+
+</section>
+
+<script>
+function boostConfirmFoodOrder(){
+
+  const name=document.getElementById("boostDeliveryName").value.trim();
+  const phone=document.getElementById("boostDeliveryPhone").value.trim();
+  const address=document.getElementById("boostDeliveryAddress").value.trim();
+  const landmark=document.getElementById("boostLandmark").value.trim();
+
+  const cart=JSON.parse(
+    localStorage.getItem("boostFoodCart") || "[]"
+  );
+
+  if(!name || !/^[0-9]{10}$/.test(phone) || !address){
+    alert("Please enter valid customer details.");
+    return;
+  }
+
+  if(cart.length===0){
+    alert("Your cart is empty.");
+    return;
+  }
+
+  const total=cart.reduce(
+    (sum,item)=>sum+item.price*(item.qty || 1),0
+  );
+
+  const order={
+    orderId:"BOOST-"+Date.now(),
+    customerName:name,
+    phone:phone,
+    address:address,
+    landmark:landmark,
+    items:cart,
+    total:total,
+    status:"Order Placed",
+    date:new Date().toLocaleString()
+  };
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  orders.push(order);
+
+  localStorage.setItem(
+    "boostFoodOrders",JSON.stringify(orders)
+  );
+
+  localStorage.removeItem("boostFoodCart");
+
+  document.getElementById("boostFoodConfirmation").innerHTML=
+    "<h3>Order Placed Successfully!</h3>"+
+    "<p>Order ID: "+order.orderId+"</p>"+
+    "<p>Total: ₹"+total+"</p>"+
+    "<p>Status: Order Placed</p>";
+
+}
+</script>
+
+<section id="boostRestaurantAdmin"
+style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="text-align:center;color:#d4af37;">
+BOOST RESTAURANT ADMIN
+</h2>
+
+<p>New Customer Orders</p>
+
+<div id="boostAdminOrders"></div>
+
+</section>
+
+<script>
+function boostLoadAdminOrders(){
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  const container=document.getElementById("boostAdminOrders");
+
+  if(orders.length===0){
+    container.innerHTML="<p>No orders available.</p>";
+    return;
+  }
+
+  container.innerHTML=orders.map((order,index)=>`
+    <div style="background:#222;padding:14px;margin:10px 0;border-radius:10px;border:1px solid #d4af37;">
+
+      <h3 style="color:#d4af37;">${order.orderId}</h3>
+
+      <p>Customer: ${order.customerName}</p>
+      <p>Phone: ${order.phone}</p>
+      <p>Address: ${order.address}</p>
+      <p>Total: ₹${order.total}</p>
+      <p>Status: <b>${order.status}</b></p>
+
+      <button onclick="boostUpdateOrder(${index},'Accepted')"
+      style="padding:10px;background:green;color:white;border:0;">
+      ACCEPT
+      </button>
+
+      <button onclick="boostUpdateOrder(${index},'Rejected')"
+      style="padding:10px;background:#b22222;color:white;border:0;">
+      REJECT
+      </button>
+
+    </div>
+  `).join("");
+}
+
+function boostUpdateOrder(index,status){
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  orders[index].status=status;
+
+  localStorage.setItem(
+    "boostFoodOrders",JSON.stringify(orders)
+  );
+
+  boostLoadAdminOrders();
+
+  alert("Order Status Updated: "+status);
+}
+
+boostLoadAdminOrders();
+</script>
+
+<section id="boostRiderDashboard"
+style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="text-align:center;color:#d4af37;">
+BOOST RIDER
+</h2>
+
+<h3>Available Deliveries</h3>
+
+<div id="boostAvailableOrders"></div>
+
+<h3 style="color:#d4af37;">My Deliveries</h3>
+
+<div id="boostMyDeliveries"></div>
+
+</section>
+
+<script>
+function boostLoadRiderOrders(){
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  const available=document.getElementById("boostAvailableOrders");
+  const myOrders=document.getElementById("boostMyDeliveries");
+
+  const rider="DEMO-RIDER-001";
+
+  const pending=orders.filter(o=>
+    o.status==="Accepted" && !o.riderId
+  );
+
+  const assigned=orders.filter(o=>
+    o.riderId===rider
+  );
+
+  available.innerHTML=pending.length
+    ? pending.map(o=>`
+      <div style="background:#222;padding:13px;margin:10px 0;border-radius:10px;">
+        <b>${o.orderId}</b>
+        <p>${o.address}</p>
+        <p>Order Amount: ₹${o.total}</p>
+        <button onclick="boostAcceptDelivery('${o.orderId}')"
+        style="background:#d4af37;padding:10px;border:0;border-radius:6px;">
+        ACCEPT DELIVERY
+        </button>
+      </div>
+    `).join("")
+    : "<p>No available deliveries.</p>";
+
+  myOrders.innerHTML=assigned.length
+    ? assigned.map(o=>`
+      <div style="background:#222;padding:13px;margin:10px 0;border-radius:10px;">
+        <b>${o.orderId}</b>
+        <p>${o.address}</p>
+        <p>Status: ${o.status}</p>
+        <button onclick="boostDeliveryStatus('${o.orderId}','Picked Up')">
+        PICKED UP
+        </button>
+        <button onclick="boostDeliveryStatus('${o.orderId}','Delivered')">
+        DELIVERED
+        </button>
+      </div>
+    `).join("")
+    : "<p>No assigned deliveries.</p>";
+}
+
+function boostAcceptDelivery(orderId){
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  const order=orders.find(o=>o.orderId===orderId);
+
+  if(!order || order.status!=="Accepted" || order.riderId){
+    alert("This order is no longer available.");
+    return;
+  }
+
+  order.riderId="DEMO-RIDER-001";
+  order.status="Rider Assigned";
+
+  localStorage.setItem(
+    "boostFoodOrders",JSON.stringify(orders)
+  );
+
+  boostLoadRiderOrders();
+}
+
+function boostDeliveryStatus(orderId,status){
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  const order=orders.find(o=>
+    o.orderId===orderId &&
+    o.riderId==="DEMO-RIDER-001"
+  );
+
+  if(!order) return;
+
+  order.status=status;
+
+  localStorage.setItem(
+    "boostFoodOrders",JSON.stringify(orders)
+  );
+
+  boostLoadRiderOrders();
+}
+
+boostLoadRiderOrders();
+</script>
+
+<section id="boostRiderDashboard"
+style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="text-align:center;color:#d4af37;">
+BOOST RIDER
+</h2>
+
+<h3>Available Deliveries</h3>
+
+<div id="boostAvailableOrders"></div>
+
+<h3 style="color:#d4af37;">My Deliveries</h3>
+
+<div id="boostMyDeliveries"></div>
+
+</section>
+
+<script>
+function boostLoadRiderOrders(){
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  const available=document.getElementById("boostAvailableOrders");
+  const myOrders=document.getElementById("boostMyDeliveries");
+
+  const rider="DEMO-RIDER-001";
+
+  const pending=orders.filter(o=>
+    o.status==="Accepted" && !o.riderId
+  );
+
+  const assigned=orders.filter(o=>
+    o.riderId===rider
+  );
+
+  available.innerHTML=pending.length
+    ? pending.map(o=>`
+      <div style="background:#222;padding:13px;margin:10px 0;border-radius:10px;">
+        <b>${o.orderId}</b>
+        <p>${o.address}</p>
+        <p>Order Amount: ₹${o.total}</p>
+        <button onclick="boostAcceptDelivery('${o.orderId}')"
+        style="background:#d4af37;padding:10px;border:0;border-radius:6px;">
+        ACCEPT DELIVERY
+        </button>
+      </div>
+    `).join("")
+    : "<p>No available deliveries.</p>";
+
+  myOrders.innerHTML=assigned.length
+    ? assigned.map(o=>`
+      <div style="background:#222;padding:13px;margin:10px 0;border-radius:10px;">
+        <b>${o.orderId}</b>
+        <p>${o.address}</p>
+        <p>Status: ${o.status}</p>
+        <button onclick="boostDeliveryStatus('${o.orderId}','Picked Up')">
+        PICKED UP
+        </button>
+        <button onclick="boostDeliveryStatus('${o.orderId}','Delivered')">
+        DELIVERED
+        </button>
+      </div>
+    `).join("")
+    : "<p>No assigned deliveries.</p>";
+}
+
+function boostAcceptDelivery(orderId){
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  const order=orders.find(o=>o.orderId===orderId);
+
+  if(!order || order.status!=="Accepted" || order.riderId){
+    alert("This order is no longer available.");
+    return;
+  }
+
+  order.riderId="DEMO-RIDER-001";
+  order.status="Rider Assigned";
+
+  localStorage.setItem(
+    "boostFoodOrders",JSON.stringify(orders)
+  );
+
+  boostLoadRiderOrders();
+}
+
+function boostDeliveryStatus(orderId,status){
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  const order=orders.find(o=>
+    o.orderId===orderId &&
+    o.riderId==="DEMO-RIDER-001"
+  );
+
+  if(!order) return;
+
+  order.status=status;
+
+  localStorage.setItem(
+    "boostFoodOrders",JSON.stringify(orders)
+  );
+
+  boostLoadRiderOrders();
+}
+
+boostLoadRiderOrders();
+</script>
+
+<section id="boostGPS"
+style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="color:#d4af37;text-align:center;">
+BOOST GPS TRACKING
+</h2>
+
+<button onclick="boostGetLocation()"
+style="width:100%;padding:14px;background:#d4af37;border:0;border-radius:8px;">
+SHARE RIDER LOCATION
+</button>
+
+<div id="boostGPSDetails" style="margin-top:15px;">
+Location not available.
+</div>
+
+<div id="boostMap" style="margin-top:15px;"></div>
+
+</section>
+
+<script>
+let boostCurrentLocation = null;
+
+function boostGetLocation(){
+
+  if(!navigator.geolocation){
+    alert("GPS is not supported.");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(position){
+
+      const lat=position.coords.latitude;
+      const lng=position.coords.longitude;
+
+      boostCurrentLocation={lat,lng};
+
+      document.getElementById("boostGPSDetails").innerHTML=`
+        <p>Latitude: ${lat}</p>
+        <p>Longitude: ${lng}</p>
+        <p style="color:#d4af37;">Location Captured!</p>
+        <a href="https://www.google.com/maps?q=${lat},${lng}"
+        target="_blank" style="color:#d4af37;">
+        OPEN GOOGLE MAPS
+        </a>
+      `;
+
+      document.getElementById("boostMap").innerHTML=`
+        <iframe
+        width="100%"
+        height="300"
+        style="border:0;border-radius:10px;"
+        loading="lazy"
+        src="https://maps.google.com/maps?q=${lat},${lng}&output=embed">
+        </iframe>
+      `;
+    },
+
+    function(error){
+      alert("Please allow location permission.");
+    },
+
+    {enableHighAccuracy:true,timeout:15000}
+  );
+}
+</script>
+
+<section id="boostRoute"
+style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="text-align:center;color:#d4af37;">
+BOOST DELIVERY ROUTE
+</h2>
+
+<input id="boostPickup"
+placeholder="Enter Restaurant Address"
+style="width:100%;padding:13px;margin:8px 0;">
+
+<input id="boostDrop"
+placeholder="Enter Customer Address"
+style="width:100%;padding:13px;margin:8px 0;">
+
+<button onclick="boostOpenRoute()"
+style="width:100%;padding:14px;background:#d4af37;border:0;border-radius:8px;">
+VIEW DELIVERY ROUTE
+</button>
+
+<div id="boostRouteResult" style="margin-top:15px;"></div>
+
+</section>
+
+<script>
+function boostOpenRoute(){
+
+  const pickup=document.getElementById("boostPickup").value.trim();
+  const drop=document.getElementById("boostDrop").value.trim();
+
+  if(!pickup || !drop){
+    alert("Enter both addresses.");
+    return;
+  }
+
+  const url=
+    "https://www.google.com/maps/dir/?api=1"+
+    "&origin="+encodeURIComponent(pickup)+
+    "&destination="+encodeURIComponent(drop)+
+    "&travelmode=driving";
+
+  document.getElementById("boostRouteResult").innerHTML=`
+    <p style="color:#d4af37;">
+    Delivery Route Ready!
+    </p>
+    <a href="${url}" target="_blank"
+    style="display:block;text-align:center;padding:13px;background:#d4af37;color:black;border-radius:8px;text-decoration:none;">
+    OPEN ROUTE IN GOOGLE MAPS
+    </a>
+  `;
+}
+</script>
+
+<section id="boostDeliveryCharges"
+style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="color:#d4af37;text-align:center;">
+BOOST DELIVERY BILL
+</h2>
+
+<label>Delivery Distance (KM)</label>
+
+<input id="boostDistance"
+type="number"
+min="0"
+step="0.1"
+placeholder="Enter Distance"
+style="width:100%;padding:13px;margin:10px 0;">
+
+<label>Food Bill (₹)</label>
+
+<input id="boostFoodBill"
+type="number"
+min="0"
+placeholder="Enter Food Amount"
+style="width:100%;padding:13px;margin:10px 0;">
+
+<button onclick="boostCalculateCharges()"
+style="width:100%;padding:14px;background:#d4af37;border:0;border-radius:8px;">
+CALCULATE BILL
+</button>
+
+<div id="boostBillResult"
+style="margin-top:18px;color:#d4af37;">
+</div>
+
+</section>
+
+<script>
+function boostCalculateCharges(){
+
+  const distance=Number(
+    document.getElementById("boostDistance").value
+  );
+
+  const food=Number(
+    document.getElementById("boostFoodBill").value
+  );
+
+  if(!Number.isFinite(distance) || distance<=0 ||
+     !Number.isFinite(food) || food<=0){
+    alert("Enter valid distance and food bill.");
+    return;
+  }
+
+  // Demo pricing only
+  const deliveryCharge=30+Math.max(0,distance-2)*8;
+
+  const grandTotal=food+deliveryCharge;
+
+  document.getElementById("boostBillResult").innerHTML=`
+    <div style="background:#222;padding:15px;border-radius:10px;">
+      <p>Food Bill: ₹${food.toFixed(2)}</p>
+      <p>Distance: ${distance.toFixed(1)} KM</p>
+      <p>Delivery Charge: ₹${deliveryCharge.toFixed(2)}</p>
+      <hr>
+      <h2>Grand Total: ₹${grandTotal.toFixed(2)}</h2>
+    </div>
+  `;
+}
+</script>
+
+<section id="boostPayment"
+style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="color:#d4af37;text-align:center;">
+BOOST PAYMENT
+</h2>
+
+<h3>Select Payment Method</h3>
+
+<div style="background:#222;padding:15px;border-radius:10px;margin:10px 0;">
+<label>
+<input type="radio" name="boostPayMethod" value="UPI" checked>
+ UPI Payment
+</label>
+</div>
+
+<div style="background:#222;padding:15px;border-radius:10px;margin:10px 0;">
+<label>
+<input type="radio" name="boostPayMethod" value="RAZORPAY">
+ Razorpay Payment
+</label>
+</div>
+
+<div style="background:#222;padding:15px;border-radius:10px;margin:10px 0;">
+<label>
+<input type="radio" name="boostPayMethod" value="COD">
+ Cash on Delivery
+</label>
+</div>
+
+<button onclick="boostStartPayment()"
+style="width:100%;padding:15px;background:#d4af37;color:black;border:0;border-radius:8px;font-weight:bold;">
+CONTINUE PAYMENT
+</button>
+
+<p id="boostPaymentMessage" style="color:#d4af37;"></p>
+
+</section>
+
+<script>
+async function boostStartPayment(){
+
+  const method=document.querySelector(
+    'input[name="boostPayMethod"]:checked'
+  ).value;
+
+  const message=document.getElementById(
+    "boostPaymentMessage"
+  );
+
+  if(method==="UPI"){
+    message.innerText=
+      "UPI integration requires verified merchant payment details and backend.";
+    return;
+  }
+
+  if(method==="RAZORPAY"){
+    message.innerText=
+      "Razorpay integration requires merchant account and secure server setup.";
+    return;
+  }
+
+  if(method==="COD"){
+    message.innerText=
+      "Cash on Delivery selected. Final order confirmation is required.";
+    return;
+  }
+}
+</script>
+
+<section id="boostInvoice"
+style="background:#111;color:white;padding:18px;margin:15px;border-radius:15px;">
+
+<h2 style="text-align:center;color:#d4af37;">
+BOOST HYDERABAD
+</h2>
+
+<h3>Digital Food Invoice</h3>
+
+<input id="boostInvoiceOrderId"
+placeholder="Enter Order ID"
+style="width:100%;padding:12px;margin:8px 0;">
+
+<button onclick="boostGenerateInvoice()"
+style="width:100%;padding:13px;background:#d4af37;border:0;border-radius:8px;">
+GENERATE INVOICE
+</button>
+
+<div id="boostInvoiceResult" style="margin-top:18px;"></div>
+
+</section>
+
+<script>
+function boostGenerateInvoice(){
+
+  const id=document.getElementById(
+    "boostInvoiceOrderId"
+  ).value.trim();
+
+  const orders=JSON.parse(
+    localStorage.getItem("boostFoodOrders") || "[]"
+  );
+
+  const order=orders.find(o=>o.orderId===id);
+
+  const result=document.getElementById(
+    "boostInvoiceResult"
+  );
+
+  if(!order){
+    result.innerHTML="Order not found.";
+    return;
+  }
+
+  const itemsTotal=order.items.reduce(
+    (sum,item)=>sum+item.price*(item.qty || 1),0
+  );
+
+  result.innerHTML=`
+    <div id="boostPrintableInvoice"
+    style="background:white;color:black;padding:18px;border-radius:10px;">
+
+      <h2 style="text-align:center;">BOOST HYDERABAD</h2>
+      <h3>Food Order Receipt</h3>
+
+      <p>Order ID: ${order.orderId}</p>
+      <p>Date: ${order.date}</p>
+      <p>Customer: ${order.customerName}</p>
+      <p>Address: ${order.address}</p>
+
+      <hr>
+
+      ${order.items.map(item=>`
+        <p>${item.name} × ${item.qty || 1}
+        — ₹${item.price*(item.qty || 1)}</p>
+      `).join("")}
+
+      <hr>
+
+      <h3>Food Total: ₹${itemsTotal.toFixed(2)}</h3>
+      <h3>Order Total: ₹${order.total.toFixed(2)}</h3>
+
+      <p>Order Status: ${order.status}</p>
+      <p>Thank you for choosing BOOST!</p>
+
+      <small>Demo receipt – Not a GST tax invoice.</small>
+    </div>
+
+    <button onclick="boostPrintInvoice()"
+    style="width:100%;padding:13px;margin-top:10px;background:#d4af37;border:0;border-radius:8px;">
+      PRINT / SAVE PDF
+    </button>
+  `;
+}
+
+function boostPrintInvoice(){
+
+  const invoice=document.getElementById(
+    "boostPrintableInvoice"
+  );
+
+  if(!invoice) return;
+
+  const printWindow=window.open("","_blank");
+
+  if(!printWindow){
+    alert("Allow popups to print invoice.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <html>
+    <head><title>BOOST Invoice</title></head>
+    <body>${invoice.innerHTML}</body>
+    </html>
+  `);
+
+  printWindow.document.close();
+  printWindow.focus();
+  printWindow.print();
+}
+</script>
+
+</body>
+</html>
