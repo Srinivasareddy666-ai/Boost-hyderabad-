@@ -249,4 +249,159 @@ document.getElementById('comment').value='';
 }
 </script>
 </body>
+<!-- BOOST HYDERABAD RIDER DASHBOARD -->
+
+<style>
+.rider-panel{
+background:#111e32;
+border:1px solid #d5a43c;
+padding:18px;
+border-radius:16px;
+margin:15px 0;
+}
+.rider-panel h2{color:#ffd66e;margin-bottom:15px}
+.rider-stat{
+background:#243650;
+padding:15px;
+border-radius:12px;
+margin:8px 0;
+}
+.rider-stat strong{
+color:#ffd66e;font-size:23px;
+}
+.rider-btn{
+padding:12px;
+background:#e8b94e;
+border:0;border-radius:8px;
+font-weight:bold;margin-top:8px;
+width:100%;
+}
+</style>
+
+<section id="rider-dashboard" class="container">
+
+<div class="rider-panel">
+<h2>🏍️ RIDER LOGIN</h2>
+<input id="loginMobile" placeholder="Registered Mobile Number">
+<button class="rider-btn" onclick="riderLogin()">LOGIN</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboardContent" style="display:none">
+
+<div class="rider-panel">
+<h2>RIDER DASHBOARD</h2>
+<p>Welcome, <span id="dashName"></span></p>
+
+<div class="rider-stat">
+Today's Earnings
+<br><strong id="todayEarnings">₹0</strong>
+</div>
+
+<div class="rider-stat">
+Total Rides
+<br><strong id="totalRides">0</strong>
+</div>
+
+<div class="rider-stat">
+Weekly Earnings
+<br><strong id="weeklyEarnings">₹0</strong>
+</div>
+</div>
+
+<div class="rider-panel">
+<h2>ONLINE / OFFLINE</h2>
+<p id="riderStatus">Offline</p>
+<button class="rider-btn" onclick="toggleRiderStatus()">
+CHANGE STATUS
+</button>
+</div>
+
+<div class="rider-panel">
+<h2>NEW RIDE REQUEST</h2>
+<div id="newRide">
+No new ride requests
+</div>
+<button class="rider-btn" onclick="acceptRide()">ACCEPT RIDE</button>
+<button class="rider-btn" onclick="rejectRide()">REJECT RIDE</button>
+</div>
+
+<div class="rider-panel">
+<h2>RIDER DOCUMENTS</h2>
+<label>Driving Licence</label>
+<input type="file" accept="image/*,.pdf">
+<label>Vehicle RC</label>
+<input type="file" accept="image/*,.pdf">
+<label>Profile Photo</label>
+<input type="file" accept="image/*">
+<button class="rider-btn" onclick="alert('Document upload requires secure backend')">
+SUBMIT DOCUMENTS
+</button>
+</div>
+
+<div class="rider-panel">
+<h2>PAYMENT HISTORY</h2>
+<p>Ride Payments: <span id="paymentHistory">No payments yet</span></p>
+</div>
+
+<div class="rider-panel">
+<h2>RIDER SUPPORT</h2>
+<textarea placeholder="Enter your problem"></textarea>
+<button class="rider-btn" onclick="alert('Support backend required')">
+SEND SUPPORT REQUEST
+</button>
+</div>
+
+<button class="rider-btn" onclick="riderLogout()">LOGOUT</button>
+
+</div>
+</section>
+
+<script>
+let riderOnline=false;
+let rideCount=0;
+
+function riderLogin(){
+let mobile=document.getElementById('loginMobile').value;
+let saved=JSON.parse(localStorage.getItem('boostRider')||'null');
+
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+alert('Enter valid mobile number');
+return;
+}
+
+if(!saved || saved.phone!==mobile){
+alert('Please register your rider details first');
+return;
+}
+
+document.getElementById('dashboardContent').style.display='block';
+document.getElementById('dashName').innerText=saved.name;
+document.getElementById('loginMessage').innerText='Login successful';
+}
+
+function toggleRiderStatus(){
+riderOnline=!riderOnline;
+document.getElementById('riderStatus').innerText=
+riderOnline?'ONLINE':'OFFLINE';
+}
+
+function acceptRide(){
+if(!riderOnline){
+alert('Please go ONLINE first');
+return;
+}
+alert('No real ride request available. Backend connection required.');
+}
+
+function rejectRide(){
+document.getElementById('newRide').innerText='Ride request rejected';
+}
+
+function riderLogout(){
+document.getElementById('dashboardContent').style.display='none';
+document.getElementById('loginMessage').innerText='Logged out';
+}
+</script>
+
 </html>
