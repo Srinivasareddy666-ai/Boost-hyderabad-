@@ -1,407 +1,546 @@
-HTML
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOOST HYDERABAD</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:#080d18;color:white;
-}
-header{
-background:linear-gradient(120deg,#161d30,#33230b);
-padding:25px 15px;text-align:center;
-border-bottom:2px solid gold;
-}
-.logo{
-font-size:32px;font-weight:900;
-color:#ffd76a;
-text-shadow:0 0 15px #d99b25;
-}
-header p{color:#ddd;margin-top:8px}
-nav{
-display:flex;gap:8px;overflow-x:auto;
-padding:12px;background:#111a2b;
-}
-nav button{
-background:#26334a;color:white;
-border:1px solid #b58b35;
-padding:12px;border-radius:10px;
-white-space:nowrap;
-}
-.container{padding:15px;max-width:700px;margin:auto}
-.hero{
-background:linear-gradient(135deg,#263a58,#70501b);
-padding:25px;border-radius:18px;
-text-align:center;margin:15px 0;
-}
-.hero h1{color:#ffdc80;font-size:27px}
-.card{
-background:#141f32;padding:18px;
-margin:13px 0;border-radius:15px;
-border:1px solid #394761;
-box-shadow:0 5px 15px #0008;
-}
-.card h2{color:#ffd76a;margin-bottom:12px}
-input,select,textarea{
-width:100%;padding:13px;margin:7px 0;
-border-radius:8px;border:1px solid #59677c;
-background:#0c1423;color:white;
-}
-button.action{
-background:linear-gradient(90deg,#d39a29,#ffe08b);
-color:#111;font-weight:bold;
-border:0;padding:13px;border-radius:9px;
-width:100%;margin-top:8px;
-}
-.item{
-background:#202d43;padding:14px;
-border-radius:10px;margin:8px 0;
-}
-section{scroll-margin-top:15px}
-footer{text-align:center;padding:25px;color:#aaa}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOST VILLAGE — Rider Onboarding & Auto-Navigation Portal</title>
+  <style>
+    :root {
+      --bg-dark: #060b14;
+      --card-bg: #0f172a;
+      --card-border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --gold: #eab308;
+      --gold-bright: #facc15;
+      --blue: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 100px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0b192c 0%, #09261b 55%, #1e1b08 100%);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.25);
+      padding: 18px 16px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .brand-badge { font-weight: 800; font-size: 1rem; color: var(--gold-bright); }
+    .live-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(34, 197, 94, 0.45); color: #86efac;
+    }
+    .hero-stage {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(6, 11, 20, 0.65); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px; padding: 12px; min-height: 106px;
+    }
+    .scene-box {
+      width: 90px; height: 76px; flex-shrink: 0; border-radius: 12px;
+      background: #07101d; border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .road-lines {
+      position: absolute; bottom: 8px; left: 0; width: 200%; height: 3px;
+      background: repeating-linear-gradient(90deg, var(--gold-bright) 0 14px, transparent 14px 26px);
+      animation: roadMove 0.65s linear infinite;
+    }
+    @keyframes roadMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes bikeBounce { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+    .scene-svg { width: 72px; height: 60px; z-index: 2; animation: bikeBounce 0.9s ease-in-out infinite; }
+    .hero-copy h1 { font-size: 1.02rem; font-weight: 800; color: #fff; }
+    .hero-copy p { font-size: 0.82rem; color: #cbd5e1; margin-top: 2px; }
+    .hero-dots { display: flex; justify-content: center; gap: 7px; margin-top: 10px; }
+    .hero-dot { width: 8px; height: 8px; border: none; border-radius: 999px; background: rgba(148, 163, 184, 0.4); cursor: pointer; transition: all 0.25s ease; }
+    .hero-dot.active { width: 22px; background: linear-gradient(90deg, var(--green-bright), var(--gold-bright)); }
+
+    .auto-nav-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 18, 32, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border); padding: 8px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    @media (min-width: 640px) { .auto-nav-bar { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .auto-nav-pills { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .auto-nav-pills::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      flex-shrink: 0; border: 1px solid #334155; background: var(--card-bg); color: var(--text-muted);
+      font-size: 0.72rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .nav-pill.active { background: linear-gradient(90deg, var(--green), var(--gold)); color: #060b14; border-color: transparent; }
+    .auto-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-mini { border: 1px solid #334155; background: #111c30; color: #f8fafc; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+    .btn-mini.on { background: rgba(34, 197, 94, 0.2); border-color: var(--green-bright); color: #86efac; }
+
+    .container { max-width: 780px; margin: 14px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
+    .top-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tab-btn {
+      padding: 11px 10px; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--card-bg); color: var(--text-muted); font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(90deg, var(--green), var(--gold)); color: #060b14; border-color: transparent; }
+
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 15px; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+    .pulse-highlight { border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28); }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border); }
+    .section-title { font-size: 0.96rem; font-weight: 800; color: var(--gold-bright); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #070d19; color: #fff; font-size: 0.9rem; }
+
+    .zone-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .zone-pill { padding: 7px 12px; border-radius: 999px; border: 1px solid #334155; background: #070d19; color: #cbd5e1; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .zone-pill.selected { background: rgba(34, 197, 94, 0.2); border-color: var(--green-bright); color: #86efac; }
+
+    .upload-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .upload-card { border: 1px dashed #475569; border-radius: 12px; padding: 12px; background: #070d19; text-align: center; cursor: pointer; }
+    .upload-card.done { border-style: solid; border-color: var(--green-bright); background: rgba(34, 197, 94, 0.08); }
+    .upload-card img { width: 100%; height: 80px; object-fit: cover; border-radius: 8px; margin-top: 6px; }
+
+    .doc-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 560px) { .doc-list { grid-template-columns: 1fr 1fr; } }
+    .doc-btn { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #070d19; color: #e2e8f0; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+
+    canvas.sig-pad { width: 100%; height: 140px; background: #fff; border-radius: 12px; touch-action: none; display: block; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .btn-primary { width: 100%; padding: 13px 16px; border: none; border-radius: 12px; background: linear-gradient(90deg, var(--green-bright), var(--gold-bright)); color: #060b14; font-weight: 900; font-size: 0.94rem; cursor: pointer; }
+    .btn-secondary { padding: 10px 14px; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #070d19; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-val { font-size: 1rem; font-weight: 900; color: var(--gold-bright); }
+    .stat-lbl { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* BOTTOM ADS WRAPPER (MASALA + SR GHEE BOTH VISIBLE) */
+    .ads-wrap {
+      max-width: 752px;
+      width: calc(100% - 28px);
+      margin: 20px auto 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .ads-wrap { grid-template-columns: 1fr 1fr; } }
+
+    .ad-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--gold-bright);
+      border-radius: 14px;
+      padding: 14px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(250, 204, 21, 0.14);
+    }
+    .ad-badge {
+      position: absolute; top: -9px; left: 12px;
+      background: var(--gold-bright); color: #060b14;
+      font-size: 0.64rem; font-weight: 900; padding: 2px 9px; border-radius: 999px;
+    }
+    .ad-content h3 { font-size: 0.88rem; color: #fff; margin-bottom: 2px; }
+    .ad-content p { font-size: 0.74rem; color: #cbd5e1; }
+    .ad-btn {
+      background: linear-gradient(90deg, var(--green-bright), var(--gold-bright));
+      color: #060b14; text-decoration: none; font-size: 0.74rem; font-weight: 800;
+      padding: 8px 11px; border-radius: 9px; white-space: nowrap; flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #0f172a; border: 1px solid var(--green-bright); color: #fff;
+      padding: 10px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      z-index: 100; transition: transform 0.25s ease; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 520px; background: #0f172a; border: 1px solid #334155; border-radius: 16px; padding: 18px; max-height: 85vh; overflow-y: auto; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
 
-<header>
-<div class="logo">BOOST HYDERABAD</div>
-<p>YOUR TRUST • OUR SERVICE</p>
-</header>
+  <header class="hero-banner">
+    <div class="hero-top">
+      <div class="brand-badge">⚡ BOOST VILLAGE</div>
+      <div class="live-pill" id="sheetStatusPill">Live Ready</div>
+    </div>
+    <div class="hero-stage">
+      <div class="scene-box">
+        <svg class="scene-svg" id="heroSvg" viewBox="0 0 100 80" fill="none">
+          <circle cx="26" cy="60" r="12" stroke="#22c55e" stroke-width="4" />
+          <circle cx="74" cy="60" r="12" stroke="#22c55e" stroke-width="4" />
+          <path d="M26 60 L48 36 L68 38 L74 60" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
+          <circle cx="52" cy="22" r="8" fill="#38bdf8" />
+        </svg>
+        <div class="road-lines"></div>
+      </div>
+      <div class="hero-copy">
+        <h1 id="heroTitle">స్పీడ్ బైక్ రైడర్ — Boost Village</h1>
+        <p id="heroDesc">బలభద్రపురం, అనపర్తి, బిక్కవోలు లో వేగవంతమైన డెలివరీ &amp; రైడ్స్</p>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </header>
 
-<nav>
-<button onclick="go('home')">Home</button>
-<button onclick="go('rider')">Rider</button>
-<button onclick="go('ride')">Ride</button>
-<button onclick="go('food')">Food</button>
-<button onclick="go('medical')">Medical</button>
-<button onclick="go('bazaar')">Bazaar</button>
-<button onclick="go('wall')">Rider Wall</button>
-</nav>
+  <nav class="auto-nav-bar" id="autoNavBar">
+    <div class="auto-nav-pills" id="navPills">
+      <button type="button" class="nav-pill active" data-target="sec-personal">01 Personal</button>
+      <button type="button" class="nav-pill" data-target="sec-address">02 Address</button>
+      <button type="button" class="nav-pill" data-target="sec-bike">03 Bike</button>
+      <button type="button" class="nav-pill" data-target="sec-zone">04 Zones</button>
+      <button type="button" class="nav-pill" data-target="sec-docs">05 Docs</button>
+      <button type="button" class="nav-pill" data-target="sec-photos">06 Photos</button>
+      <button type="button" class="nav-pill" data-target="sec-sign">07 Sign</button>
+    </div>
+    <div class="auto-controls">
+      <button type="button" class="btn-mini on" id="toggleAutoNav">Auto-Nav: ON</button>
+      <button type="button" class="btn-mini" id="prevSecBtn">◀</button>
+      <button type="button" class="btn-mini" id="nextSecBtn">▶</button>
+    </div>
+  </nav>
 
-<div class="container">
+  <main class="container">
+    <div class="top-tabs">
+      <button type="button" class="tab-btn active" id="tabOnboarding">🏍️ Rider Join</button>
+      <button type="button" class="tab-btn" id="tabDashboard">📍 Daily Login &amp; GPS</button>
+    </div>
 
-<section id="home">
-<div class="hero">
-<h1>WELCOME TO BOOST</h1>
-<p>Fast • Safe • Reliable</p>
-</div>
-<div class="card">
-<h2>Our Services</h2>
-<div class="item">🏍️ BOOST RIDE</div>
-<div class="item">🍔 BOOST FOOD</div>
-<div class="item">💊 BOOST MEDICAL</div>
-<div class="item">🛍️ BOOST BAZAAR</div>
-</div>
-</section>
+    <form id="onboardingView" novalidate>
+      <section class="card form-section" id="sec-personal">
+        <div class="section-head"><div class="section-title">01. Personal Details</div></div>
+        <div class="grid-2">
+          <div><label for="riderName">Full Name *</label><input type="text" id="riderName" class="auto-watch" required placeholder="ఉదా: రమేష్ కుమార్" /></div>
+          <div><label for="riderPhone">Phone Number *</label><input type="tel" id="riderPhone" class="auto-watch" required placeholder="9876543210" /></div>
+        </div>
+      </section>
 
-<section id="rider">
-<div class="card">
-<h2>Rider Registration</h2>
-<input id="rname" placeholder="Full Name">
-<input id="rphone" placeholder="Mobile Number">
-<input id="rvehicle" placeholder="Vehicle Number">
-<input id="rlicense" placeholder="Driving Licence Number">
-<input id="rcity" placeholder="City">
-<button class="action" onclick="registerRider()">Register</button>
-<p id="rmsg"></p>
-</div>
-</section>
+      <section class="card form-section" id="sec-address">
+        <div class="section-head">
+          <div class="section-title">02. Address Details</div>
+          <button type="button" class="btn-mini" id="copyAddrBtn">Same</button>
+        </div>
+        <div class="grid-2">
+          <div><label for="currAddr">Current Village *</label><input type="text" id="currAddr" class="auto-watch" required placeholder="బలభద్రపురం" /></div>
+          <div><label for="permAddr">Permanent Address</label><input type="text" id="permAddr" placeholder="అనపర్తి / బిక్కవోలు" /></div>
+        </div>
+      </section>
 
-<section id="ride">
-<div class="card">
-<h2>BOOST RIDE BOOKING</h2>
-<input id="customer" placeholder="Customer Name">
-<input id="pickup" placeholder="Pickup Location">
-<input id="drop" placeholder="Drop Location">
-<input id="ridephone" placeholder="Mobile Number">
-<button class="action" onclick="bookRide()">Book Ride</button>
-<p id="rideresult"></p>
-</div>
-</section>
+      <section class="card form-section" id="sec-bike">
+        <div class="section-head"><div class="section-title">03. Identity &amp; Bike Details</div></div>
+        <div class="grid-2">
+          <div><label for="bikeNo">Vehicle Number (RC) *</label><input type="text" id="bikeNo" class="auto-watch" required placeholder="AP 05 XX 1234" /></div>
+          <div><label for="dlNo">Driving License</label><input type="text" id="dlNo" placeholder="AP052024..." /></div>
+        </div>
+      </section>
 
-<section id="food">
-<div class="card">
-<h2>BOOST FOOD</h2>
-<div class="item">🍕 Pizza <button onclick="add('Pizza',200)">Add ₹200</button></div>
-<div class="item">🍔 Burger <button onclick="add('Burger',100)">Add ₹100</button></div>
-<div class="item">🍗 Biryani <button onclick="add('Biryani',180)">Add ₹180</button></div>
-<div id="cart">Cart Empty</div>
-</div>
-</section>
+      <section class="card form-section" id="sec-zone">
+        <div class="section-head"><div class="section-title">04. Working Zone</div></div>
+        <div class="zone-pills">
+          <button type="button" class="zone-pill" data-zone="Balabhadrapuram">Balabhadrapuram</button>
+          <button type="button" class="zone-pill" data-zone="Anaparthi">Anaparthi</button>
+          <button type="button" class="zone-pill" data-zone="Bikkavolu">Bikkavolu</button>
+          <button type="button" class="zone-pill" data-zone="Rajanagaram">Rajanagaram</button>
+        </div>
+      </section>
 
-<section id="medical">
-<div class="card">
-<h2>BOOST MEDICAL</h2>
-<input id="medname" placeholder="Customer Name">
-<input id="medphone" placeholder="Mobile Number">
-<textarea id="meditems" placeholder="Medicine Requirements / Prescription Details"></textarea>
-<button class="action" onclick="medicalOrder()">Submit Medical Request</button>
-<p id="medresult"></p>
-</div>
-</section>
+      <section class="card form-section" id="sec-docs">
+        <div class="section-head"><div class="section-title">05. Rider Agreements</div></div>
+        <div class="doc-list">
+          <button type="button" class="doc-btn" data-doc="01. Joining Agreement">📄 01. Joining Agreement</button>
+          <button type="button" class="doc-btn" data-doc="02. UPI Payment Security">📄 02. UPI Payment Security</button>
+          <button type="button" class="doc-btn" data-doc="03. KYC & Rules">📄 03. KYC &amp; Rules</button>
+          <button type="button" class="doc-btn" data-doc="04. Customer Safety">📄 04. Customer Safety</button>
+        </div>
+      </section>
 
-<section id="bazaar">
-<div class="card">
-<h2>BOOST BAZAAR</h2>
-<div class="item">🛒 Grocery Items</div>
-<div class="item">🥛 Daily Needs</div>
-<div class="item">🏠 Home Products</div>
-<input id="product" placeholder="Enter Product Name">
-<input id="quantity" type="number" placeholder="Quantity">
-<button class="action" onclick="bazaarOrder()">Order Product</button>
-<p id="bazaarresult"></p>
-</div>
-</section>
+      <section class="card form-section" id="sec-photos">
+        <div class="section-head"><div class="section-title">06. Bike &amp; Selfie Photos</div></div>
+        <div class="upload-grid">
+          <div class="upload-card" data-slot="selfie"><div>🤳 Rider Selfie</div><input type="file" accept="image/*" capture="user" hidden /></div>
+          <div class="upload-card" data-slot="bikeFront"><div>🏍️ Bike Front</div><input type="file" accept="image/*" capture="environment" hidden /></div>
+        </div>
+      </section>
 
-<section id="wall">
-<div class="card">
-<h2>RIDER WALL</h2>
-<input id="commentname" placeholder="Your Name">
-<select id="commenttype">
-<option>Positive Feedback</option>
-<option>Negative Feedback</option>
-</select>
-<textarea id="comment" placeholder="Write your feedback"></textarea>
-<button class="action" onclick="postComment()">Post Comment</button>
-<div id="wallposts"></div>
-</div>
-</section>
+      <section class="card form-section" id="sec-sign">
+        <div class="section-head"><div class="section-title">07. Digital Signature &amp; Submit</div></div>
+        <canvas class="sig-pad" id="sigPad" width="600" height="140"></canvas>
+        <div class="btn-row"><button type="button" class="btn-secondary" id="clearSigBtn">Clear</button></div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+          <input type="checkbox" id="acceptTerms" style="width:auto;" />
+          <span>I agree to Boost Village rules &amp; terms.</span>
+        </label>
+        <div class="btn-row"><button type="submit" class="btn-primary">SUBMIT &amp; AUTO-LOGIN →</button></div>
+      </section>
+    </form>
 
-<div class="card">
-<h2>PAYMENT OPTIONS</h2>
-<select id="payment">
-<option>UPI</option>
-<option>Credit / Debit Card</option>
-<option>Bank Account</option>
-<option>Cash On Delivery</option>
-<option>Direct Rider Payment</option>
-</select>
-<p>Final payment confirmation will be enabled through a secure payment gateway.</p>
-</div>
+    <section id="dashboardView" class="hidden">
+      <div class="card">
+        <div class="section-head">
+          <div class="section-title">Daily Auto-Login &amp; Shift Control</div>
+          <span class="live-pill" id="shiftBadge">OFF DUTY</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-val" id="dashName">Rider</div><div class="stat-lbl">Rider</div></div>
+          <div class="stat-box"><div class="stat-val" id="dashZone">Balabhadrapuram</div><div class="stat-lbl">Zone</div></div>
+          <div class="stat-box"><div class="stat-val" id="dashStreak">0 Days</div><div class="stat-lbl">Streak</div></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="shiftToggleBtn" style="flex:1;">START SHIFT + AUTO MAPS</button>
+          <button type="button" class="btn-secondary" id="logoutBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<div class="card">
-<h2>CUSTOMER CARE</h2>
-<p>For support and complaints:</p>
-<p>Customer Care Number: To be added</p>
-<textarea placeholder="Enter your complaint"></textarea>
-<button class="action" onclick="alert('Support backend setup required')">Submit Complaint</button>
-</div>
+  <!-- BOTTOM ADVERTISEMENTS (BOTH MASALA & SR GHEE) -->
+  <div class="ads-wrap" aria-label="Sponsored Advertisements">
+    <aside class="ad-banner">
+      <div class="ad-badge">Sponsored Ad</div>
+      <div class="ad-content">
+        <h3>🌿 Srilakshmi Traders</h3>
+        <p>పసుపు, కారం, మసాలా కారం, ధనియాల పొడి, జీలకర్ర పొడి, గరం మసాలా</p>
+      </div>
+      <a href="https://wa.me/919515534999?text=Hi%2C%20I%20want%20to%20order%20Srilakshmi%20Traders%20spices." target="_blank" class="ad-btn">
+        ఆర్డర్ →
+      </a>
+    </aside>
 
-</div>
+    <aside class="ad-banner">
+      <div class="ad-badge">Sponsored Ad</div>
+      <div class="ad-content">
+        <h3>🧈 SR Ghee (నెయ్యి)</h3>
+        <p>100% స్వచ్ఛమైన ఆవు &amp; గేదె నెయ్యి (1/2 Liter &amp; 1 Liter బాటిల్స్)</p>
+      </div>
+      <a href="https://wa.me/919515534999?text=Hi%2C%20I%20want%20to%20order%20SR%20Ghee." target="_blank" class="ad-btn">
+        ఆర్డర్ →
+      </a>
+    </aside>
+  </div>
 
-<footer>BOOST HYDERABAD © 2026</footer>
+  <div class="modal-backdrop" id="docModal">
+    <div class="modal-card">
+      <div class="section-head">
+        <div class="section-title" id="docModalTitle">Document</div>
+        <button type="button" class="btn-mini" id="closeDocModal">✕</button>
+      </div>
+      <p id="docModalBody" style="font-size:0.88rem;color:#cbd5e1;margin-bottom:14px;"></p>
+      <button type="button" class="btn-primary" id="confirmDocBtn">Accept &amp; Next →</button>
+    </div>
+  </div>
 
-<script>
-let cart=[];
-function go(id){
-document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-function registerRider(){
-let name=document.getElementById('rname').value;
-let phone=document.getElementById('rphone').value;
-if(!name||!phone){alert('Enter required details');return}
-document.getElementById('rmsg').innerText=
-'Registration details received: '+name;
-}
-function bookRide(){
-let p=document.getElementById('pickup').value;
-let d=document.getElementById('drop').value;
-if(!p||!d){alert('Enter pickup and drop');return}
-document.getElementById('rideresult').innerText=
-'Ride request prepared: '+p+' to '+d;
-}
-function add(name,price){
-cart.push({name,price});
-let total=cart.reduce((s,x)=>s+x.price,0);
-document.getElementById('cart').innerText=
-cart.map(x=>x.name+' ₹'+x.price).join(', ')+
-' | Total ₹'+total;
-}
-function medicalOrder(){
-let name=document.getElementById('medname').value;
-let items=document.getElementById('meditems').value;
-if(!name||!items){alert('Fill medical details');return}
-document.getElementById('medresult').innerText=
-'Medical request prepared for '+name;
-}
-function bazaarOrder(){
-let p=document.getElementById('product').value;
-let q=document.getElementById('quantity').value;
-if(!p||!q||Number(q)<=0){alert('Enter product and quantity');return}
-document.getElementById('bazaarresult').innerText=
-'Product request: '+p+' Quantity: '+q;
-}
-function postComment(){
-let name=document.getElementById('commentname').value;
-let type=document.getElementById('commenttype').value;
-let comment=document.getElementById('comment').value;
-if(!name||!comment){alert('Enter feedback');return}
-let div=document.createElement('div');
-div.className='item';
-div.textContent=name+' | '+type+' | '+comment;
-document.getElementById('wallposts').prepend(div);
-document.getElementById('comment').value='';
-}
-</script>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'boost_village_rider_v5';
+    const WHATSAPP_NUMBER = '919515534999';
+
+    const heroScenes = [
+      { title: 'స్పీడ్ బైక్ రైడర్ — Boost Village', desc: 'బలభద్రపురం, అనపర్తి, బిక్కవోలు లో వేగవంతమైన డెలివరీ' },
+      { title: 'ఫుడ్ & టిఫిన్ పికప్', desc: 'లోకల్ హోటల్స్ నుండి వేడివేడి ఫుడ్ డెలివరీ' },
+      { title: 'కిరాణా & సూపర్ బజార్', desc: 'ఇంట్లో కావాల్సిన సరుకులు ఒకే ట్రిప్‌లో డెలివరీ' },
+      { title: 'మెడికల్ షాప్ డెలివరీ', desc: 'లైసెన్స్‌డ్ మందుల షాపుల నుండి అత్యవసర మెడిసిన్ సపోర్ట్' }
+    ];
+    let heroIdx = 0;
+    const heroDotsEl = document.getElementById('heroDots');
+    heroScenes.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => setHero(i));
+      heroDotsEl.appendChild(d);
+    });
+
+    /** @param {number} i */
+    function setHero(i) {
+      heroIdx = i % heroScenes.length;
+      document.getElementById('heroTitle').textContent = heroScenes[heroIdx].title;
+      document.getElementById('heroDesc').textContent = heroScenes[heroIdx].desc;
+      document.querySelectorAll('.hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === heroIdx));
+    }
+    setInterval(() => setHero(heroIdx + 1), 3200);
+
+    /** @param {string} msg */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    const views = { form: document.getElementById('onboardingView'), dash: document.getElementById('dashboardView') };
+    const navBar = document.getElementById('autoNavBar');
+
+    /** @param {string} mode */
+    function switchTab(mode) {
+      views.form.classList.toggle('hidden', mode !== 'form');
+      views.dash.classList.toggle('hidden', mode !== 'dash');
+      navBar.classList.toggle('hidden', mode !== 'form');
+      document.getElementById('tabOnboarding').classList.toggle('active', mode === 'form');
+      document.getElementById('tabDashboard').classList.toggle('active', mode === 'dash');
+    }
+
+    document.getElementById('tabOnboarding').addEventListener('click', () => switchTab('form'));
+    document.getElementById('tabDashboard').addEventListener('click', () => switchTab('dash'));
+
+    let autoNavEnabled = true;
+    const sections = Array.from(document.querySelectorAll('.form-section'));
+    const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+    let currentStep = 0;
+
+    /** @param {number} index */
+    function autoClickStep(index) {
+      if (index < 0 || index >= sections.length) return;
+      currentStep = index;
+      navPills.forEach((p, idx) => p.classList.toggle('active', idx === index));
+      if (navPills[index]) navPills[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      sections[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      sections[index].classList.add('pulse-highlight');
+      setTimeout(() => sections[index].classList.remove('pulse-highlight'), 1200);
+    }
+
+    navPills.forEach((p, idx) => p.addEventListener('click', () => autoClickStep(idx)));
+    document.getElementById('toggleAutoNav').addEventListener('click', (e) => {
+      autoNavEnabled = !autoNavEnabled;
+      e.currentTarget.textContent = `Auto-Nav: ${autoNavEnabled ? 'ON' : 'OFF'}`;
+      e.currentTarget.classList.toggle('on', autoNavEnabled);
+    });
+    document.getElementById('prevSecBtn').addEventListener('click', () => autoClickStep(Math.max(0, currentStep - 1)));
+    document.getElementById('nextSecBtn').addEventListener('click', () => autoClickStep(Math.min(sections.length - 1, currentStep + 1)));
+
+    sections.forEach((sec, idx) => {
+      const reqs = sec.querySelectorAll('.auto-watch');
+      reqs.forEach((inp) => inp.addEventListener('change', () => {
+        if (autoNavEnabled && Array.from(reqs).every((el) => el.value.trim().length > 1)) {
+          setTimeout(() => autoClickStep(idx + 1), 300);
+        }
+      }));
+    });
+
+    document.getElementById('copyAddrBtn').addEventListener('click', () => {
+      document.getElementById('permAddr').value = document.getElementById('currAddr').value;
+      if (autoNavEnabled) autoClickStep(2);
+    });
+
+    let selectedZone = 'Balabhadrapuram';
+    document.querySelectorAll('.zone-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.zone-pill').forEach((p) => p.classList.remove('selected'));
+        pill.classList.add('selected');
+        selectedZone = pill.dataset.zone;
+        if (autoNavEnabled) setTimeout(() => autoClickStep(4), 300);
+      });
+    });
+
+    let docIdx = 0;
+    const docBtns = Array.from(document.querySelectorAll('.doc-btn'));
+    docBtns.forEach((btn, i) => btn.addEventListener('click', () => {
+      docIdx = i;
+      document.getElementById('docModalTitle').textContent = btn.dataset.doc;
+      document.getElementById('docModalBody').textContent = 'Boost Village నిబంధనల ప్రకారం ట్రాఫిక్ రూల్స్ పాటించాలి మరియు వ్యక్తిగత UPI కి డబ్బులు పంపకూడదు.';
+      document.getElementById('docModal').classList.add('open');
+    }));
+    document.getElementById('closeDocModal').addEventListener('click', () => document.getElementById('docModal').classList.remove('open'));
+    document.getElementById('confirmDocBtn').addEventListener('click', () => {
+      document.getElementById('docModal').classList.remove('open');
+      if (docIdx + 1 < docBtns.length) docBtns[docIdx + 1].click();
+      else if (autoNavEnabled) autoClickStep(5);
+    });
+
+    document.querySelectorAll('.upload-card').forEach((card) => {
+      const input = card.querySelector('input');
+      card.addEventListener('click', () => input.click());
+      input.addEventListener('change', () => {
+        const f = input.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          card.classList.add('done');
+          let img = card.querySelector('img');
+          if (!img) { img = document.createElement('img'); card.appendChild(img); }
+          img.src = r.result;
+        };
+        r.readAsDataURL(f);
+      });
+    });
+
+    const canvas = document.getElementById('sigPad');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    /** @param {PointerEvent | TouchEvent} e */
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const pt = 'touches' in e ? e.touches[0] : e;
+      return { x: (pt.clientX - r.left) * (canvas.width / r.width), y: (pt.clientY - r.top) * (canvas.height / r.height) };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#0f172a'; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+    document.getElementById('clearSigBtn').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+
+    document.getElementById('onboardingView').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!document.getElementById('acceptTerms').checked) { showToast('Terms అంగీకరించండి'); return; }
+      const rec = {
+        name: document.getElementById('riderName').value.trim() || 'Rider',
+        zone: selectedZone,
+        streak: 1,
+        lastLoginDate: new Date().toISOString().slice(0, 10)
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rec));
+      document.getElementById('dashName').textContent = rec.name;
+      document.getElementById('dashZone').textContent = rec.zone;
+      document.getElementById('dashStreak').textContent = `${rec.streak} Days`;
+      switchTab('dash');
+      showToast('ఆటో-లాగిన్ పూర్తయింది!');
+    });
+
+    let onDuty = false;
+    document.getElementById('shiftToggleBtn').addEventListener('click', () => {
+      onDuty = !onDuty;
+      document.getElementById('shiftBadge').textContent = onDuty ? 'ON DUTY' : 'OFF DUTY';
+      if (onDuty) {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const dest = encodeURIComponent(`${saved.zone || selectedZone}, Andhra Pradesh`);
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=two-wheeler`, '_blank');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem(STORAGE_KEY); switchTab('form'); showToast('Reset Done'); });
+
+    const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (existing) {
+      const today = new Date().toISOString().slice(0, 10);
+      if (existing.lastLoginDate !== today) {
+        existing.streak = (existing.streak || 1) + 1;
+        existing.lastLoginDate = today;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      }
+      document.getElementById('dashName').textContent = existing.name;
+      document.getElementById('dashZone').textContent = existing.zone;
+      document.getElementById('dashStreak').textContent = `${existing.streak} Days`;
+      switchTab('dash');
+      showToast(`ఆటో-లాగిన్: ${existing.name}`);
+    }
+  </script>
 </body>
-<!-- BOOST HYDERABAD RIDER DASHBOARD -->
-
-<style>
-.rider-panel{
-background:#111e32;
-border:1px solid #d5a43c;
-padding:18px;
-border-radius:16px;
-margin:15px 0;
-}
-.rider-panel h2{color:#ffd66e;margin-bottom:15px}
-.rider-stat{
-background:#243650;
-padding:15px;
-border-radius:12px;
-margin:8px 0;
-}
-.rider-stat strong{
-color:#ffd66e;font-size:23px;
-}
-.rider-btn{
-padding:12px;
-background:#e8b94e;
-border:0;border-radius:8px;
-font-weight:bold;margin-top:8px;
-width:100%;
-}
-</style>
-
-<section id="rider-dashboard" class="container">
-
-<div class="rider-panel">
-<h2>🏍️ RIDER LOGIN</h2>
-<input id="loginMobile" placeholder="Registered Mobile Number">
-<button class="rider-btn" onclick="riderLogin()">LOGIN</button>
-<p id="loginMessage"></p>
-</div>
-
-<div id="dashboardContent" style="display:none">
-
-<div class="rider-panel">
-<h2>RIDER DASHBOARD</h2>
-<p>Welcome, <span id="dashName"></span></p>
-
-<div class="rider-stat">
-Today's Earnings
-<br><strong id="todayEarnings">₹0</strong>
-</div>
-
-<div class="rider-stat">
-Total Rides
-<br><strong id="totalRides">0</strong>
-</div>
-
-<div class="rider-stat">
-Weekly Earnings
-<br><strong id="weeklyEarnings">₹0</strong>
-</div>
-</div>
-
-<div class="rider-panel">
-<h2>ONLINE / OFFLINE</h2>
-<p id="riderStatus">Offline</p>
-<button class="rider-btn" onclick="toggleRiderStatus()">
-CHANGE STATUS
-</button>
-</div>
-
-<div class="rider-panel">
-<h2>NEW RIDE REQUEST</h2>
-<div id="newRide">
-No new ride requests
-</div>
-<button class="rider-btn" onclick="acceptRide()">ACCEPT RIDE</button>
-<button class="rider-btn" onclick="rejectRide()">REJECT RIDE</button>
-</div>
-
-<div class="rider-panel">
-<h2>RIDER DOCUMENTS</h2>
-<label>Driving Licence</label>
-<input type="file" accept="image/*,.pdf">
-<label>Vehicle RC</label>
-<input type="file" accept="image/*,.pdf">
-<label>Profile Photo</label>
-<input type="file" accept="image/*">
-<button class="rider-btn" onclick="alert('Document upload requires secure backend')">
-SUBMIT DOCUMENTS
-</button>
-</div>
-
-<div class="rider-panel">
-<h2>PAYMENT HISTORY</h2>
-<p>Ride Payments: <span id="paymentHistory">No payments yet</span></p>
-</div>
-
-<div class="rider-panel">
-<h2>RIDER SUPPORT</h2>
-<textarea placeholder="Enter your problem"></textarea>
-<button class="rider-btn" onclick="alert('Support backend required')">
-SEND SUPPORT REQUEST
-</button>
-</div>
-
-<button class="rider-btn" onclick="riderLogout()">LOGOUT</button>
-
-</div>
-</section>
-
-<script>
-let riderOnline=false;
-let rideCount=0;
-
-function riderLogin(){
-let mobile=document.getElementById('loginMobile').value;
-let saved=JSON.parse(localStorage.getItem('boostRider')||'null');
-
-if(!/^[6-9][0-9]{9}$/.test(mobile)){
-alert('Enter valid mobile number');
-return;
-}
-
-if(!saved || saved.phone!==mobile){
-alert('Please register your rider details first');
-return;
-}
-
-document.getElementById('dashboardContent').style.display='block';
-document.getElementById('dashName').innerText=saved.name;
-document.getElementById('loginMessage').innerText='Login successful';
-}
-
-function toggleRiderStatus(){
-riderOnline=!riderOnline;
-document.getElementById('riderStatus').innerText=
-riderOnline?'ONLINE':'OFFLINE';
-}
-
-function acceptRide(){
-if(!riderOnline){
-alert('Please go ONLINE first');
-return;
-}
-alert('No real ride request available. Backend connection required.');
-}
-
-function rejectRide(){
-document.getElementById('newRide').innerText='Ride request rejected';
-}
-
-function riderLogout(){
-document.getElementById('dashboardContent').style.display='none';
-document.getElementById('loginMessage').innerText='Logged out';
-}
-</script>
-
 </html>
