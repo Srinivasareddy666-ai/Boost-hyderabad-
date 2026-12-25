@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOOST HYDERABAD</title>
+<style>
+:root{--green:#087f45;--dark:#075b35;--lime:#c8f169;--bg:#f3f7f3;--ink:#17251d;--muted:#68776e;--gold:#e6b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Telugu",sans-serif}
+header{background:linear-gradient(130deg,#064d30,#0b9853);color:white;padding:24px 18px 20px;border-radius:0 0 24px 24px}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px}.tag{opacity:.9;margin-top:5px}.founder{font-size:13px;margin-top:12px;color:#e8f8e9}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:12px;background:white;position:sticky;top:0;z-index:3;box-shadow:0 3px 12px #0001}
+nav button{border:0;border-radius:12px;padding:11px 3px;background:#edf5ef;color:#24543a;font-weight:700;font-size:12px}
+nav button.active{background:var(--green);color:white}
+main{max-width:760px;margin:auto;padding:14px}.hero{background:#fff;border-radius:18px;padding:16px;margin:8px 0 14px;border:1px solid #e3ece5}
+h2{font-size:20px;margin:4px 0 12px}.sub{font-size:13px;color:var(--muted);line-height:1.5}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{background:white;border:1px solid #e4ece5;border-radius:15px;padding:13px;cursor:pointer;min-width:0}
+.item:active{transform:scale(.99)}.emoji{font-size:26px}.item b{display:block;margin:6px 0}.price{font-weight:800;color:var(--dark)}.old{text-decoration:line-through;color:#8b968e;font-size:12px;margin-left:5px}.offer{display:inline-block;background:#fff1cf;color:#895900;padding:4px 7px;border-radius:8px;font-size:11px;font-weight:800;margin-top:6px}
+button,.btn{cursor:pointer}.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:700}.secondary{background:#eaf4ed;color:var(--dark);border:1px solid #cfe3d4;border-radius:11px;padding:11px 13px;font-weight:700}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d6e1d8;border-radius:10px;margin:5px 0 11px;font:inherit;background:#fff}
+label{font-size:13px;font-weight:700}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.cardlist{display:grid;gap:9px}.line{display:flex;justify-content:space-between;gap:10px;align-items:center;background:white;padding:12px;border:1px solid #e4ece5;border-radius:12px}
+.hidden{display:none!important}.detail{background:#f0f8f2;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.6}
+.stars{color:#d89a00;letter-spacing:2px;font-size:20px}.pill{font-size:11px;background:#e8f5eb;color:#17663b;padding:5px 8px;border-radius:20px}
+footer{text-align:center;color:#7a887f;font-size:12px;padding:25px 10px}
+@media(max-width:420px){nav button{font-size:11px}.grid{gap:8px}.item{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">BOOST HYDERABAD</div>
+ <div class="tag">ONE COMPANY • FOUR SERVICES • ONE PLATFORM</div>
+ <div class="founder">FOUNDER: SATYA SRINIVASA DURGAREDDY</div>
+</header>
+<nav>
+ <button class="active" data-tab="ride">🏍️ RIDE</button>
+ <button data-tab="food">🍔 FOOD</button>
+ <button data-tab="medical">💊 MEDICAL</button>
+ <button data-tab="bazaar">🛒 BAZAAR</button>
+</nav>
+<main>
+<section id="ride" class="panel active">
+ <div class="hero"><h2>Ride Booking & Navigation</h2><div class="sub">Pickup, drop వివరాలు నమోదు చేసి రైడ్ అభ్యర్థన పంపండి. మార్గం Google Mapsలో తెరుచుకుంటుంది.</div></div>
+ <div class="hero">
+  <label>Pickup Location</label><input id="pickup" placeholder="ఉదా: Ameerpet, Hyderabad">
+  <label>Drop Location</label><input id="drop" placeholder="ఉదా: Hitech City, Hyderabad">
+  <div class="row"><button class="primary" onclick="bookRide()">రైడ్ బుక్ చేయండి</button><button class="secondary" onclick="openRoute()">🧭 Navigation</button></div>
+  <div id="rideMsg" class="detail hidden"></div>
+ </div>
+ <div class="hero"><h2>రైడర్ వివరాలు</h2><div class="sub">రైడర్ ప్రొఫైల్, వాహనం, రేటింగ్ వివరాలు బుకింగ్ తర్వాత చూపించవచ్చు.</div>
+ <div class="grid">
+  <div class="item"><div class="emoji">🪪</div><b>Rider Profile</b><span class="sub">పేరు, ఫోటో, వాహన నంబర్</span></div>
+  <div class="item"><div class="emoji">⭐</div><b>Rider Rating</b><span class="sub">కస్టమర్ రేటింగ్ & అభిప్రాయం</span></div>
+ </div></div>
+ <div class="hero"><h2>బుకింగ్ తర్వాత రైడర్‌కు రేటింగ్</h2><label>Booking ID</label><input id="ratingBooking" placeholder="ఉదా: BH-1001"><label>రైడర్ రేటింగ్</label>
+ <select id="stars"><option value="5">★★★★★ - చాలా బాగుంది</option><option value="4">★★★★ - బాగుంది</option><option value="3">★★★ - పర్వాలేదు</option><option value="2">★★ - మెరుగుపరచాలి</option><option value="1">★ - సంతృప్తి లేదు</option></select>
+ <label>మీ కామెంట్</label><textarea id="ratingComment" placeholder="మీ అనుభవాన్ని రాయండి"></textarea><button class="primary" onclick="submitRating()">Rating Submit</button><div id="ratingMsg" class="detail hidden"></div></div>
+</section>
+
+<section id="food" class="panel">
+ <div class="hero"><h2>Food – Restaurants & Menu</h2><div class="sub">రెస్టారెంట్ ఎంచుకోండి. దాని మెనూ, ఐటమ్స్, ధరలు తెరుచుకుంటాయి.</div></div>
+ <div id="restaurants" class="grid"></div><div id="foodDetail" class="hero hidden"></div>
+ <div class="hero"><b>🟡 1 + 1 SPECIAL OFFERS</b><p class="sub">అర్హత ఉన్న ఐటమ్స్‌పై ఒకటి కొంటే మరొకటి ఉచితం. ఆఫర్ నిబంధనలు రెస్టారెంట్ నిర్ధారించిన తర్వాతే అమలు చేయాలి.</p></div>
+</section>
+
+<section id="medical" class="panel">
+ <div class="hero"><h2>Medical – Pharmacy Catalogue</h2><div class="sub">ఫార్మసీ ఎంచుకుని అందుబాటులో ఉన్న ఉత్పత్తులు చూడండి. మందుల విక్రయం లైసెన్స్ ఉన్న ఫార్మసీ ద్వారా మాత్రమే జరగాలి.</div></div>
+ <div class="grid" id="medicalItems"></div>
+ <div id="medicalDetail" class="hero hidden"></div>
+ <div class="detail">ముఖ్య గమనిక: ఇది డెమో కేటలాగ్ మాత్రమే. మందుల ధరలు, స్టాక్, ప్రిస్క్రిప్షన్ అవసరం ఫార్మసీ ద్వారా ధృవీకరించాలి. ప్రిస్క్రిప్షన్ మందులకు చెల్లుబాటు అయ్యే డాక్టర్ ప్రిస్క్రిప్షన్ తప్పనిసరి.</div>
+</section>
+
+<section id="bazaar" class="panel">
+ <div class="hero"><h2>Super Bazaar – All Daily Needs</h2><div class="sub">వంటగది నుంచి బాత్రూమ్ వరకు కేటగిరీ వారీగా వస్తువులు, ధరలు, ఆఫర్లు.</div>
+ <label>Category</label><select id="bazCategory" onchange="renderBazaar()"><option>అన్నీ</option><option>వంటగది</option><option>కిరాణా</option><option>శుభ్రత</option><option>బాత్రూమ్</option><option>ఇతరాలు</option></select></div>
+ <div id="bazaarItems" class="grid"></div><div id="bazDetail" class="hero hidden"></div>
+</section>
+
+<section id="ideas" class="panel">
+ <div class="hero"><h2>BOOST Ideas & Comments</h2><div class="sub">కస్టమర్లు, రైడర్లు, ఉద్యోగులు కొత్త ఆలోచనలు, అభిప్రాయాలు పంపవచ్చు.</div>
+ <label>మీ పేరు / Role</label><input id="ideaName" placeholder="పేరు లేదా Customer / Rider / Staff">
+ <label>మీ ఆలోచన / కామెంట్</label><textarea id="ideaText" placeholder="BOOST మరింత మెరుగుపడేందుకు మీ ఆలోచన రాయండి"></textarea><button class="primary" onclick="postIdea()">Submit Idea</button><div id="ideaMsg" class="detail hidden"></div></div>
+ <div class="hero"><h2>Community Ideas</h2><div id="ideaList" class="cardlist"><div class="sub">ఇంకా ఆలోచనలు లేవు. మీ మొదటి ఆలోచనను పంపండి.</div></div></div>
+</section>
+</main>
+<footer>BOOST HYDERABAD • Demo Prototype • Growing Together – Serving Everyone</footer>
+<script>
+const restaurants=[
+ {name:"Hyderabad Biryani House",area:"Ameerpet",menu:[["Chicken Biryani",220],["Veg Biryani",160],["Paneer 65",180],["Chicken 65",190]]},
+ {name:"Spice Garden",area:"SR Nagar",menu:[["Meals",140],["Paneer Butter Masala",210],["Roti",25],["Fried Rice",150]]},
+ {name:"Tiffin Corner",area:"Kukatpally",menu:[["Idli (3 pcs)",40],["Masala Dosa",70],["Poori",65],["Vada",45]]},
+ {name:"Pizza & Burger Hub",area:"Madhapur",menu:[["Veg Burger",99],["Cheese Pizza",199],["French Fries",89],["Sandwich",110]]}
+];
+const medical=[
+ ["Paracetamol 500 mg","OTC / Pharmacy confirmation","₹—","Prescription status: pharmacist to confirm"],
+ ["ORS Sachets","Hydration support","₹—","Use as directed on pack"],
+ ["Cetirizine","Allergy medicine","₹—","Ask pharmacist; prescription status varies"],
+ ["Cough Syrup","Multiple brands","₹—","Product and prescription status to be confirmed"],
+ ["Bandages","First-aid","₹—","Non-medicine product"],
+ ["Digital Thermometer","Health device","₹—","Check stock and warranty"]
+];
+const bazaar=[
+ ["Rice 1 kg","కిరాణా",58,5],["Toor Dal 1 kg","కిరాణా",145,8],["Cooking Oil 1 L","వంటగది",155,10],
+ ["Turmeric Powder 200 g","వంటగది",48,5],["Chilli Powder 200 g","వంటగది",65,10],["Salt 1 kg","కిరాణా",25,0],
+ ["Dishwash Liquid","శుభ్రత",99,15],["Floor Cleaner 1 L","శుభ్రత",120,10],["Toilet Cleaner","బాత్రూమ్",95,12],
+ ["Bath Soap","బాత్రూమ్",38,5],["Shampoo 180 ml","బాత్రూమ్",145,15],["Toothpaste","బాత్రూమ్",85,10],
+ ["Bucket","ఇతరాలు",160,8],["Kitchen Storage Box","వంటగది",120,12]
+];
+function money(n){return "₹"+n}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function openRoute(){let p=document.getElementById('pickup').value.trim(),d=document.getElementById('drop').value.trim();if(!p||!d){alert("Pickup మరియు Drop రెండూ నమోదు చేయండి.");return}window.open("https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(p)+"&destination="+encodeURIComponent(d)+"&travelmode=driving","_blank")}
+function bookRide(){let p=pickup.value.trim(),d=drop.value.trim();if(!p||!d){alert("Pickup మరియు Drop నమోదు చేయండి.");return}rideMsg.classList.remove('hidden');rideMsg.innerHTML="<b>Demo Ride Request Created</b><br>Pickup: "+esc(p)+"<br>Drop: "+esc(d)+"<br>Booking ID: BH-"+Math.floor(1000+Math.random()*9000)+"<br><button class='secondary' onclick='openRoute()'>Open Navigation</button><p>ఇది డెమో మాత్రమే. నిజమైన రైడర్ కేటాయింపుకు సర్వర్ మరియు రైడర్ యాప్ అవసరం.</p>"}
+function submitRating(){let id=ratingBooking.value.trim();if(!id){alert("Booking ID నమోదు చేయండి.");return}ratingMsg.classList.remove('hidden');ratingMsg.textContent="ధన్యవాదాలు! "+id+" కోసం "+stars.value+"/5 రేటింగ్ డెమోలో నమోదు అయింది. నిజమైన రికార్డుకు backend అవసరం."}
+function renderRestaurants(){restaurants.forEach((r,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div class="emoji">🍽️</div><b>${r.name}</b><span class="sub">📍 ${r.area}</span><br><span class="pill">Menu • ${r.menu.length} items</span>`;d.onclick=()=>{foodDetail.classList.remove('hidden');foodDetail.innerHTML=`<h2>${r.name}</h2><p class="sub">📍 ${r.area} • Menu</p><div class="cardlist">${r.menu.map(m=>`<div class="line"><span>${m[0]}</span><b>${money(m[1])}</b></div>`).join('')}</div><p class="offer">Selected items: 1 + 1 offer subject to restaurant confirmation</p><button class="primary" onclick="alert('Demo: Restaurant order. Live ordering needs restaurant integration.')">Order Now</button>`;foodDetail.scrollIntoView({behavior:'smooth'})};restaurantsDiv.appendChild(d)})}
+const restaurantsDiv=document.getElementById('restaurants');renderRestaurants();
+medical.forEach((m,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div class="emoji">💊</div><b>${m[0]}</b><span class="sub">${m[1]}</span><br><span class="price">${m[2]}</span>`;d.onclick=()=>{medicalDetail.classList.remove('hidden');medicalDetail.innerHTML=`<h2>${m[0]}</h2><p>${m[1]}</p><p><b>Price:</b> ${m[2]}</p><p class="sub">${m[3]}</p><button class="primary" onclick="alert('Demo only: connect a licensed pharmacy to verify stock, price and prescription.')">Check with Pharmacy</button>`};medicalItems.appendChild(d)});
+function renderBazaar(){bazaarItems.innerHTML='';let cat=bazCategory.value;bazaar.filter(x=>cat==="అన్నీ"||x[1]===cat).forEach(x=>{let d=document.createElement('div');d.className='item';let offer=x[3]?`<span class="offer">${x[3]}% OFF</span>`:'<span class="pill">No offer</span>';let sale=Math.round(x[2]*(100-x[3])/100);d.innerHTML=`<div class="emoji">🛍️</div><b>${x[0]}</b><span class="sub">${x[1]}</span><p><span class="price">${money(sale)}</span> <span class="old">${money(x[2])}</span></p>${offer}`;d.onclick=()=>{bazDetail.classList.remove('hidden');bazDetail.innerHTML=`<h2>${x[0]}</h2><p>Category: ${x[1]}</p><p>MRP / Demo price: ${money(x[2])}</p><p>Offer: ${x[3]}% OFF</p><h3>Offer price: ${money(sale)}</h3><button class="primary" onclick="alert('Demo item selected. Live stock and checkout need backend integration.')">Add to Cart</button>`};bazaarItems.appendChild(d)})}
+renderBazaar();
+function postIdea(){let n=ideaName.value.trim()||"BOOST Community",t=ideaText.value.trim();if(!t){alert("మీ ఆలోచన రాయండి.");return}let d=document.createElement('div');d.className='line';d.innerHTML=`<div><b>${esc(n)}</b><div class="sub">${esc(t)}</div></div><span class="pill">New idea</span>`;ideaList.prepend(d);ideaMsg.classList.remove('hidden');ideaMsg.textContent="ధన్యవాదాలు! మీ ఆలోచన ఈ డెమోలో కనిపిస్తోంది.";ideaText.value=''}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>
