@@ -1,569 +1,466 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boost Hyderabad - 4-in-1 Super App</title>
-  <style>
-    :root {
-      --primary: #ff5722;
-      --primary-dark: #e64a19;
-      --secondary: #1e293b;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #10b981;
-      --med: #0284c7;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 110px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOST HYDERABAD - All-in-One App</title>
+<style>
+  :root {
+    --primary: #ff5722;
+    --dark: #111827;
+    --light: #f3f4f6;
+    --card: #ffffff;
+    --accent: #10b981;
+    --blue: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: var(--light); color: #1f2937; padding-bottom: 60px; }
 
-    /* Header */
-    header {
-      background: linear-gradient(135deg, #ff5722, #ff9800);
-      color: #fff;
-      padding: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    .header-top { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; }
-    .cart-btn {
-      background: #fff;
-      color: var(--primary-dark);
-      border: none;
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .search-box {
-      width: 100%;
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 25px;
-      border: none;
-      font-size: 0.95rem;
-      outline: none;
-    }
+  header {
+    background: linear-gradient(135deg, #111827, #ff5722);
+    color: white; padding: 15px; text-align: center;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  header h1 { font-size: 20px; letter-spacing: 1px; }
+  header p { font-size: 11px; opacity: 0.9; }
 
-    /* Navigation Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 12px;
-      background: #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 96px;
-      z-index: 90;
-    }
-    .tab-btn {
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      color: var(--text);
-      padding: 10px 4px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
+  .container { max-width: 600px; margin: 0 auto; padding: 12px; }
+  .card {
+    background: var(--card); border-radius: 12px; padding: 15px;
+    margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .hidden { display: none !important; }
 
-    /* Sections */
-    .container { padding: 12px; max-width: 900px; margin: 0 auto; }
-    .section { display: none; }
-    .section.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  input, select, button {
+    width: 100%; padding: 10px; margin-top: 8px;
+    border-radius: 8px; border: 1px solid #d1d5db; font-size: 14px;
+  }
+  button {
+    background: var(--primary); color: white; border: none;
+    font-weight: bold; cursor: pointer; transition: 0.2s;
+  }
+  button:active { transform: scale(0.98); }
+  .btn-blue { background: var(--blue); }
+  .btn-green { background: var(--accent); }
+  .btn-dark { background: var(--dark); }
+  .btn-sm { width: auto; padding: 6px 12px; font-size: 12px; margin-top: 0; }
 
-    .sec-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--secondary);
-      border-left: 4px solid var(--primary);
-      padding-left: 8px;
-    }
-    .note-box {
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      border: 1px solid #bae6fd;
-    }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tab-btn {
+    background: white; color: var(--dark); border: 1px solid #e5e7eb;
+    padding: 10px 4px; font-size: 12px; border-radius: 10px; text-align: center;
+  }
+  .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-    /* Category Pills */
-    .cat-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-    .pill {
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 20px;
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
+  .chip {
+    width: auto; margin-top: 0; padding: 5px 10px; font-size: 11px;
+    border-radius: 999px; background: #e5e7eb; color: #111827;
+  }
+  .chip.active { background: var(--dark); color: #fbbf24; }
 
-    /* Grid Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 10px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid #e2e8f0;
-    }
-    .card-emoji { font-size: 1.8rem; margin-bottom: 6px; }
-    .card-cat { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .card-title { font-size: 0.95rem; font-weight: 700; margin: 4px 0; }
-    .card-desc { font-size: 0.78rem; color: #475569; margin-bottom: 8px; line-height: 1.3; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
-    .price { font-weight: 800; color: var(--accent); font-size: 0.95rem; }
-    .add-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
+  .item-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid #f3f4f6;
+  }
+  .item-info h4 { font-size: 14px; color: #111827; }
+  .item-info p { font-size: 11px; color: #6b7280; }
+  .badge {
+    display: inline-block; font-size: 10px; padding: 2px 6px;
+    border-radius: 6px; background: #fef3c7; color: #92400e; margin-left: 4px;
+  }
+  .price { font-weight: bold; color: var(--accent); font-size: 13px; margin-top: 2px; }
 
-    /* Ride Form */
-    .ride-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .ride-card label { display: block; font-size: 0.85rem; font-weight: 700; margin: 10px 0 4px; }
-    .ride-card input, .ride-card select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.95rem;
-    }
-    .ride-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .ride-opt {
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-    .ride-opt.selected { border-color: var(--primary); background: #fff7ed; }
-    .book-btn {
-      width: 100%;
-      margin-top: 14px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-box { background: #eff6ff; padding: 10px; border-radius: 8px; text-align: center; margin-top: 8px; }
+  .booking-item { background: #f9fafb; padding: 10px; border-radius: 8px; margin-top: 8px; border-left: 4px solid var(--primary); }
 
-    /* Scrolling Ads Footer */
-    .ad-banner {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: #0f172a;
-      color: #fde047;
-      padding: 10px 0;
-      font-size: 0.88rem;
-      font-weight: 700;
-      z-index: 150;
-      overflow: hidden;
-      white-space: nowrap;
-      border-top: 3px solid var(--primary);
-    }
-    .ad-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marquee 28s linear infinite;
-    }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
-    /* Cart Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 200;
-      justify-content: center;
-      align-items: flex-end;
-    }
-    .modal.open { display: flex; }
-    .modal-content {
-      background: #fff;
-      width: 100%;
-      max-width: 600px;
-      max-height: 85vh;
-      border-radius: 18px 18px 0 0;
-      padding: 16px;
-      overflow-y: auto;
-    }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 0.9rem;
-    }
-    .qty-ctrl button {
-      background: #e2e8f0;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .wa-btn {
-      width: 100%;
-      background: #25D366;
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 800;
-      margin-top: 12px;
-      cursor: pointer;
-    }
-  </style>
+  .ticker-wrap {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: #111827; color: #fbbf24; padding: 8px 0;
+    overflow: hidden; white-space: nowrap; z-index: 999; font-size: 13px; font-weight: bold;
+  }
+  .ticker-text { display: inline-block; padding-left: 100%; animation: ticker 20s linear infinite; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+</style>
 </head>
 <body>
 
 <header>
-  <div class="header-top">
-    <div class="logo">🚀 Boost Hyderabad</div>
-    <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
-  </div>
-  <input type="text" id="searchInput" class="search-box" placeholder="వస్తువులు, మందులు, ఫుడ్ కోసం వెతకండి..." oninput="renderAll()" />
+  <h1>🚀 BOOST HYDERABAD</h1>
+  <p>CEO: Satya Srinivasa Durgareddy • Food • Bazaar • Medical • Ride</p>
 </header>
 
-<div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('bazaar', this)"><span>🛒</span>సూపర్ బజార్</button>
-  <button class="tab-btn" onclick="switchTab('medical', this)"><span>💊</span>మెడికల్</button>
-  <button class="tab-btn" onclick="switchTab('food', this)"><span>🍲</span>రెస్టారెంట్</button>
-  <button class="tab-btn" onclick="switchTab('ride', this)"><span>🛵</span>రైడ్</button>
-</div>
-
 <div class="container">
-  <!-- 1. Super Bazaar -->
-  <div id="bazaar" class="section active">
-    <div class="sec-title">🛒 సూపర్ బజార్ (Super Bazaar)</div>
-    <div class="cat-pills" id="bazaarPills"></div>
-    <div class="grid" id="bazaarGrid"></div>
-  </div>
 
-  <!-- 2. Medical Shop -->
-  <div id="medical" class="section">
-    <div class="sec-title">💊 మెడికల్ షాప్ (మందులు & ఉపయోగాలు)</div>
-    <div class="note-box">
-      <strong>గమనిక:</strong> Boost Hyderabad లైసెన్స్‌డ్ మెడికల్ షాపుల నుండి డెలివరీ మాత్రమే చేస్తుంది. మందులను డాక్టర్ సలహా/ప్రిస్క్రిప్షన్‌తో మాత్రమే వాడాలి.
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="card">
+    <h3 style="text-align:center; margin-bottom:10px;">లాగిన్ అవ్వండి (Login)</h3>
+    <input type="text" id="loginName" placeholder="మీ పేరు (Name)">
+    <input type="tel" id="loginPhone" placeholder="ఫోన్ నంబర్ (Mobile Number)">
+    <div class="role-grid" style="margin-top:10px;">
+      <button onclick="loginAs('customer')">👤 Customer Login</button>
+      <button class="btn-blue" onclick="loginAs('rider')">🏍️ Rider Login</button>
     </div>
-    <div class="cat-pills" id="medicalPills"></div>
-    <div class="grid" id="medicalGrid"></div>
   </div>
 
-  <!-- 3. Restaurant (Pure Veg) -->
-  <div id="food" class="section">
-    <div class="sec-title">🍲 రెస్టారెంట్ మెనూ (Pure Veg)</div>
-    <div class="cat-pills" id="foodPills"></div>
-    <div class="grid" id="foodGrid"></div>
-  </div>
-
-  <!-- 4. Ride Service -->
-  <div id="ride" class="section">
-    <div class="sec-title">🛵 Boost Ride బుకింగ్</div>
-    <div class="ride-card">
-      <label>పికప్ లొకేషన్ (Pickup):</label>
-      <input type="text" id="pickup" placeholder="ఉదా: అమీర్‌పేట్, హైదరాబాద్" />
-      <label>డ్రాప్ లొకేషన్ (Drop):</label>
-      <input type="text" id="drop" placeholder="ఉదా: హైటెక్ సిటీ, హైదరాబాద్" />
-      <label>వాహనం ఎంచుకోండి:</label>
-      <div class="ride-types">
-        <div class="ride-opt selected" onclick="selectRide('బైక్ టాక్సీ', 40, this)">🛵 బైక్<br><small>₹40+</small></div>
-        <div class="ride-opt" onclick="selectRide('ఆటో', 70, this)">🛺 ఆటో<br><small>₹70+</small></div>
-        <div class="ride-opt" onclick="selectRide('క్యాబ్', 150, this)">🚗 క్యాబ్<br><small>₹150+</small></div>
+  <!-- CUSTOMER APP -->
+  <div id="customerApp" class="hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong id="custWelcome">Welcome</strong>
+        <div style="font-size:11px; color:#6b7280;">Customer Account</div>
       </div>
-      <div id="rideResult" style="margin-top:12px; font-weight:700; color:#0f172a; font-size:0.9rem;"></div>
-      <button class="book-btn" onclick="bookRide()">రైడ్ బుక్ చేయండి (Book Now)</button>
+      <button class="btn-dark btn-sm" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('food', this)">🍔 Food</button>
+      <button class="tab-btn" onclick="showTab('bazaar', this)">🛒 Bazaar</button>
+      <button class="tab-btn" onclick="showTab('medical', this)">💊 Medical</button>
+      <button class="tab-btn" onclick="showTab('ride', this)">🏍️ Ride</button>
+    </div>
+
+    <div class="card" style="padding:10px;">
+      <input type="text" id="searchInput" style="margin-top:0;" placeholder="🔍 ఐటమ్ లేదా షాప్ పేరు సెర్చ్ చేయండి..." oninput="renderCatalog()">
+    </div>
+
+    <!-- FOOD SECTION -->
+    <div id="tab-food" class="card">
+      <h3>🍔 Boost Food</h3>
+      <div class="filter-bar" id="foodFilters">
+        <button class="chip active" onclick="filterSection('food','All', this)">All</button>
+        <button class="chip" onclick="filterSection('food','Tiffins', this)">Tiffins</button>
+        <button class="chip" onclick="filterSection('food','Starters', this)">Starters</button>
+        <button class="chip" onclick="filterSection('food','Biryani', this)">Biryani</button>
+        <button class="chip" onclick="filterSection('food','Curries', this)">Curries</button>
+        <button class="chip" onclick="filterSection('food','Desserts', this)">Desserts</button>
+      </div>
+      <div id="foodList"></div>
+    </div>
+
+    <!-- SUPER BAZAAR SECTION -->
+    <div id="tab-bazaar" class="card hidden">
+      <h3>🛒 Super Bazaar</h3>
+      <div class="filter-bar" id="bazaarFilters">
+        <button class="chip active" onclick="filterSection('bazaar','All', this)">All</button>
+        <button class="chip" onclick="filterSection('bazaar','Rice & Dal', this)">Rice & Dal</button>
+        <button class="chip" onclick="filterSection('bazaar','Oils & Ghee', this)">Oils & Ghee</button>
+        <button class="chip" onclick="filterSection('bazaar','Spices', this)">Spices</button>
+        <button class="chip" onclick="filterSection('bazaar','Snacks', this)">Snacks</button>
+        <button class="chip" onclick="filterSection('bazaar','Care', this)">Care</button>
+      </div>
+      <div id="bazaarList"></div>
+    </div>
+
+    <!-- MEDICAL SECTION -->
+    <div id="tab-medical" class="card hidden">
+      <h3>💊 Licensed Medical Delivery</h3>
+      <p style="font-size:11px; color:#dc2626; margin-bottom:8px;">*లైసెన్స్ ఉన్న మెడికల్ షాపుల నుండి కొని డెలివరీ చేస్తాము.</p>
+      <div class="filter-bar" id="medicalFilters">
+        <button class="chip active" onclick="filterSection('medical','All', this)">All</button>
+        <button class="chip" onclick="filterSection('medical','Tablets', this)">Tablets</button>
+        <button class="chip" onclick="filterSection('medical','First Aid', this)">First Aid</button>
+        <button class="chip" onclick="filterSection('medical','Syrups', this)">Syrups</button>
+        <button class="chip" onclick="filterSection('medical','Wellness', this)">Wellness</button>
+      </div>
+      <div id="medicalList"></div>
+    </div>
+
+    <!-- RIDE BOOKING SECTION -->
+    <div id="tab-ride" class="card hidden">
+      <h3>🏍️ Bike Ride Booking</h3>
+      <input type="text" id="pickup" placeholder="పికప్ లొకేషన్ (Pickup)">
+      <input type="text" id="drop" placeholder="డ్రాప్ లొకేషన్ (Drop)">
+      <button class="btn-green" onclick="bookRide()">Book Bike Ride (Est. ₹45)</button>
+    </div>
+
+    <!-- CART / ITEM BOOKING -->
+    <div class="card">
+      <h3>🛍️ మీ బుకింగ్ కార్ట్ (<span id="cartCount">0</span>)</h3>
+      <div id="cartItems" style="font-size:13px; color:#6b7280; margin:8px 0;">కార్ట్ ఖాళీగా ఉంది.</div>
+      <div style="display:flex; justify-content:space-between; font-weight:bold; margin:8px 0;">
+        <span>మొత్తం (Total):</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-green" onclick="placeOrder()">✅ Confirm Booking (ID Generate)</button>
+    </div>
+
+    <!-- CUSTOMER BOOKING HISTORY -->
+    <div class="card">
+      <h3>📋 నా బుకింగ్స్ (My Bookings)</h3>
+      <div id="custBookings"></div>
     </div>
   </div>
-</div>
 
-<!-- Scrolling Ads Banner -->
-<div class="ad-banner">
-  <div class="ad-track">
-    🧈 SR GHEE – స్వచ్ఛమైన ఆవు & గేదె నెయ్యి! ఇంట్లో తయారుచేసినంత స్వచ్ఛత, ఆర్డర్ పై నేరుగా మీ ఇంటికి డెలివరీ! &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
-    🚀 Boost Hyderabad – 4-in-1 సూపర్ యాప్: బైక్ రైడ్, వేడి వేడి ఫుడ్, 24/7 మెడికల్ డెలివరీ మరియు సూపర్ బజార్ సరుకులు అన్నీ ఒకే యాప్‌లో! &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
-    💊 24/7 మెడికల్ డెలివరీ: ప్రిస్క్రిప్షన్ పంపండి, లైసెన్స్‌డ్ మెడికల్ షాపుల నుండి నేరుగా మీ ఇంటికి మందులు పొందండి!
+  <!-- RIDER APP -->
+  <div id="riderApp" class="hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong id="riderWelcome">Rider</strong>
+        <div style="font-size:11px; color:#10b981;">Active Duty (Daily Login Fee: ₹40)</div>
+      </div>
+      <button class="btn-dark btn-sm" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="card">
+      <h3>💰 రైడర్ సంపాదన & ఫీజు</h3>
+      <div class="role-grid">
+        <div class="stat-box">
+          <div style="font-size:11px;">నేటి సంపాదన</div>
+          <strong id="riderEarnings" style="font-size:18px; color:#10b981;">₹0</strong>
+        </div>
+        <div class="stat-box" style="background:#fef2f2;">
+          <div style="font-size:11px;">కంపెనీ ఫీజు (₹40 + ₹40/₹1k)</div>
+          <strong id="riderFee" style="font-size:18px; color:#dc2626;">₹40</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📥 కొత్త బుకింగ్స్ (Rider Bookings)</h3>
+      <div id="riderBookings"></div>
+    </div>
   </div>
+
 </div>
 
-<!-- Cart Modal -->
-<div id="cartModal" class="modal">
-  <div class="modal-content">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h3>🛒 మీ కార్ట్ (Your Cart)</h3>
-      <button onclick="closeCart()" style="border:none; background:#ef4444; color:#fff; padding:6px 12px; border-radius:8px; cursor:pointer;">X</button>
-    </div>
-    <div id="cartItems"></div>
-    <div style="margin-top:12px; font-weight:800; font-size:1.1rem; display:flex; justify-content:space-between;">
-      <span>మొత్తం (Total):</span>
-      <span>₹<span id="cartTotal">0</span></span>
-    </div>
-    <input type="text" id="custName" placeholder="మీ పేరు (Name)" style="width:100%; padding:10px; margin-top:10px; border:1px solid #cbd5e1; border-radius:8px;" />
-    <input type="text" id="custArea" placeholder="మీ ఏరియా / అడ్రస్ (Address)" style="width:100%; padding:10px; margin-top:8px; border:1px solid #cbd5e1; border-radius:8px;" />
-    <button class="wa-btn" onclick="orderWhatsApp()">📲 WhatsApp లో ఆర్డర్ చేయండి</button>
+<!-- BOTTOM SCROLLING TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-text">
+    🔥 SR GHEE: స్వచ్ఛమైన ఆవు & గేదె నెయ్యి (SS SHOPS, Anaparthi) • 🌶️ SRILAKSHMI TRADERS (SLT): పసుపు, కారం, ధనియాల పొడి, జీలకర్ర పొడి • 🚀 BOOST HYDERABAD: Food • Bazaar • Medical • Ride
   </div>
 </div>
 
 <script>
-  // Data Arrays
-  const bazaarData = [
-    { id:'b1', cat:'బియ్యం & ధాన్యాలు', e:'🌾', name:'సోనా మసూరి బియ్యం (5kg)', price:320 },
-    { id:'b2', cat:'బియ్యం & ధాన్యాలు', e:'🍚', name:'బాస్మతి బియ్యం (1kg)', price:120 },
-    { id:'b3', cat:'బియ్యం & ధాన్యాలు', e:'🥣', name:'ఇడ్లీ రవ్వ / బొంబాయి రవ్వ', price:60 },
-    { id:'b4', cat:'బియ్యం & ధాన్యాలు', e:'🌾', name:'గోధుమ పిండి (1kg)', price:55 },
-    { id:'b5', cat:'పప్పులు', e:'🫘', name:'కందిపప్పు (1kg)', price:150 },
-    { id:'b6', cat:'పప్పులు', e:'🫘', name:'పెసరపప్పు (1kg)', price:120 },
-    { id:'b7', cat:'పప్పులు', e:'🫘', name:'మినప్పప్పు (1kg)', price:135 },
-    { id:'b8', cat:'పప్పులు', e:'🥜', name:'వేరుశనగ గుళ్లు (500g)', price:80 },
-    { id:'b9', cat:'నూనె & నెయ్యి', e:'🧈', name:'SR GHEE స్వచ్ఛమైన ఆవు నెయ్యి (500ml)', price:450 },
-    { id:'b10', cat:'నూనె & నెయ్యి', e:'🧈', name:'SR GHEE స్వచ్ఛమైన గేదె నెయ్యి (500ml)', price:420 },
-    { id:'b11', cat:'నూనె & నెయ్యి', e:'🛢️', name:'సన్‌ఫ్లవర్ ఆయిల్ (1L)', price:140 },
-    { id:'b12', cat:'నూనె & నెయ్యి', e:'🥥', name:'కొబ్బరి నూనె (500ml)', price:160 },
-    { id:'b13', cat:'మసాలాలు', e:'🌶️', name:'కారం / పసుపు / ధనియాల పొడి', price:70 },
-    { id:'b14', cat:'మసాలాలు', e:'🧂', name:'ఉప్పు (రాళ్ల / సన్న ఉప్పు)', price:25 },
-    { id:'b15', cat:'మసాలాలు', e:'🌿', name:'గరం మసాలా / సాంబార్ పొడి', price:65 },
-    { id:'b16', cat:'పాలు & బేకరీ', e:'🥛', name:'పాలు / పెరుగు / మజ్జిగ', price:40 },
-    { id:'b17', cat:'పాలు & బేకరీ', e:'🍞', name:'బ్రెడ్ / బన్స్ / రస్క్', price:45 },
-    { id:'b18', cat:'కూరగాయలు & పండ్లు', e:'🍅', name:'టమాటా / ఉల్లిపాయ / బంగాళాదుంప (1kg)', price:45 },
-    { id:'b19', cat:'కూరగాయలు & పండ్లు', e:'🍎', name:'ఆపిల్ / అరటిపండ్లు / దానిమ్మ', price:110 },
-    { id:'b20', cat:'స్నాక్స్ & డ్రింక్స్', e:'🍪', name:'బిస్కెట్లు / చిప్స్ / మిక్చర్', price:40 },
-    { id:'b21', cat:'స్నాక్స్ & డ్రింక్స్', e:'☕', name:'టీ పొడి / కాఫీ పొడి', price:130 },
-    { id:'b22', cat:'డ్రై ఫ్రూట్స్', e:'🌰', name:'బాదం / జీడిపప్పు / కిస్‌మిస్', price:250 },
-    { id:'b23', cat:'బాత్ & కేర్', e:'🧼', name:'స్నానపు సబ్బు / షాంపూ / టూత్ పేస్ట్', price:95 },
-    { id:'b24', cat:'క్లీనింగ్', e:'🧹', name:'డిటర్జెంట్ పౌడర్ / డిష్ వాష్', price:110 },
-    { id:'b25', cat:'పూజా సామాగ్రి', e:'🪔', name:'అగరుబత్తీలు / కర్పూరం / దీపపు నూనె', price:60 }
-  ];
+  const catalog = {
+    food: [
+      { id: 'f1', cat: 'Tiffins', name: 'ఇడ్లీ (Idli - 4 pcs)', shop: 'Udupi Tiffins', price: 50, tag: 'Veg' },
+      { id: 'f2', cat: 'Tiffins', name: 'మసాలా దోస (Masala Dosa)', shop: 'Spice Hub', price: 70, tag: 'Veg' },
+      { id: 'f3', cat: 'Tiffins', name: 'నెయ్యి కారం దోస (Ghee Karam Dosa)', shop: 'Royal Kitchen', price: 95, tag: '1+1 Offer' },
+      { id: 'f4', cat: 'Tiffins', name: 'పూరీ కూర (Poori Curry - 3 pcs)', shop: 'Sri Sai Tiffins', price: 75, tag: 'Veg' },
+      { id: 'f5', cat: 'Tiffins', name: 'పెసరట్టు ఉప్మా (Pesarattu Upma)', shop: 'Andhra Mess', price: 85, tag: 'Veg' },
+      { id: 'f6', cat: 'Tiffins', name: 'వడ సాంబార్ (Medu Vada - 3 pcs)', shop: 'Udupi Tiffins', price: 65, tag: 'Veg' },
+      { id: 'f7', cat: 'Starters', name: 'వెజ్ మంచూరియా (Veg Manchuria)', shop: 'Spice Hub', price: 140, tag: 'Veg' },
+      { id: 'f8', cat: 'Starters', name: 'పన్నీర్ 65 (Paneer 65)', shop: 'Royal Kitchen', price: 190, tag: 'Veg' },
+      { id: 'f9', cat: 'Starters', name: 'గోబీ 65 (Gobi 65)', shop: 'Spice Hub', price: 130, tag: 'Veg' },
+      { id: 'f10', cat: 'Starters', name: 'చికెన్ 65 (Chicken 65)', shop: 'Hyderabad Darbar', price: 220, tag: 'Non-Veg' },
+      { id: 'f11', cat: 'Starters', name: 'అపోలో ఫిష్ (Apollo Fish)', shop: 'Coastal Grill', price: 280, tag: 'Non-Veg' },
+      { id: 'f12', cat: 'Starters', name: 'ఎగ్ 65 (Egg 65)', shop: 'Andhra Mess', price: 150, tag: 'Egg' },
+      { id: 'f13', cat: 'Biryani', name: 'వెజ్ దమ్ బిర్యానీ (Veg Dum Biryani)', shop: 'Spice Hub', price: 190, tag: 'Veg' },
+      { id: 'f14', cat: 'Biryani', name: 'పన్నీర్ బిర్యానీ (Paneer Biryani)', shop: 'Royal Kitchen', price: 230, tag: 'Veg' },
+      { id: 'f15', cat: 'Biryani', name: 'చికెన్ దమ్ బిర్యానీ (Chicken Dum Biryani)', shop: 'Hyderabad Darbar', price: 250, tag: '1+1 Offer' },
+      { id: 'f16', cat: 'Biryani', name: 'చికెన్ ఫ్రై పీస్ బిర్యానీ', shop: 'Hyderabad Darbar', price: 270, tag: 'Non-Veg' },
+      { id: 'f17', cat: 'Biryani', name: 'మటన్ బిర్యానీ (Mutton Biryani)', shop: 'Nawab Kitchen', price: 360, tag: 'Non-Veg' },
+      { id: 'f18', cat: 'Biryani', name: 'ఎగ్ బిర్యానీ (Egg Biryani)', shop: 'Andhra Mess', price: 180, tag: 'Egg' },
+      { id: 'f19', cat: 'Curries', name: 'బటర్ నాన్ (Butter Naan - 2 pcs)', shop: 'Royal Kitchen', price: 80, tag: 'Veg' },
+      { id: 'f20', cat: 'Curries', name: 'పన్నీర్ బటర్ మసాలా', shop: 'Royal Kitchen', price: 210, tag: 'Veg' },
+      { id: 'f21', cat: 'Curries', name: 'మిక్స్డ్ వెజ్ కర్రీ', shop: 'Spice Hub', price: 170, tag: 'Veg' },
+      { id: 'f22', cat: 'Curries', name: 'చికెన్ కర్రీ (Chicken Curry)', shop: 'Hyderabad Darbar', price: 220, tag: 'Non-Veg' },
+      { id: 'f23', cat: 'Curries', name: 'గోంగూర మటన్ (Gongura Mutton)', shop: 'Nawab Kitchen', price: 340, tag: 'Non-Veg' },
+      { id: 'f24', cat: 'Desserts', name: 'పెరుగు అన్నం (Curd Rice)', shop: 'Spice Hub', price: 110, tag: 'Veg' },
+      { id: 'f25', cat: 'Desserts', name: 'డబుల్ కా మీఠా (Double Ka Meetha)', shop: 'Nawab Kitchen', price: 90, tag: 'Sweet' },
+      { id: 'f26', cat: 'Desserts', name: 'గులాబ్ జామూన్ (Gulab Jamun - 3 pcs)', shop: 'Sri Sai Tiffins', price: 75, tag: 'Sweet' }
+    ],
+    bazaar: [
+      { id: 'b1', cat: 'Rice & Dal', name: 'సోనా మసూరి రైస్ (5 kg)', shop: 'Super Bazaar', price: 290, tag: 'Grocery' },
+      { id: 'b2', cat: 'Rice & Dal', name: 'బాస్మతి రైస్ (1 kg)', shop: 'Super Bazaar', price: 145, tag: 'Grocery' },
+      { id: 'b3', cat: 'Rice & Dal', name: 'కంది పప్పు (Toor Dal - 1 kg)', shop: 'Super Bazaar', price: 165, tag: 'Protein' },
+      { id: 'b4', cat: 'Rice & Dal', name: 'పెసర పప్పు (Moong Dal - 1 kg)', shop: 'Super Bazaar', price: 150, tag: 'Protein' },
+      { id: 'b5', cat: 'Oils & Ghee', name: 'SR GHEE ఆవు నెయ్యి (500 ml)', shop: 'SS SHOPS, Anaparthi', price: 460, tag: 'Pure Ghee' },
+      { id: 'b6', cat: 'Oils & Ghee', name: 'SR GHEE గేదె నెయ్యి (500 ml)', shop: 'SS SHOPS, Anaparthi', price: 420, tag: 'Pure Ghee' },
+      { id: 'b7', cat: 'Oils & Ghee', name: 'సన్ ఫ్లవర్ ఆయిల్ (1 L)', shop: 'Super Bazaar', price: 140, tag: 'Oil' },
+      { id: 'b8', cat: 'Oils & Ghee', name: 'వేరుశెనగ నూనె (1 L)', shop: 'Super Bazaar', price: 195, tag: 'Oil' },
+      { id: 'b9', cat: 'Spices', name: 'పసుపు పొడి (Turmeric - 500g)', shop: 'SLT / Super Bazaar', price: 110, tag: 'Spice' },
+      { id: 'b10', cat: 'Spices', name: 'కారం పొడి (Chilli Powder - 500g)', shop: 'SLT / Super Bazaar', price: 165, tag: 'Spice' },
+      { id: 'b11', cat: 'Spices', name: 'ధనియాల పొడి (Coriander - 500g)', shop: 'SLT / Super Bazaar', price: 120, tag: 'Spice' },
+      { id: 'b12', cat: 'Spices', name: 'జీలకర్ర పొడి (Jeera - 250g)', shop: 'SLT / Super Bazaar', price: 95, tag: 'Spice' },
+      { id: 'b13', cat: 'Spices', name: 'గరం మసాలా (100g)', shop: 'SLT / Super Bazaar', price: 65, tag: 'Masala' },
+      { id: 'b14', cat: 'Snacks', name: 'మిక్చర్ / కారప్పూస (500g)', shop: 'Super Bazaar', price: 120, tag: 'Snack' },
+      { id: 'b15', cat: 'Snacks', name: 'బిస్కెట్ ప్యాక్ కాంబో (3 pcs)', shop: 'Super Bazaar', price: 90, tag: 'Snack' },
+      { id: 'b16', cat: 'Care', name: 'బాత్ సోప్ (4 Pack)', shop: 'Super Bazaar', price: 160, tag: 'Daily' },
+      { id: 'b17', cat: 'Care', name: 'టూత్‌పేస్ట్ (150g)', shop: 'Super Bazaar', price: 85, tag: 'Daily' },
+      { id: 'b18', cat: 'Care', name: 'డిటర్జెంట్ పౌడర్ (1 kg)', shop: 'Super Bazaar', price: 115, tag: 'Home' }
+    ],
+    medical: [
+      { id: 'm1', cat: 'Tablets', name: 'Paracetamol 650mg', shop: 'జ్వరం & తలనొప్పికి (Strip)', price: 30, tag: 'OTC' },
+      { id: 'm2', cat: 'Tablets', name: 'Cetirizine 10mg', shop: 'అలర్జీ & జలుబుకు (Strip)', price: 28, tag: 'OTC' },
+      { id: 'm3', cat: 'Tablets', name: 'Antacid Chewable Tabs', shop: 'గ్యాస్ & అసిడిటీకి', price: 35, tag: 'OTC' },
+      { id: 'm4', cat: 'Tablets', name: 'Vitamin C + Zinc Tabs', shop: 'రోగనిరోధక శక్తికి', price: 65, tag: 'Supplement' },
+      { id: 'm5', cat: 'First Aid', name: 'Cotton Roll (100g)', shop: 'గాయాలకు & డ్రెస్సింగ్‌కు', price: 45, tag: 'First Aid' },
+      { id: 'm6', cat: 'First Aid', name: 'Antiseptic Liquid (100ml)', shop: 'గాయాలు శుభ్రం చేయడానికి', price: 60, tag: 'First Aid' },
+      { id: 'm7', cat: 'First Aid', name: 'Band-Aid Strips (10 pcs)', shop: 'చిన్న కోతలకు', price: 40, tag: 'First Aid' },
+      { id: 'm8', cat: 'First Aid', name: 'Pain Relief Spray', shop: 'కండరాల నొప్పులకు', price: 145, tag: 'Ortho' },
+      { id: 'm9', cat: 'Syrups', name: 'Cough Syrup (100ml)', shop: 'దగ్గు & గొంతు నొప్పికి', price: 95, tag: 'Syrup' },
+      { id: 'm10', cat: 'Syrups', name: 'ORS Electrolyte Powder', shop: 'నీరసం & డీహైడ్రేషన్‌కు', price: 22, tag: 'Hydration' },
+      { id: 'm11', cat: 'Syrups', name: 'Digestive Tonic (200ml)', shop: 'జీర్ణక్రియ కోసం', price: 115, tag: 'Tonic' },
+      { id: 'm12', cat: 'Wellness', name: 'Digital Thermometer', shop: 'ఉష్ణోగ్రత చెక్ చేయడానికి', price: 210, tag: 'Device' },
+      { id: 'm13', cat: 'Wellness', name: 'Hand Sanitizer (200ml)', shop: 'హైజీన్ కోసం', price: 75, tag: 'Care' },
+      { id: 'm14', cat: 'Wellness', name: 'Face Masks (10 Pack)', shop: 'రక్షణ కోసం', price: 80, tag: 'Care' }
+    ]
+  };
 
-  const medicalData = [
-    { id:'m1', cat:'మాత్రలు', e:'💊', name:'Dolo 650 (పారాసిటమాల్)', desc:'జ్వరం, తలనొప్పి, ఒంటి నొప్పులు తగ్గించడానికి.', price:35 },
-    { id:'m2', cat:'మాత్రలు', e:'💊', name:'Cetirizine / Allegra', desc:'జలుబు, తుమ్ములు, ముక్కు కారడం, అలర్జీల కోసం.', price:25 },
-    { id:'m3', cat:'మాత్రలు', e:'💊', name:'Pan-D / Omez', desc:'గ్యాస్ ట్రబుల్, అసిడిటీ, కడుపులో మంట తగ్గించడానికి.', price:110 },
-    { id:'m4', cat:'మాత్రలు', e:'💊', name:'Gelusil / Digene', desc:'కడుపు ఉబ్బరం, పుల్లని త్రేనుపులు ఉపశమనం కోసం.', price:30 },
-    { id:'m5', cat:'మాత్రలు', e:'💊', name:'Ondem', desc:'వాంతులు, వికారం తగ్గించడానికి.', price:45 },
-    { id:'m6', cat:'మాత్రలు', e:'💊', name:'ORS (Electral)', desc:'విరేచనాలు & శరీరంలో నీటి శాతం పెంచడానికి.', price:22 },
-    { id:'m7', cat:'మాత్రలు', e:'💊', name:'Becosules / Limcee', desc:'నీరసం తగ్గించడానికి & రోగనిరోధక శక్తి కోసం.', price:55 },
-    { id:'m8', cat:'సిరప్ & టానిక్', e:'🧴', name:'Benadryl / Ascoril', desc:'పొడి దగ్గు లేదా కఫంతో కూడిన దగ్గు నుండి ఉపశమనం.', price:130 },
-    { id:'m9', cat:'సిరప్ & టానిక్', e:'🧴', name:'Aristozyme / Digene Syrup', desc:'అజీర్తి, ఆకలి లేకపోవడం, కడుపులో భారం తగ్గించడానికి.', price:145 },
-    { id:'m10', cat:'సిరప్ & టానిక్', e:'🧴', name:'Dexorange (ఐరన్ టానిక్)', desc:'రక్తహీనత, నీరసం తగ్గించడానికి.', price:165 },
-    { id:'m11', cat:'సిరప్ & టానిక్', e:'🧴', name:'Zincovit (మల్టీవిటమిన్)', desc:'శరీరానికి విటమిన్లు, శక్తి & పెరుగుదల కోసం.', price:150 },
-    { id:'m12', cat:'సిరప్ & టానిక్', e:'🧴', name:'Liv.52 (లివర్ టానిక్)', desc:'లివర్ ఆరోగ్యం & ఆకలి పెంచడానికి.', price:140 },
-    { id:'m13', cat:'ఫస్ట్ ఎయిడ్', e:'🩹', name:'Betadine Ointment', desc:'గాయాలు, కోతలకు ఇన్ఫెక్షన్ రాకుండా.', price:95 },
-    { id:'m14', cat:'ఫస్ట్ ఎయిడ్', e:'🩹', name:'Burnol', desc:'చిన్నపాటి కాలిన గాయాల మంట తగ్గించడానికి.', price:65 },
-    { id:'m15', cat:'ఫస్ట్ ఎయిడ్', e:'🧴', name:'Volini / Moov Spray', desc:'కండరాల నొప్పి, నడుము నొప్పి, బెణుకులు.', price:170 },
-    { id:'m16', cat:'ఫస్ట్ ఎయిడ్', e:'🩹', name:'కాటన్ / బ్యాండేజ్ / డెటాల్', desc:'ప్రథమ చికిత్స & గాయాలకు కట్టు కట్టడానికి.', price:80 },
-    { id:'m17', cat:'డివైసెస్', e:'🌡️', name:'థర్మామీటర్', desc:'జ్వరం (శరీర ఉష్ణోగ్రత) చూసుకోవడానికి.', price:180 },
-    { id:'m18', cat:'డివైసెస్', e:'🩺', name:'బీపీ మెషిన్ (BP Monitor)', desc:'రక్తపోటు స్థాయిని ఇంట్లోనే పరీక్షించుకోవడానికి.', price:1250 },
-    { id:'m19', cat:'డివైసెస్', e:'🩸', name:'గ్లూకోమీటర్ & స్ట్రిప్స్', desc:'షుగర్ లెవల్స్ చెక్ చేసుకోవడానికి.', price:750 },
-    { id:'m20', cat:'డివైసెస్', e:'😷', name:'ఆక్సిమీటర్ / మాస్క్‌లు', desc:'ఆక్సిజన్ స్థాయి & వైరస్‌ల నుండి రక్షణ కోసం.', price:450 }
-  ];
+  let activeCats = { food: 'All', bazaar: 'All', medical: 'All' };
+  let cart = [];
+  let bookings = JSON.parse(localStorage.getItem('boostBookings') || '[]');
+  let riderEarn = Number(localStorage.getItem('riderEarn') || 0);
+  let currentUser = null;
 
-  const foodData = [
-    { id:'f1', cat:'టిఫిన్లు', e:'🥞', name:'ప్లెయిన్ ఇడ్లీ / నెయ్యి ఇడ్లీ', price:50 },
-    { id:'f2', cat:'టిఫిన్లు', e:'🥞', name:'మసాలా దోసె / నెయ్యి కారం దోసె', price:75 },
-    { id:'f3', cat:'టిఫిన్లు', e:'🥞', name:'ఉప్మా పెసరట్టు / రవ్వ దోసె', price:80 },
-    { id:'f4', cat:'టిఫిన్లు', e:'🍩', name:'వడ / పూరీ / మైసూర్ బోండా', price:60 },
-    { id:'f5', cat:'సూప్ & స్టార్టర్స్', e:'🍲', name:'టమాటా / వెజ్ మంచౌ సూప్', price:90 },
-    { id:'f6', cat:'సూప్ & స్టార్టర్స్', e:'🥦', name:'గోబీ మంచూరియా / వెజ్ మంచూరియా', price:140 },
-    { id:'f7', cat:'సూప్ & స్టార్టర్స్', e:'🧀', name:'పనీర్ 65 / చిల్లీ పనీర్ / టిక్కా', price:190 },
-    { id:'f8', cat:'సూప్ & స్టార్టర్స్', e:'🌽', name:'క్రిస్పీ కార్న్ / స్ప్రింగ్ రోల్స్', price:150 },
-    { id:'f9', cat:'కర్రీలు & రోటీలు', e:'🍛', name:'పనీర్ బటర్ మసాలా / కడాయి పనీర్', price:210 },
-    { id:'f10', cat:'కర్రీలు & రోటీలు', e:'🍛', name:'కాజు కర్రీ / మిక్స్ వెజ్ / దాల్ తడ్కా', price:180 },
-    { id:'f11', cat:'కర్రీలు & రోటీలు', e:'🫓', name:'బటర్ నాన్ / గార్లిక్ నాన్ / రోటీ', price:45 },
-    { id:'f12', cat:'బిర్యానీ & రైస్', e:'🍚', name:'వెజ్ దమ్ బిర్యానీ', price:190 },
-    { id:'f13', cat:'బిర్యానీ & రైస్', e:'🍚', name:'పనీర్ బిర్యానీ / కాజు బిర్యానీ', price:230 },
-    { id:'f14', cat:'బిర్యానీ & రైస్', e:'🍜', name:'వెజ్ ఫ్రైడ్ రైస్ / హక్కా నూడుల్స్', price:150 },
-    { id:'f15', cat:'బిర్యానీ & రైస్', e:'🍚', name:'పెరుగు అన్నం / సాంబార్ రైస్', price:110 },
-    { id:'f16', cat:'స్వీట్లు & డ్రింక్స్', e:'🍨', name:'గులాబ్ జామూన్ / డబుల్ కా మీఠా', price:80 },
-    { id:'f17', cat:'స్వీట్లు & డ్రింక్స్', e:'🥤', name:'స్వీట్ లస్సీ / మిల్క్‌షేక్ / మజ్జిగ', price:60 }
-  ];
+  function renderSection(sec) {
+    const el = document.getElementById(sec + 'List');
+    const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+    const items = catalog[sec].filter(i => {
+      const catOk = activeCats[sec] === 'All' || i.cat === activeCats[sec];
+      const qOk = !q || i.name.toLowerCase().includes(q) || i.shop.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+    el.innerHTML = items.length ? items.map(item => `
+      <div class="item-row">
+        <div class="item-info">
+          <h4>${item.name}<span class="badge">${item.tag}</span></h4>
+          <p>${item.shop} • ${item.cat}</p>
+          <div class="price">₹${item.price}</div>
+        </div>
+        <button class="btn-sm" onclick="addToCart('${sec}','${item.id}')">+ Add</button>
+      </div>
+    `).join('') : '<p style="font-size:12px;color:#6b7280;padding:8px 0;">సెర్చ్‌కు తగిన ఐటమ్స్ లేవు.</p>';
+  }
 
-  let cart = JSON.parse(localStorage.getItem('boost_cart') || '[]');
-  let activeCats = { bazaar: 'అన్నీ', medical: 'అన్నీ', food: 'అన్నీ' };
-  let selectedRide = { type: 'బైక్ టాక్సీ', base: 40 };
+  function filterSection(sec, cat, btn) {
+    activeCats[sec] = cat;
+    document.querySelectorAll('#' + sec + 'Filters .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderSection(sec);
+  }
 
-  function switchTab(id, btn) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  function renderCatalog() {
+    ['food', 'bazaar', 'medical'].forEach(renderSection);
+  }
+
+  function loginAs(role) {
+    const name = document.getElementById('loginName').value.trim() || (role === 'customer' ? 'Customer' : 'Rider');
+    const phone = document.getElementById('loginPhone').value.trim() || '9876543210';
+    currentUser = { name, phone, role };
+    document.getElementById('loginScreen').classList.add('hidden');
+    if (role === 'customer') {
+      document.getElementById('custWelcome').textContent = 'నమస్కారం, ' + name;
+      document.getElementById('customerApp').classList.remove('hidden');
+      renderCustBookings();
+    } else {
+      document.getElementById('riderWelcome').textContent = 'రైడర్: ' + name;
+      document.getElementById('riderApp').classList.remove('hidden');
+      renderRiderView();
+    }
+  }
+
+  function logout() {
+    document.getElementById('customerApp').classList.add('hidden');
+    document.getElementById('riderApp').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+  }
+
+  function showTab(tab, btn) {
+    ['food','bazaar','medical','ride'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+    document.getElementById('tab-' + tab).classList.remove('hidden');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
     btn.classList.add('active');
   }
 
-  function buildPills(type, data, containerId) {
-    const cats = ['అన్నీ', ...new Set(data.map(i => i.cat))];
-    document.getElementById(containerId).innerHTML = cats.map(c =>
-      `<button class="pill ${activeCats[type]===c?'active':''}" onclick="setCat('${type}','${c}')">${c}</button>`
-    ).join('');
-  }
-
-  function setCat(type, cat) {
-    activeCats[type] = cat;
-    renderAll();
-  }
-
-  function renderGrid(type, data, gridId, showDesc=false) {
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    const filtered = data.filter(i =>
-      (activeCats[type] === 'అన్నీ' || i.cat === activeCats[type]) &&
-      (i.name.toLowerCase().includes(q) || (i.desc && i.desc.toLowerCase().includes(q)) || i.cat.toLowerCase().includes(q))
-    );
-    document.getElementById(gridId).innerHTML = filtered.map(i => `
-      <div class="card">
-        <div>
-          <div class="card-emoji">${i.e}</div>
-          <div class="card-cat">${i.cat}</div>
-          <div class="card-title">${i.name}</div>
-          ${showDesc && i.desc ? `<div class="card-desc">${i.desc}</div>` : ''}
-        </div>
-        <div class="card-footer">
-          <span class="price">₹${i.price}</span>
-          <button class="add-btn" onclick="addToCart('${i.id}','${i.name.replace(/'/g,"")}',${i.price})">+ యాడ్</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function renderAll() {
-    buildPills('bazaar', bazaarData, 'bazaarPills');
-    buildPills('medical', medicalData, 'medicalPills');
-    buildPills('food', foodData, 'foodPills');
-    renderGrid('bazaar', bazaarData, 'bazaarGrid', false);
-    renderGrid('medical', medicalData, 'medicalGrid', true);
-    renderGrid('food', foodData, 'foodGrid', false);
-    updateCartUI();
-  }
-
-  function addToCart(id, name, price) {
-    const found = cart.find(i => i.id === id);
-    if (found) found.qty++;
-    else cart.push({ id, name, price, qty: 1 });
-    saveCart();
-  }
-
-  function changeQty(id, delta) {
-    const item = cart.find(i => i.id === id);
-    if (!item) return;
-    item.qty += delta;
-    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-    saveCart();
-  }
-
-  function saveCart() {
-    localStorage.setItem('boost_cart', JSON.stringify(cart));
+  function addToCart(cat, id) {
+    const item = catalog[cat].find(i => i.id === id);
+    cart.push(item);
     updateCartUI();
   }
 
   function updateCartUI() {
-    document.getElementById('cartCount').innerText = cart.reduce((s,i) => s + i.qty, 0);
-    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
-    document.getElementById('cartTotal').innerText = total;
-    document.getElementById('cartItems').innerHTML = cart.length === 0
-      ? '<p style="color:#64748b; text-align:center; padding:12px;">మీ కార్ట్ ఖాళీగా ఉంది.</p>'
-      : cart.map(i => `
-        <div class="cart-item">
-          <div><strong>${i.name}</strong><br><small>₹${i.price} x ${i.qty} = ₹${i.price * i.qty}</small></div>
-          <div class="qty-ctrl">
-            <button onclick="changeQty('${i.id}', -1)">-</button>
-            <span style="margin:0 6px;">${i.qty}</span>
-            <button onclick="changeQty('${i.id}', 1)">+</button>
-          </div>
-        </div>
-      `).join('');
+    document.getElementById('cartCount').textContent = cart.length;
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    document.getElementById('cartTotal').textContent = '₹' + total;
+    document.getElementById('cartItems').innerHTML = cart.length
+      ? cart.map((i, idx) => `<div style="display:flex;justify-content:space-between;margin:4px 0;"><span>${i.name} - ₹${i.price}</span><span style="color:red;cursor:pointer;" onclick="removeCart(${idx})">✖</span></div>`).join('')
+      : 'కార్ట్ ఖాళీగా ఉంది.';
   }
 
-  function openCart() { document.getElementById('cartModal').classList.add('open'); }
-  function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
-
-  function orderWhatsApp() {
-    if (cart.length === 0) return alert('ముందుగా వస్తువులను కార్ట్‌లో యాడ్ చేయండి!');
-    const name = document.getElementById('custName').value.trim() || 'కస్టమర్';
-    const area = document.getElementById('custArea').value.trim() || 'హైదరాబాద్';
-    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
-    let msg = `🚀 *Boost Hyderabad ఆర్డర్*\n👤 పేరు: ${name}\n📍 ఏరియా: ${area}\n\n`;
-    cart.forEach(i => msg += `• ${i.name} (${i.qty}) - ₹${i.price * i.qty}\n`);
-    msg += `\n💰 *మొత్తం: ₹${total}*`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  function removeCart(idx) {
+    cart.splice(idx, 1);
+    updateCartUI();
   }
 
-  function selectRide(type, base, el) {
-    selectedRide = { type, base };
-    document.querySelectorAll('.ride-opt').forEach(o => o.classList.remove('selected'));
-    el.classList.add('selected');
+  function placeOrder() {
+    if (!cart.length) return alert('ముందుగా ఏదైనా ఐటమ్ యాడ్ చేయండి!');
+    const id = 'BH-' + Math.floor(100000 + Math.random() * 900000);
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    bookings.unshift({
+      id, type: 'Items Order', customer: currentUser.name,
+      details: cart.map(i => i.name).join(', '),
+      amount: total, status: 'Pending'
+    });
+    localStorage.setItem('boostBookings', JSON.stringify(bookings));
+    cart = [];
+    updateCartUI();
+    renderCustBookings();
+    alert('బుకింగ్ సక్సెస్! Booking ID: ' + id);
   }
 
   function bookRide() {
     const p = document.getElementById('pickup').value.trim();
     const d = document.getElementById('drop').value.trim();
-    if (!p || !d) return alert('దయచేసి పికప్ & డ్రాప్ లొకేషన్లు నమోదు చేయండి!');
-    const bookingId = 'BH' + Math.floor(100000 + Math.random() * 900000);
-    document.getElementById('rideResult').innerHTML =
-      `✅ రైడ్ బుక్ అయింది!<br>🆔 ID: ${bookingId} | 🛵 ${selectedRide.type}<br>📍 ${p} ➜ ${d}<br>💰 అంచనా ఛార్జ్: ₹${selectedRide.base}`;
+    if (!p || !d) return alert('పికప్ మరియు డ్రాప్ లొకేషన్ ఇవ్వండి!');
+    const id = 'RD-' + Math.floor(100000 + Math.random() * 900000);
+    bookings.unshift({
+      id, type: 'Bike Ride', customer: currentUser.name,
+      details: p + ' ➔ ' + d,
+      amount: 45, status: 'Pending'
+    });
+    localStorage.setItem('boostBookings', JSON.stringify(bookings));
+    document.getElementById('pickup').value = '';
+    document.getElementById('drop').value = '';
+    renderCustBookings();
+    alert('రైడ్ బుక్ అయింది! Booking ID: ' + id);
   }
 
-  renderAll();
+  function renderCustBookings() {
+    const el = document.getElementById('custBookings');
+    if (!bookings.length) { el.innerHTML = '<p style="font-size:12px;color:#6b7280;">ఇంకా బుకింగ్స్ లేవు.</p>'; return; }
+    el.innerHTML = bookings.map(b => `
+      <div class="booking-item">
+        <strong>${b.id} (${b.type})</strong> - <span style="color:#2563eb;">${b.status}</span>
+        <div style="font-size:12px;">${b.details}</div>
+        <div class="price">₹${b.amount}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderRiderView() {
+    document.getElementById('riderEarnings').textContent = '₹' + riderEarn;
+    const fee = 40 + (Math.floor(riderEarn / 1000) * 40);
+    document.getElementById('riderFee').textContent = '₹' + fee;
+    const el = document.getElementById('riderBookings');
+    if (!bookings.length) { el.innerHTML = '<p style="font-size:12px;color:#6b7280;">ప్రస్తుతం బుకింగ్స్ లేవు.</p>'; return; }
+    el.innerHTML = bookings.map((b, i) => `
+      <div class="booking-item">
+        <strong>${b.id} • ${b.type}</strong> (${b.customer})
+        <div style="font-size:12px;">${b.details}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+          <span class="price">₹${b.amount}</span>
+          ${b.status === 'Pending'
+            ? `<button class="btn-green btn-sm" onclick="acceptBooking(${i})">Accept & Complete</button>`
+            : `<span style="font-size:12px;color:green;font-weight:bold;">✅ Completed</span>`}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function acceptBooking(i) {
+    bookings[i].status = 'Completed';
+    riderEarn += bookings[i].amount;
+    localStorage.setItem('boostBookings', JSON.stringify(bookings));
+    localStorage.setItem('riderEarn', riderEarn);
+    renderRiderView();
+    alert('ఆర్డర్ పూర్తయింది! మీ వాలెట్‌లో ₹' + bookings[i].amount + ' యాడ్ అయింది.');
+  }
+
+  renderCatalog();
 </script>
 </body>
 </html>
